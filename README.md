@@ -14,25 +14,42 @@ The entire site uses one main stylesheet, `assets/site.css`, a shared floating-c
 - All locally used personal images are stored under `Images/`.
 - WhatsApp contact: `+256 756 208 230`.
 - Partner enquiry form opens WhatsApp with the visitor's message ready to send; it does not silently submit or collect visitor information.
-- KITSAMBA AI is a **working on-site informational guide** with answers about Kitsamba Joshua and website services. It is **not** a generative model or hosted external AI API. A full AI service would require a backend.
+- KITSAMBA AI has a local guide on GitHub Pages and prepared Grok chat + Grok Imagine backend functions for Netlify. Full AI requires backend deployment and a server-side xAI API key. The image creator saves generated images in the browser Library when connected.
 - Kizora social networking and messaging platform is a future project on hold pending funding.
 
 ## Advertising and privacy
-There are no advertisements, ad-network integrations, analytics trackers, or hidden data-collection forms in the site's source. The site stores only a display preference locally in the browser; the on-site guide processes its messages in the browser.
+There are no advertisements, ad-network integrations, analytics trackers, or hidden data-collection forms in the site's source. The site stores the theme setting, local chat history, projects, and uploaded/generated Library images on the visitor's device. When Grok is activated, visitor prompts and image descriptions are processed by xAI through the server.
 
 ## Maintaining the site
 Update the centralized stylesheet and script rather than inserting more competing inline styles into individual pages. Add any new page to the website menu and test the links before publishing.
 
-## KITSAMBA AI — full conversational AI backend (prepared, not yet activated)
+## KITSAMBA AI — Grok chat and Grok Imagine images
 
-The site now contains a secure AI function at `netlify/functions/chat.mjs`. It uses a server-side Netlify AI Gateway model through the official `openai` SDK, rather than sending visitors to another website or asking them to register with Puter. The front end in `ai.html` can post to `/api/chat` after the project has been deployed to Netlify.
+The website now contains two private-backend functions:
+- `netlify/functions/chat.mjs` → `POST /api/chat` → xAI `grok-4.7` general conversational model.
+- `netlify/functions/images.mjs` → `POST /api/images` → `grok-imagine-image-2.0` text-to-image model.
 
-**Important:** GitHub Pages serves static files and cannot run this function. Until a compatible backend is deployed and connected, the existing GitHub Pages URL uses the honest built-in website-learning guide.
+The corresponding UI is in `ai.html`, featuring Chat, New Chat, Projects, Create Images and Library. **It must not pretend images were generated** when the image backend is unavailable.
 
-To activate the full AI: connect Netlify to this repository, deploy the production branch, enable AI Gateway on a supported credit-based plan, and verify `/api/chat` works. The `netlify.toml` and `scripts/build-netlify.mjs` files prepare a separate Netlify deployment without disrupting GitHub Pages. After the function has a real deployed URL, set `window.KITSAMBA_AI_API_URL` on `ai.html` if you want the original GitHub Pages domain to call the Netlify function without navigation.
+**GitHub Pages runs static files only; its published URL still uses the limited local guide and cannot generate AI images until an external API endpoint is configured.** Adding code to the GitHub repository does NOT activate Grok. An AI backend must be deployed and funded, and credentials must be configured securely.
 
-The system uses general-knowledge AI but intentionally **does not generate complete websites for visitors**. Instead, it teaches website planning, HTML, CSS, JavaScript, domains, hosting, accessibility, and publishing. The server enforces the no-website-building rule as well as the user interface. The API limits request length, enforces origin restrictions, and has Netlify per-IP rate limiting (8 requests per 60 seconds). The endpoint does not intentionally store user chat history, but messages sent to the AI service are processed by its providers. Chats stored by the browser remain in that browser.
+### Activation checklist (requires owner action)
 
-AI usage consumes Netlify credits and may incur charges under the account's plan. Check the account's usage and budget before opening it to public traffic. There are no model credentials in public website files.
+1. Create an API key in the official xAI console: https://console.x.ai/ . Ensure API usage/billing is enabled and set a budget.
+2. Connect a backend-capable host such as Netlify to `kitsambaofficial/Kitsamba-` (branch `main`). The included `netlify.toml` uses `npm run build`, publishes `dist`, and deploys the two functions.
+3. In **Netlify Site settings → Environment variables**, add `XAI_API_KEY` with the private xAI key. **Never paste it into GitHub, HTML, a screenshot, or a public chat.** Optionally set `KITSAMBA_GROK_MODEL` to a supported xAI model; default is `grok-4.7`.
+4. Redeploy on Netlify. Open `https://YOUR-SITE.netlify.app/ai.html`; this keeps visitors inside the same KITSAMBA site and makes `/api/chat` and `/api/images` available. Test a general question, a request to build a complete website (must produce teaching steps instead), and image creation.
+5. If retaining `https://kitsambaofficial.github.io/Kitsamba-/` as the public address, configure `window.KITSAMBA_AI_API_URL = "https://YOUR-SITE.netlify.app/api/chat"` and `window.KITSAMBA_IMAGE_API_URL = "https://YOUR-SITE.netlify.app/api/images"` **in a script before the main AI app script**, after verifying the real endpoint. The user stays on GitHub Pages; the browser calls the private Netlify function. Do not invent or deploy unverified URLs.
 
-A browser's `origin` header alone is not a strong authentication mechanism. Consider adding user-based quotas or authentication before heavy public use.
+**Current status:** source code is prepared and can be tested with mock API responses, but no real xAI key or Netlify deployment has been confirmed, so general Grok answers and live image generation are **not** activated on GitHub Pages.
+
+### Behavior, storage and costs
+
+- Grok answers general questions while following a special website policy: **teach people how to make websites, but do not provide complete website builds**. Both the chat UI and backend contain guard logic; no natural-language system can guarantee perfect adherence in every prompt.
+- Image creation sends one text prompt to Grok Imagine Image 2.0 and requests one medium-quality 1K image. It returns an image to the page and attempts to save it to **IndexedDB in that browser**. The Library is local to one browser/device: no cloud sync or account.
+- Chat requests go through a private server-to-xAI API, and API keys are never sent to visitors' browsers. xAI still processes the request content; do not describe the full AI as fully local or private.
+- Platform rate limits are prepared: 8 chat requests per minute, 2 image requests per minute, grouped by IP/domain. Origin checks alone are not strong authentication. Enforce billing caps and stronger abuse controls before high-volume public use.
+- xAI API usage costs money independently of ChatGPT Plus. An xAI web subscription by itself does not supply an API key or server hosting.
+- No external Grok site login is required for visitors. A backend hosting connection and xAI API key are required for the website owner.
+
+References: https://docs.x.ai/overview and https://docs.x.ai/developers/model-capabilities/images/generation

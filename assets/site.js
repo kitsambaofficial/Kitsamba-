@@ -19,6 +19,19 @@
   if(toggle)toggle.addEventListener('click',()=>setTheme(root.dataset.theme==='dark'?'light':'dark'));
   const menuButton=document.getElementById('menu');
   const menu=document.getElementById('nav');
+
+  // Move WhatsApp to the upper-left of the header and the theme button into the navbar.
+  const siteHeader=document.querySelector('header');
+  const lessonsLink=document.querySelector('.kitsamba-floating a');
+  if(siteHeader&&menuButton&&toggle){
+    if(lessonsLink){
+      lessonsLink.classList.add('nav-whatsapp');
+      siteHeader.insertBefore(lessonsLink,siteHeader.querySelector('.logo')||siteHeader.firstChild);
+    }
+    toggle.classList.add('nav-theme');
+    siteHeader.insertBefore(toggle,menuButton);
+  }
+
   function openMenu(open){
     if(!menu||!menuButton)return;
     menu.hidden=!open;menuButton.setAttribute('aria-expanded',String(open));

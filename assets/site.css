@@ -1,3 +1,4 @@
+@import url("./lessons.css?v=theme-5");
 /* KITSAMBA — one authoritative stylesheet. Light: white/black. Dark: black/white. */
 /* Prevent Android auto-dark from turning pure white into gray. Manual theme remains explicit. */
 :root{color-scheme:only light;--bg:#ffffff;--fg:#000000;--gold:#D4AF37;--gold-hover:#F2D66D}
@@ -67,11 +68,60 @@ input,textarea{display:block;width:100%;min-width:0;border:1px solid var(--fg);b
 @media(max-width:600px){.theorytitles{grid-template-columns:1fr}.gallerygrid{grid-template-columns:repeat(2,minmax(0,1fr))}.biophotos{gap:4px}.footgrid{grid-template-columns:1fr 1fr}.footgrid>div:first-child{grid-column:1/-1}.kitsamba-floating{right:8px;gap:9px}.kitsamba-floating a{max-width:168px;font-size:12px;padding:10px 10px}.kitsamba-floating button{width:46px;height:46px;font-size:25px}.footbottom{align-items:flex-start;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 
-/* Header controls: WhatsApp upper-left; theme icon inside navigation bar. */
-.kitsamba-floating{display:none!important}
-header>.nav-whatsapp{display:inline-flex;flex:none;align-items:center;gap:8px;padding:8px 12px;border:1px solid #000;border-radius:999px;background:var(--gold)!important;color:#000!important;text-decoration:none;font-weight:750;font-size:12px;white-space:nowrap}
-header>.nav-whatsapp svg{width:21px;height:21px;fill:currentColor;flex:none}
-header>.nav-theme{display:grid;place-items:center;flex:none;width:41px;height:41px;padding:0;background:var(--gold)!important;color:#000!important;border:1px solid #000;border-radius:50%;cursor:pointer}
-header>.nav-theme svg{height:23px;width:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-header>.nav-whatsapp:hover,header>.nav-theme:hover{background:var(--gold-hover)!important;opacity:1}
-@media(max-width:650px){header{gap:6px;padding:0 3vw}header>.nav-whatsapp{width:35px;height:35px;justify-content:center;padding:0}header>.nav-whatsapp span{display:none}header>.nav-theme{width:36px;height:36px}header .logo{gap:4px}header .logo svg{width:25px;height:25px}header .logo strong{font-size:14px;letter-spacing:.7px}header #menu{font-size:12px;letter-spacing:0;padding:6px 0}}
+/* Clean, balanced navigation: brand left, menu centered, theme right. */
+header{justify-content:space-between}
+header .logo{margin-right:0}
+header #menu{
+  position:absolute;left:50%;transform:translateX(-50%);
+  border:1px solid var(--fg);border-radius:999px;padding:10px 17px;
+  background:var(--bg);color:var(--fg);font-size:13px;font-weight:800;
+  letter-spacing:.08em;white-space:nowrap
+}
+header #menu:hover{background:var(--fg);color:var(--bg)}
+header>.nav-theme{
+  display:grid;place-items:center;margin-left:auto;flex:none;
+  width:44px;height:44px;padding:0;border:1.5px solid var(--fg);
+  border-radius:50%;background:var(--bg)!important;color:var(--fg)!important;
+  box-shadow:0 2px 12px rgba(0,0,0,.13);cursor:pointer
+}
+header>.nav-theme svg{
+  display:block;width:23px;height:23px;fill:none;
+  stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round
+}
+header>.nav-theme:hover{background:var(--fg)!important;color:var(--bg)!important;opacity:1}
+@media(max-width:650px){
+ header{gap:6px;padding:0 3vw}
+ header .logo{gap:4px}
+ header .logo svg{width:25px;height:25px}
+ header .logo strong{font-size:13px;letter-spacing:.5px}
+ header #menu{font-size:12px;letter-spacing:0;padding:9px 12px}
+ header>.nav-theme{width:38px;height:38px}
+}
+/* The existing homepage photograph fills the complete opening screen. */
+body:has(#home) .hero{
+  display:flex;align-items:center;position:relative;isolation:isolate;
+  min-height:calc(100svh - 76px);
+  background-image:url("../Images/IMG-20260831-WA0078.jpg");
+  background-size:cover;background-position:center 35%;background-repeat:no-repeat;
+}
+body:has(#home) .hero::after{display:none}
+body:has(#home) .hero::before{
+  content:"";position:absolute;inset:0;z-index:0;
+  background:linear-gradient(90deg,rgba(255,255,255,.97),rgba(255,255,255,.84) 36%,rgba(255,255,255,.08) 85%);
+}
+:root[data-theme="dark"] body:has(#home) .hero::before{
+  background:linear-gradient(90deg,rgba(0,0,0,.96),rgba(0,0,0,.8) 36%,rgba(0,0,0,.08) 85%);
+}
+body:has(#home) .hero .intro{
+  position:relative;z-index:1;grid-column:auto;grid-row:auto;
+  width:min(690px,100%);background:transparent;color:var(--fg);
+  padding:65px 6vw 75px;min-width:0
+}
+body:has(#home) .hero .intro h1{font-size:clamp(56px,8vw,118px)}
+@media(max-width:800px){
+ body:has(#home) .hero{min-height:calc(100svh - 66px);align-items:flex-end;background-position:center 35%}
+ body:has(#home) .hero::before{background:linear-gradient(0deg,rgba(255,255,255,.98),rgba(255,255,255,.82) 40%,rgba(255,255,255,.04) 86%)}
+ :root[data-theme="dark"] body:has(#home) .hero::before{background:linear-gradient(0deg,rgba(0,0,0,.97),rgba(0,0,0,.82) 40%,rgba(0,0,0,.04) 86%)}
+ body:has(#home) .hero .intro{width:100%;padding:48px 5vw 44px;justify-content:flex-end}
+ body:has(#home) .hero .intro h1{font-size:clamp(51px,11vw,84px)}
+}

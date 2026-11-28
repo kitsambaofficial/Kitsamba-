@@ -55,6 +55,12 @@ h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(33px,4vw,55px);fo
 @media(max-width:650px){.app{grid-template-columns:1fr}.sidebar{position:fixed;inset:0 auto 0 0;width:min(290px,85vw);z-index:40;transform:translateX(-110%);transition:transform .18s;background:var(--bg);padding:18px 13px 17px;box-shadow:6px 0 30px rgba(0,0,0,.08)}.sidebar.open{transform:translateX(0)}.backdrop.active{display:block;position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.55)}.mobile-menu{display:grid}.mobile-wa{display:inline-flex}.top-left{gap:8px}.topbar{height:60px;padding:0 15px}.top-link{display:none}.top-title{font-size:14px}.badge{display:none}.scroll-area{padding:0 17px}.home-screen{padding-top:36px;margin:auto 0 0}.k-logo{width:43px;height:43px;font-size:27px;margin-bottom:19px}h1{font-size:35px;letter-spacing:-1px}.tagline{font-size:13px;margin-bottom:7px}.composer-block{padding:13px 0 17px}.home-feature-grid{grid-template-columns:1fr 1fr;gap:9px;margin:22px auto auto}.feature-card{min-height:96px;padding:11px}.feature-card small{font-size:10px}.feature-card strong{font-size:12px}.model-info{font-size:10px}.hint{font-size:10px}.view{padding:32px 0}.view h1{font-size:35px}.project-cards{grid-template-columns:1fr}.thumb-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.formrow{flex-wrap:wrap}.cards{grid-template-columns:1fr 1fr;gap:10px}}
 @media(max-height:700px) and (min-width:651px){.home-screen{padding-top:18px}.tagline{margin-bottom:12px}.home-feature-grid{margin:12px auto auto}.feature-card{min-height:83px}.composer-block{padding:7px 0}.k-logo{margin-bottom:12px}}
 </style>
+<link rel="stylesheet" href="assets/lessons.css?v=theme-5">
+<style>
+/* Website Lectures is now the single movable control rather than a sidebar/nav button. */
+.mobile-wa{display:none!important}
+#themeBtn{border:1.5px solid var(--text);background:var(--bg);color:var(--text);box-shadow:0 2px 12px rgba(0,0,0,.13)}
+</style>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute"><defs>
@@ -210,4 +216,5 @@ h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(33px,4vw,55px);fo
  chats=load('kitsamba-preview-chats',[]);projects=load('kitsamba-preview-projects',[]);renderRecents();renderProjects();view('chat');initImages();
 })();
 </script>
+<script src="assets/site.js?v=theme-5" defer></script>
 </body></html>

@@ -20,16 +20,77 @@
   const menuButton=document.getElementById('menu');
   const menu=document.getElementById('nav');
 
-  // Move WhatsApp to the upper-left of the header and the theme button into the navbar.
+  // Keep the theme switch on the right of the navigation; center Menu with CSS.
   const siteHeader=document.querySelector('header');
-  const lessonsLink=document.querySelector('.kitsamba-floating a');
   if(siteHeader&&menuButton&&toggle){
-    if(lessonsLink){
-      lessonsLink.classList.add('nav-whatsapp');
-      siteHeader.insertBefore(lessonsLink,siteHeader.querySelector('.logo')||siteHeader.firstChild);
-    }
     toggle.classList.add('nav-theme');
-    siteHeader.insertBefore(toggle,menuButton);
+    siteHeader.insertBefore(toggle,menuButton.nextSibling);
+  }
+
+  // Website Lectures stays on-site, readable and draggable like AssistiveTouch.
+  // It is a link: a tap opens WhatsApp, while a drag only changes its position.
+  const lessonsLink=document.querySelector('.kitsamba-floating a, .sidebar a.whatsapp');
+  if(lessonsLink){
+    lessonsLink.classList.add('lessons-float');
+    const label=lessonsLink.querySelector('span');
+    if(label)label.textContent='Kitsamba Website Lectures';
+    lessonsLink.setAttribute('aria-label','Kitsamba Website Lectures on WhatsApp. Drag to move.');
+    lessonsLink.title='Kitsamba Website Lectures — drag to move, tap to join';
+    document.body.appendChild(lessonsLink);
+
+    const storageKey='kitsamba-lessons-position';
+    function placeLessons(left,top){
+      const box=lessonsLink.getBoundingClientRect();
+      const x=Math.max(8,Math.min(left,window.innerWidth-box.width-8));
+      const y=Math.max(8,Math.min(top,window.innerHeight-box.height-8));
+      lessonsLink.style.left=x+'px';
+      lessonsLink.style.top=y+'px';
+      lessonsLink.style.right='auto';
+      lessonsLink.style.bottom='auto';
+    }
+    try{
+      const saved=JSON.parse(localStorage.getItem(storageKey)||'null');
+      if(saved&&Number.isFinite(saved.x)&&Number.isFinite(saved.y)){
+        requestAnimationFrame(()=>placeLessons(saved.x,saved.y));
+      }
+    }catch(e){}
+    let drag=null,dragged=false,suppressClick=false;
+    lessonsLink.addEventListener('pointerdown',event=>{
+      if(event.button!==0)return;
+      const box=lessonsLink.getBoundingClientRect();
+      drag={id:event.pointerId,x:event.clientX,y:event.clientY,left:box.left,top:box.top};
+      dragged=false;
+      try{lessonsLink.setPointerCapture(event.pointerId)}catch(e){}
+    });
+    lessonsLink.addEventListener('pointermove',event=>{
+      if(!drag||event.pointerId!==drag.id)return;
+      const dx=event.clientX-drag.x,dy=event.clientY-drag.y;
+      if(!dragged&&Math.hypot(dx,dy)<7)return;
+      dragged=true;
+      placeLessons(drag.left+dx,drag.top+dy);
+      event.preventDefault();
+    });
+    function finishDrag(event){
+      if(!drag||event.pointerId!==drag.id)return;
+      if(dragged){
+        suppressClick=true;
+        const box=lessonsLink.getBoundingClientRect();
+        try{localStorage.setItem(storageKey,JSON.stringify({x:box.left,y:box.top}))}catch(e){}
+        setTimeout(()=>{suppressClick=false},500);
+      }
+      drag=null;
+    }
+    lessonsLink.addEventListener('pointerup',finishDrag);
+    lessonsLink.addEventListener('pointercancel',finishDrag);
+    lessonsLink.addEventListener('click',event=>{
+      if(suppressClick){event.preventDefault();event.stopImmediatePropagation();suppressClick=false}
+    },true);
+    window.addEventListener('resize',()=>{
+      if(lessonsLink.style.left){
+        const box=lessonsLink.getBoundingClientRect();
+        placeLessons(box.left,box.top);
+      }
+    });
   }
 
   function openMenu(open){

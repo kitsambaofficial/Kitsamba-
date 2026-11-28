@@ -162,18 +162,18 @@ h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(33px,4vw,55px);fo
  'If asked about your own service, say you are KITSAMBA AI, a website and general-knowledge assistant using a third-party AI provider.',
  'Kitsamba Joshua is a Ugandan website designer, web developer and creative writer. Kizora is a proposed social and messaging platform not yet launched. For business enquiries reach Kitsamba Joshua via WhatsApp +256 756 208 230.',
  'Keep answers helpful, balanced and easy to understand. Follow up naturally as part of the same chat.'
- ].join('\\n');
+ ].join('\n');
  let sending=false;
- const websiteBuildRequest=q=>/\\b(?:build|make|create|generate|code|design|develop|produce|write|give me|deliver)\\b[\\s\\S]{0,110}\\b(?:a |my |our |me a |full |complete |entire |whole )?(?:website|web site|landing page|site template|web app)\\b/i.test(q)
-   ||/\\b(?:website|web site|landing page)\\b[\\s\\S]{0,90}\\b(?:for me|entire code|full source|ready to deploy|copy.paste site)\\b/i.test(q);
+ const websiteBuildRequest=q=>/\b(?:build|make|create|generate|code|design|develop|produce|write|give me|deliver)\b[\s\S]{0,110}\b(?:a |my |our |me a |full |complete |entire |whole )?(?:website|web site|landing page|site template|web app)\b/i.test(q)
+   ||/\b(?:website|web site|landing page)\b[\s\S]{0,90}\b(?:for me|entire code|full source|ready to deploy|copy.paste site)\b/i.test(q);
  function websiteGuide(q){
-   return 'I can guide you through creating a website, but I do not build or deliver complete websites for visitors.\\n\\n1. Identify your website\'s purpose and audience.\\n2. List essential pages (Home, About, Services, Contact).\\n3. Sketch a layout for desktop and mobile.\\n4. Learn and use HTML for structure, CSS for design, and JavaScript for interactions.\\n5. Test accessibility, links, mobile layouts and performance.\\n6. Choose a domain and hosting provider, then publish and maintain it.\\n\\nTell me which step you want to learn, and I\'ll explain it in detail.';
+   return 'I can guide you through creating a website, but I do not build or deliver complete websites for visitors.\n\n1. Identify your website\'s purpose and audience.\n2. List essential pages (Home, About, Services, Contact).\n3. Sketch a layout for desktop and mobile.\n4. Learn and use HTML for structure, CSS for design, and JavaScript for interactions.\n5. Test accessibility, links, mobile layouts and performance.\n6. Choose a domain and hosting provider, then publish and maintain it.\n\nTell me which step you want to learn, and I\'ll explain it in detail.';
  }
  function answerText(response){
    if(typeof response==='string')return response;
    const content=response?.message?.content??response?.text??response?.content;
    if(typeof content==='string')return content;
-   if(Array.isArray(content))return content.filter(x=>x?.type==='text'&&typeof x.text==='string').map(x=>x.text).join('\\n');
+   if(Array.isArray(content))return content.filter(x=>x?.type==='text'&&typeof x.text==='string').map(x=>x.text).join('\n');
    return '';
  }
  async function sendChat(q){

@@ -1,0 +1,11 @@
+# Do not commit local secrets or API credentials.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+node_modules/
+dist/
+.netlify/
+*.log
+.DS_Store

@@ -112,7 +112,7 @@ h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(33px,4vw,55px);fo
 <div class="top-actions"><a class="top-link" href="https://kitsambaofficial.github.io/Kitsamba-/contact.html" target="_blank" rel="noopener">Contact ↗</a><button class="icon-btn" title="Start new chat" aria-label="New chat" id="topNewChat"><svg class="ico"><use href="#i-edit"/></svg></button><button class="icon-btn" id="themeBtn" title="Switch to dark mode" aria-label="Switch to dark mode"><svg class="ico"><use href="#i-moon"/></svg></button></div>
 </header>
 <div class="scroll-area" id="scrollArea">
-<section id="chatHome" class="home-screen"><div class="k-logo">K</div><h1>Where should we begin?</h1><p class="tagline">Ask about KITSAMBA, technology, and website lessons. General AI is being developed.</p></section>
+<section id="chatHome" class="home-screen"><div class="k-logo">K</div><h1>Where should we begin?</h1><p class="tagline">Ask almost anything. For websites, I teach you how to build them rather than doing the work for you.</p></section>
 <div class="chat-stream" id="chatStream" aria-live="polite"></div>
 <section class="view" id="projectsView"><div class="section-bar"><div><h1>Projects</h1><div class="subtitle">Keep related conversations and ideas together.</div></div><button class="action gold" id="createProject"><svg class="ico small"><use href="#i-plus"/></svg> New project</button></div><div class="project-cards" id="projectCards"></div></section>
 <section class="view" id="imagesView"><h1>Create images</h1><p class="subtitle">A dedicated place for image creation when an image-generation service is connected.</p><div class="image-entry"><label for="imagePrompt">Describe the image you want to create</label><textarea id="imagePrompt" placeholder="e.g. A clean, professional poster for a website design class"></textarea><div style="display:flex;align-items:center;gap:12px;margin-top:12px"><button class="action gold" id="imageGenerate" type="button"><svg class="ico small"><use href="#i-spark"/></svg> Create image</button><span class="status" style="margin:0">Not connected</span></div><p class="backend-note" id="imageStatus" role="status">This preview includes the image creation workspace, but no image generator has been connected. It will not display fake AI-generated results. Your own images can be uploaded to the Library.</p></div></section>
@@ -126,7 +126,7 @@ h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(33px,4vw,55px);fo
 <button class="feature-card" data-view="library"><svg class="ico"><use href="#i-library"/></svg><strong>Image library</strong><small>Upload your own images</small></button>
 <button class="feature-card" data-prompt="Teach me website design"><svg class="ico"><use href="#i-book"/></svg><strong>Learn web design</strong><small>HTML, CSS and hosting</small></button>
 </div>
-<form class="composer" id="messageForm"><textarea id="messageInput" rows="1" placeholder="How can I help you today?" aria-label="Message Kitsamba AI"></textarea><div class="composer-bottom"><button type="button" class="pill-mini" id="attachBtn" title="Upload image to library"><svg class="ico"><use href="#i-plus"/></svg> Attach</button><button type="button" class="pill-mini" id="toolsBtn"><svg class="ico"><use href="#i-spark"/></svg> Tools</button><span class="model-info">KITSAMBA AI</span><button class="sendbtn" title="Send" aria-label="Send message" type="submit"><svg class="ico"><use href="#i-arrow"/></svg></button></div></form><div class="hint">KITSAMBA's guide answers website questions. Full generative AI is not connected yet.</div></div>
+<form class="composer" id="messageForm"><textarea id="messageInput" rows="1" placeholder="How can I help you today?" aria-label="Message Kitsamba AI"></textarea><div class="composer-bottom"><button type="button" class="pill-mini" id="attachBtn" title="Upload image to library"><svg class="ico"><use href="#i-plus"/></svg> Attach</button><button type="button" class="pill-mini" id="toolsBtn"><svg class="ico"><use href="#i-spark"/></svg> Tools</button><span class="model-info">KITSAMBA AI</span><button class="sendbtn" title="Send" aria-label="Send message" type="submit"><svg class="ico"><use href="#i-arrow"/></svg></button></div></form><div class="hint">KITSAMBA AI answers questions without redirecting visitors. Website requests receive lessons, not full website generation. AI backend activation is pending.</div></div>
 </div></div>
 <script>
 (() => {
@@ -185,12 +185,55 @@ h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(33px,4vw,55px);fo
    if(/\b(?:image|picture|photo|library)\b/.test(s))return "You can add your own reference photos to this browser's local Library. AI image generation is not connected; this website will not pretend it made an image.";
    return "I don't have a full general-purpose AI model connected right now. I can guide you on website design, coding concepts, hosting and domains, or answer questions about KITSAMBA. Your chat remains on this website; an independent KITSAMBA AI backend would be needed for answers on almost any subject.";
  }
- function sendChat(q){
+ function activeBackend(){
+   // Once deployed to Netlify, visitors remain on the same site and use its private AI function.
+   // A dedicated API URL can also be configured for the existing GitHub Pages address later.
+   const configured=String(window.KITSAMBA_AI_API_URL||'').trim();
+   if(configured)return configured;
+   if(location.hostname==='kitsambaofficial.github.io')return null;
+   return '/api/chat';
+ }
+ const liveEndpoint=activeBackend();
+ const hint=document.querySelector('.hint');
+ if(hint)hint.textContent=liveEndpoint
+   ? 'KITSAMBA AI answers questions here. Website-building requests receive lessons, not finished websites. Chats are saved locally in your browser.'
+   : 'The full AI backend is awaiting activation. The local website-learning guide is available; you remain on KITSAMBA.';
+ async function sendChat(q){
    if(sending)return;
    if(!currentId){currentId='chat-'+Date.now();chats.push({id:currentId,title:q.slice(0,34)+(q.length>34?'…':''),messages:[]})}
-   const c=currentChat();if(!c)return;
-   c.messages.push({role:'user',text:q},{role:'assistant',text:localAnswer(q)});
+   const activeId=currentId,c=currentChat();if(!c)return;
+   c.messages.push({role:'user',text:q});
+   const aiMessage={role:'assistant',text:'Thinking…'};c.messages.push(aiMessage);
    store('kitsamba-preview-chats',chats);renderRecents();view('chat');
+   sending=true;
+   const sendButton=$('messageForm').querySelector('button[type="submit"]');
+   if(sendButton)sendButton.disabled=true;
+   try {
+     if(!liveEndpoint){ aiMessage.text=localAnswer(q); }
+     else if(websiteBuildRequest(q)&&!wantsWebsiteTeaching(q)){ aiMessage.text=websiteGuide(); }
+     else {
+       const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),55000);
+       try{
+         const messages=c.messages.slice(0,-1).slice(-22).map(m=>({
+           role:m.role,content:m.text.length>3200?m.text.slice(0,3200):m.text
+         }));
+         const result=await fetch(liveEndpoint,{
+           method:'POST',headers:{'Content-Type':'application/json'},
+           body:JSON.stringify({messages}),signal:ctrl.signal,credentials:'omit'
+         });
+         const data=await result.json().catch(()=>({}));
+         if(!result.ok)throw Error(data.error || (result.status===429?'Please wait a minute before asking again.':'The AI could not answer right now.'));
+         if(typeof data.reply!=='string'||!data.reply.trim())throw Error('The AI returned an empty response.');
+         aiMessage.text=data.reply.trim();
+       }finally{clearTimeout(timer)}
+     }
+   }catch(error){
+     aiMessage.text='KITSAMBA AI could not respond: '+String(error?.name==='AbortError'?'The request timed out. Please try again.':error?.message||'Unknown error.');
+   }finally{
+     sending=false;if(sendButton)sendButton.disabled=false;
+     store('kitsamba-preview-chats',chats);
+     if(currentId===activeId&&currentView==='chat')renderMessages();
+   }
  }
  $('messageForm').onsubmit=e=>{e.preventDefault();const q=$('messageInput').value.trim();if(!q||sending)return;$('messageInput').value='';sendChat(q)};
  $('messageInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('messageForm').requestSubmit()}});

@@ -65,6 +65,9 @@ h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(33px,4vw,55px);fo
 .image-result img{width:100%;max-height:530px;object-fit:contain;border:1px solid var(--stroke);border-radius:11px;display:block;background:var(--bg)}
 .image-result .download-image{display:inline-flex;align-items:center;justify-content:center;margin-top:12px;padding:10px 17px;border:1px solid var(--stroke);border-radius:999px;text-decoration:none;font-weight:750;font-size:13px}
 .image-result .image-created-note{color:var(--dim);font-size:12px;margin-top:9px}
+
+.lib-actions{display:flex;justify-content:space-between;gap:5px;padding:7px 8px!important;align-items:center;border-top:1px solid var(--stroke)}
+.lib-actions a,.lib-actions button{font-size:11px;font-weight:730;color:var(--text);background:transparent;border:0;cursor:pointer;text-decoration:underline;padding:4px 3px}
 </style>
 <link rel="stylesheet" href="assets/lessons.css?v=theme-5">
 <style>
@@ -290,7 +293,31 @@ h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(33px,4vw,55px);fo
  let db=null,images=[];
  function openDB(){return new Promise((resolve,reject)=>{if(!('indexedDB' in window)){reject(Error('IndexedDB unavailable'));return}const req=indexedDB.open('kitsamba-preview-image-library',1);req.onupgradeneeded=()=>{req.result.createObjectStore('files',{keyPath:'id'})};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
  async function initImages(){try{db=await openDB();const tx=db.transaction('files','readonly');const req=tx.objectStore('files').getAll();req.onsuccess=()=>{images=req.result||[];renderLibrary()}}catch(e){$('libraryEmpty').querySelector('p').textContent='Image storage is unavailable in this browser; uploads will not be saved.'}}
- function renderLibrary(){const gallery=$('libraryImages');gallery.replaceChildren();$('libraryEmpty').style.display=images.length?'none':'block';images.slice().reverse().forEach(item=>{let box=mk('div','thumb');let img=document.createElement('img');img.src=item.data;img.alt=item.name;img.loading='lazy';let text=mk('div','',item.name);box.append(img,text);gallery.append(box)})}
+ function renderLibrary(){
+   const gallery=$('libraryImages');gallery.replaceChildren();
+   $('libraryEmpty').style.display=images.length?'none':'block';
+   images.slice().reverse().forEach(item=>{
+     const box=mk('div','thumb');
+     const img=mk('img');img.src=item.data;img.alt=item.name;img.loading='lazy';
+     const label=mk('div','',item.source==='Grok Imagine'?'Grok · '+item.name:item.name);
+     const actions=mk('div','lib-actions');
+     const download=mk('a','','Download');download.href=item.data;download.download=item.name;
+     const remove=mk('button','','Delete');remove.type='button';remove.setAttribute('aria-label','Delete '+item.name);
+     remove.onclick=async()=>{
+       if(!confirm('Delete this image from the Library on this device?'))return;
+       if(db){
+         try{
+           await new Promise((resolve,reject)=>{
+             const tx=db.transaction('files','readwrite');tx.objectStore('files').delete(item.id);
+             tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);
+           });
+         }catch(error){alert('The browser could not delete the image right now.');return;}
+       }
+       images=images.filter(x=>x.id!==item.id);renderLibrary();
+     };
+     actions.append(download,remove);box.append(img,label,actions);gallery.append(box);
+   });
+ }
  async function addImages(files){for(const f of Array.from(files||[])){if(!f.type.startsWith('image/'))continue;if(f.size>3500000){alert('Please use an image smaller than 3.5 MB in this workspace.');continue}
   const data=await new Promise(resolve=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.readAsDataURL(f)});const item={id:'image-'+Date.now()+'-'+Math.random(),name:f.name,data,added:Date.now()};images.push(item);if(db){try{const tx=db.transaction('files','readwrite');tx.objectStore('files').put(item)}catch(e){}}}renderLibrary();view('library')}
  $('uploadBtn').onclick=$('attachBtn').onclick=()=>$('fileUpload').click();$('fileUpload').addEventListener('change',e=>{addImages(e.target.files);e.target.value='' });

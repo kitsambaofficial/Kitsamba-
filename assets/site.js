@@ -10,6 +10,7 @@
     const theme=mode==='dark'?'dark':'light';
     root.dataset.theme=theme;
     root.style.colorScheme='only light'; // Prevent Android's automatic gray recoloring.
+    const themeMeta=document.querySelector('meta[name="theme-color"]');if(themeMeta)themeMeta.content=theme==='dark'?'#000000':'#ffffff';
     const b=document.getElementById('kitsamba-theme-floating');
     if(b){b.innerHTML=theme==='dark'?sunIcon:moonIcon;b.setAttribute('aria-label',theme==='dark'?'Switch to light mode':'Switch to dark mode');b.setAttribute('aria-pressed',String(theme==='dark'));b.title=theme==='dark'?'Switch to white mode':'Switch to black mode'}
     try{localStorage.setItem('kitsamba-theme',theme);localStorage.setItem('theme',theme)}catch(e){}
@@ -98,11 +99,20 @@
     menu.hidden=!open;menuButton.setAttribute('aria-expanded',String(open));
     menuButton.textContent=open?'Close ×':'Menu ☰';
     document.body.style.overflow=open?'hidden':'';
+    if(open)requestAnimationFrame(()=>menu.querySelector('a[href]')?.focus());
   }
   if(menu&&menuButton){
     openMenu(false);
     menuButton.addEventListener('click',()=>openMenu(menu.hidden));
-    document.addEventListener('keydown',e=>{if(e.key==='Escape')openMenu(false)});
+    document.addEventListener('keydown',e=>{
+      if(menu.hidden)return;
+      if(e.key==='Escape'){e.preventDefault();openMenu(false);menuButton.focus();return}
+      if(e.key==='Tab'){
+        const focusables=[menuButton,...menu.querySelectorAll('a[href]')];
+        if(e.shiftKey&&document.activeElement===focusables[0]){e.preventDefault();focusables[focusables.length-1].focus()}
+        else if(!e.shiftKey&&document.activeElement===focusables[focusables.length-1]){e.preventDefault();focusables[0].focus()}
+      }
+    });
     menu.querySelectorAll('a').forEach(a=>{
       if(a.getAttribute('href')===(location.pathname.split('/').pop()||'index.html'))a.setAttribute('aria-current','page');
       a.addEventListener('click',()=>openMenu(false));
@@ -123,6 +133,34 @@
       window.location.href=url;
     });
   });
+  // Accessible in-page photo gallery: no new tab, arrow keys and Escape supported.
+  const photos=Array.from(document.querySelectorAll('[data-gallery-image]'));
+  if(photos.length && typeof HTMLDialogElement!=='undefined'){
+    const dialog=document.createElement('dialog');dialog.className='gallery-lightbox';dialog.setAttribute('aria-label','KITSAMBA photo viewer');
+    const inner=document.createElement('div');inner.className='gallery-lightbox-inner';
+    const toolbar=document.createElement('div');toolbar.className='gallery-lightbox-top';
+    const counter=document.createElement('strong');counter.setAttribute('aria-live','polite');
+    const actions=document.createElement('div');actions.className='gallery-lightbox-controls';
+    const button=(label)=>{const b=document.createElement('button');b.type='button';b.textContent=label;return b;};
+    const prev=button('← Previous'),next=button('Next →'),close=button('Close ×');
+    actions.append(prev,next,close);toolbar.append(counter,actions);
+    const img=document.createElement('img');img.className='gallery-lightbox-image';
+    const caption=document.createElement('p');caption.className='gallery-lightbox-caption';
+    inner.append(toolbar,img,caption);dialog.append(inner);document.body.append(dialog);
+    let current=0;
+    function show(i){
+      current=(i+photos.length)%photos.length;
+      const a=photos[current];img.src=a.href;img.alt=a.querySelector('img')?.alt||'Gallery photograph';
+      caption.textContent=img.alt;counter.textContent=(current+1)+' / '+photos.length;
+      if(!dialog.open)dialog.showModal();close.focus();
+    }
+    prev.addEventListener('click',()=>show(current-1));next.addEventListener('click',()=>show(current+1));
+    close.addEventListener('click',()=>dialog.close());
+    dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+    dialog.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();show(current-1)}else if(e.key==='ArrowRight'){e.preventDefault();show(current+1)}});
+    dialog.addEventListener('close',()=>photos[current]?.focus());
+    photos.forEach((a,i)=>a.addEventListener('click',e=>{e.preventDefault();show(i)}));
+  }
   const prompt=document.getElementById('prompt');
   const chatForm=document.getElementById('aiform');
   if(prompt&&chatForm){

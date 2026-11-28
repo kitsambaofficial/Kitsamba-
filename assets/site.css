@@ -1,4 +1,4 @@
-@import url("./lessons.css?v=theme-5");
+@import url("./lessons.css?v=design-6");
 /* KITSAMBA — one authoritative stylesheet. Light: white/black. Dark: black/white. */
 /* Prevent Android auto-dark from turning pure white into gray. Manual theme remains explicit. */
 :root{color-scheme:only light;--bg:#ffffff;--fg:#000000;--gold:#D4AF37;--gold-hover:#F2D66D}
@@ -125,3 +125,31 @@ body:has(#home) .hero .intro h1{font-size:clamp(56px,8vw,118px)}
  body:has(#home) .hero .intro{width:100%;padding:48px 5vw 44px;justify-content:flex-end}
  body:has(#home) .hero .intro h1{font-size:clamp(51px,11vw,84px)}
 }
+
+/* Site design update — accessibility, richer homepage and in-page gallery */
+.skip-link{position:fixed;left:16px;top:0;transform:translateY(-150%);z-index:1000;background:var(--gold);color:#000!important;padding:11px 17px;border-radius:0 0 9px 9px;font-weight:800;text-decoration:none}
+.skip-link:focus{transform:translateY(0)}main:focus{outline:none}
+.small-note{font-size:13px;opacity:.8}
+.home-features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:33px 0}
+.home-feature{border:1px solid var(--fg);border-radius:18px;padding:26px 23px;min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+.home-feature .feature-number{font-size:11px;font-weight:850;letter-spacing:1.6px}
+.home-feature h3{font-size:clamp(22px,2.5vw,30px);line-height:1.15;letter-spacing:-.04em;margin:24px 0 12px}
+.home-feature p{font-size:15px;line-height:1.7;margin:0 0 20px}
+.home-feature a{font-size:14px;font-weight:850;margin-top:auto;text-underline-offset:5px}
+.home-feature a:hover{text-decoration-thickness:2px}
+.home-discover{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:25px}
+.home-discover a{padding:18px 5px;border-top:2px solid var(--fg);font-weight:800;text-decoration:none}
+.home-discover a:hover{text-decoration:underline}
+.home-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:25px}
+.kitsamba-floating:empty{display:none}
+.gallery-lightbox{position:fixed;inset:0;margin:auto;width:min(1100px,94vw);max-height:94dvh;padding:0;border:1.5px solid var(--fg);border-radius:17px;background:var(--bg);color:var(--fg);overflow:hidden}
+.gallery-lightbox::backdrop{background:rgba(0,0,0,.86);backdrop-filter:blur(3px)}
+.gallery-lightbox-inner{display:flex;flex-direction:column;max-height:93dvh;padding:12px}
+.gallery-lightbox-top{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:1px 4px 10px}
+.gallery-lightbox-controls{display:flex;gap:7px}
+.gallery-lightbox-controls button{border-radius:12px;padding:9px 13px}
+.gallery-lightbox-image{display:block;width:100%;max-height:calc(93dvh - 100px);height:auto;object-fit:contain}
+.gallery-lightbox-caption{font-size:13px;margin:8px 6px}
+.gallerygrid a:focus-visible img{outline:4px solid var(--gold);outline-offset:2px}
+@media(max-width:850px){.home-features,.home-discover{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.home-features,.home-discover{grid-template-columns:1fr;gap:12px}.home-feature{padding:22px}.homeblock h2{font-size:clamp(31px,8vw,45px)}.home-discover a{padding:17px 5px}.gallery-lightbox{width:98vw;max-height:95dvh}.gallery-lightbox-inner{max-height:95dvh;padding:8px}.gallery-lightbox-image{max-height:calc(95dvh - 100px)}.gallery-lightbox-controls button{padding:8px 10px;font-size:12px}}

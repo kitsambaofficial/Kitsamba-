@@ -2,12 +2,16 @@
 (function(){
   'use strict';
   const root=document.documentElement;
+  // Sun and moon icon approach adapted from Kitsamba Writes Africa's theme.js.
+  const sunIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path></svg>';
+  const moonIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"></path></svg>';
   const getStored=()=>{try{return localStorage.getItem('kitsamba-theme')||localStorage.getItem('theme')}catch(e){return null}};
   const setTheme=(mode)=>{
     const theme=mode==='dark'?'dark':'light';
     root.dataset.theme=theme;
+    root.style.colorScheme='only light'; // Prevent Android's automatic gray recoloring.
     const b=document.getElementById('kitsamba-theme-floating');
-    if(b){b.setAttribute('aria-label',theme==='dark'?'Switch to light mode':'Switch to dark mode');b.setAttribute('aria-pressed',String(theme==='dark'));b.title=theme==='dark'?'Switch to white mode':'Switch to black mode'}
+    if(b){b.innerHTML=theme==='dark'?sunIcon:moonIcon;b.setAttribute('aria-label',theme==='dark'?'Switch to light mode':'Switch to dark mode');b.setAttribute('aria-pressed',String(theme==='dark'));b.title=theme==='dark'?'Switch to white mode':'Switch to black mode'}
     try{localStorage.setItem('kitsamba-theme',theme);localStorage.setItem('theme',theme)}catch(e){}
   };
   setTheme(root.dataset.theme||getStored()||'light');

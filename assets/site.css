@@ -1,6 +1,7 @@
 /* KITSAMBA — one authoritative stylesheet. Light: white/black. Dark: black/white. */
-:root{color-scheme:light;--bg:#ffffff;--fg:#000000;--gold:#D4AF37;--gold-hover:#F2D66D}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#000000;--fg:#ffffff}
+/* Prevent Android auto-dark from turning pure white into gray. Manual theme remains explicit. */
+:root{color-scheme:only light;--bg:#ffffff;--fg:#000000;--gold:#D4AF37;--gold-hover:#F2D66D}
+:root[data-theme="dark"]{color-scheme:only light;--bg:#000000;--fg:#ffffff}
 *,*::before,*::after{box-sizing:border-box}
 html{background:var(--bg);color:var(--fg);scroll-behavior:smooth}
 body{margin:0;min-height:100vh;background:var(--bg);color:var(--fg);font:16px/1.7 Arial,Helvetica,sans-serif}
@@ -60,7 +61,8 @@ input,textarea{display:block;width:100%;min-width:0;border:1px solid var(--fg);b
 .kitsamba-floating button,.kitsamba-floating a{background:var(--gold)!important;color:#000000!important;border:2px solid #000!important;box-shadow:0 3px 0 #0004;font-weight:900}
 .kitsamba-floating button{width:52px;height:52px;border-radius:50%;padding:0;font-size:28px;line-height:1}
 .kitsamba-floating a{min-height:49px;border-radius:28px;padding:11px 14px;display:flex;align-items:center;gap:9px;text-decoration:none;font-size:13px;line-height:1.2;max-width:210px}
-.kitsamba-floating a svg{width:22px;height:22px;flex-shrink:0}.kitsamba-floating button:hover,.kitsamba-floating a:hover{background:var(--gold-hover)!important;opacity:1}
+.kitsamba-floating a svg{width:22px;height:22px;flex-shrink:0}.kitsamba-floating button svg{display:block;width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.kitsamba-floating button:hover,.kitsamba-floating a:hover{background:var(--gold-hover)!important;opacity:1}
 @media(max-width:800px){header{height:66px;padding:0 5vw}.logo strong{font-size:19px}.logo svg{width:32px;height:32px}nav{top:66px}.menulinks{grid-template-columns:1fr;margin:15px 0}.menulinks a{font-size:22px;padding:10px 0}main{padding:33px 5vw 65px}.hero{min-height:unset;grid-template-columns:1fr}.hero::after{grid-column:1;grid-row:1;min-height:51svh;background-position:center 35%}.hero .intro{grid-column:1;grid-row:2;padding:40px 5vw 50px}.hero .intro h1{font-size:clamp(56px,11vw,110px)}.hero .intro h2{max-width:35ch}.homeblock{padding:48px 5vw}.footgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.footgrid>div:first-child{grid-column:1/-1}.footintro{align-items:flex-start;flex-direction:column}.simpleai{grid-template-columns:1fr}.simpleaiside{border-right:0;border-bottom:1px solid var(--fg);flex-direction:row;flex-wrap:wrap}.simpleaiside p{display:none}}
 @media(max-width:600px){.theorytitles{grid-template-columns:1fr}.gallerygrid{grid-template-columns:repeat(2,minmax(0,1fr))}.biophotos{gap:4px}.footgrid{grid-template-columns:1fr 1fr}.footgrid>div:first-child{grid-column:1/-1}.kitsamba-floating{right:8px;gap:9px}.kitsamba-floating a{max-width:168px;font-size:12px;padding:10px 10px}.kitsamba-floating button{width:46px;height:46px;font-size:25px}.footbottom{align-items:flex-start;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}

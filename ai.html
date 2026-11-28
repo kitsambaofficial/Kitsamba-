@@ -106,21 +106,21 @@ h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(33px,4vw,55px);fo
 <div class="top-actions"><a class="top-link" href="https://kitsambaofficial.github.io/Kitsamba-/contact.html" target="_blank" rel="noopener">Contact ↗</a><button class="icon-btn" title="Start new chat" aria-label="New chat" id="topNewChat"><svg class="ico"><use href="#i-edit"/></svg></button><button class="icon-btn" id="themeBtn" title="Switch to dark mode" aria-label="Switch to dark mode"><svg class="ico"><use href="#i-moon"/></svg></button></div>
 </header>
 <div class="scroll-area" id="scrollArea">
-<section id="chatHome" class="home-screen"><div class="k-logo">K</div><h1>Where should we begin?</h1><p class="tagline">Write, explore ideas, build projects, and learn with KITSAMBA.</p></section>
+<section id="chatHome" class="home-screen"><div class="k-logo">K</div><h1>Where should we begin?</h1><p class="tagline">Ask me about almost anything. For websites, I teach and guide you instead of building them.</p></section>
 <div class="chat-stream" id="chatStream" aria-live="polite"></div>
 <section class="view" id="projectsView"><div class="section-bar"><div><h1>Projects</h1><div class="subtitle">Keep related conversations and ideas together.</div></div><button class="action gold" id="createProject"><svg class="ico small"><use href="#i-plus"/></svg> New project</button></div><div class="project-cards" id="projectCards"></div></section>
 <section class="view" id="imagesView"><h1>Create images</h1><p class="subtitle">A dedicated place for image creation when an image-generation service is connected.</p><div class="image-entry"><label for="imagePrompt">Describe the image you want to create</label><textarea id="imagePrompt" placeholder="e.g. A clean, professional poster for a website design class"></textarea><div style="display:flex;align-items:center;gap:12px;margin-top:12px"><button class="action gold" id="imageGenerate" type="button"><svg class="ico small"><use href="#i-spark"/></svg> Create image</button><span class="status" style="margin:0">Not connected</span></div><p class="backend-note" id="imageStatus" role="status">This preview includes the image creation workspace, but no image generator has been connected. It will not display fake AI-generated results. Your own images can be uploaded to the Library.</p></div></section>
 <section class="view" id="libraryView"><div class="section-bar"><div><h1>Library</h1><p class="subtitle">Your uploaded reference images, stored locally in your browser.</p></div><button class="action gold" id="uploadBtn"><svg class="ico small"><use href="#i-plus"/></svg> Add image</button></div><label for="fileUpload" class="upload-target"><svg class="ico"><use href="#i-image"/></svg> Choose an image from your device · JPG, PNG or WebP</label><input class="sr-only" id="fileUpload" type="file" accept="image/jpeg,image/png,image/webp" multiple><div id="libraryImages" class="thumb-grid"></div><div id="libraryEmpty" class="empty-state"><svg class="ico"><use href="#i-library"/></svg><h3>Your library is ready</h3><p>Add your own photos or reference images. They're saved locally in your browser, not uploaded to a server.</p></div></section>
 </div>
 <div class="composer-block" id="composerBlock"><div id="featureGrid" class="home-feature-grid">
-<button class="feature-card" data-prompt="Help me plan a website"><svg class="ico"><use href="#i-code"/></svg><strong>Build a website</strong><small>Plan pages and features</small></button>
+<button class="feature-card" data-prompt="Teach me how to plan and make my own website"><svg class="ico"><use href="#i-code"/></svg><strong>Learn website design</strong><small>Step-by-step guidance only</small></button>
 <button class="feature-card" data-prompt="Help me write a story"><svg class="ico"><use href="#i-edit"/></svg><strong>Write a story</strong><small>Writing and creative support</small></button>
 <button class="feature-card" data-view="projects"><svg class="ico"><use href="#i-project"/></svg><strong>Projects</strong><small>Organize your ideas</small></button>
 <button class="feature-card" data-view="images"><svg class="ico"><use href="#i-image"/></svg><strong>Create images</strong><small>Image workspace</small></button>
 <button class="feature-card" data-view="library"><svg class="ico"><use href="#i-library"/></svg><strong>Image library</strong><small>Upload your own images</small></button>
 <button class="feature-card" data-prompt="Teach me website design"><svg class="ico"><use href="#i-book"/></svg><strong>Learn web design</strong><small>HTML, CSS and hosting</small></button>
 </div>
-<form class="composer" id="messageForm"><textarea id="messageInput" rows="1" placeholder="How can I help you today?" aria-label="Message Kitsamba AI"></textarea><div class="composer-bottom"><button type="button" class="pill-mini" id="attachBtn" title="Upload image to library"><svg class="ico"><use href="#i-plus"/></svg> Attach</button><button type="button" class="pill-mini" id="toolsBtn"><svg class="ico"><use href="#i-spark"/></svg> Tools</button><span class="model-info">KITSAMBA guide</span><button class="sendbtn" title="Send" aria-label="Send message" type="submit"><svg class="ico"><use href="#i-arrow"/></svg></button></div></form><div class="hint">KITSAMBA's guide answers website questions. Full generative AI is not connected yet.</div></div>
+<form class="composer" id="messageForm"><textarea id="messageInput" rows="1" placeholder="How can I help you today?" aria-label="Message Kitsamba AI"></textarea><div class="composer-bottom"><button type="button" class="pill-mini" id="attachBtn" title="Upload image to library"><svg class="ico"><use href="#i-plus"/></svg> Attach</button><button type="button" class="pill-mini" id="toolsBtn"><svg class="ico"><use href="#i-spark"/></svg> Tools</button><span class="model-info">KITSAMBA AI</span><button class="sendbtn" title="Send" aria-label="Send message" type="submit"><svg class="ico"><use href="#i-arrow"/></svg></button></div></form><div class="hint">KITSAMBA's guide answers website questions. Full generative AI is not connected yet.</div></div>
 </div></div>
 <script>
 (() => {
@@ -131,7 +131,7 @@ h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(33px,4vw,55px);fo
  const load=(key,def)=>{try{return JSON.parse(localStorage.getItem(key))||def}catch(e){return def}};
  const mk=(tag,cl,txt)=>{const el=document.createElement(tag);if(cl)el.className=cl;if(txt!==undefined)el.textContent=txt;return el};
  const titles={chat:'KITSAMBA AI',projects:'Projects',images:'Create images',library:'Library'};
- const titleSub={chat:'Creative workspace',projects:'Organize your ideas',images:'Image creation workspace',library:'Personal image library'};
+ const titleSub={chat:'Ask anything · website guidance, not website building',projects:'Organize your ideas',images:'Image creation workspace',library:'Personal image library'};
  function setTheme(mode){root.dataset.theme=mode==='dark'?'dark':'light';$('themeBtn').innerHTML=`<svg class="ico"><use href="#i-${root.dataset.theme==='dark'?'sun':'moon'}"/></svg>`;$('themeBtn').title='Switch to '+(root.dataset.theme==='dark'?'light':'dark')+' mode';$('themeBtn').setAttribute('aria-label',$('themeBtn').title);try{localStorage.setItem('kitsamba-theme',root.dataset.theme)}catch(e){}}
  setTheme(root.dataset.theme);
  $('themeBtn').onclick=()=>setTheme(root.dataset.theme==='dark'?'light':'dark');
@@ -151,23 +151,61 @@ h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(33px,4vw,55px);fo
  function renderRecents(){const list=$('recents');list.replaceChildren();if(!chats.length){list.append(mk('div','empty-recents','No conversations yet'));return}
  chats.slice().reverse().slice(0,10).forEach(c=>{let b=mk('button','recent-item'+(c.id===currentId?' selected':''),c.title);b.onclick=()=>{currentId=c.id;view('chat');renderRecents()};list.append(b)})}
  function renderMessages(){const stream=$('chatStream');stream.replaceChildren();const c=currentChat();if(!c||!c.messages.length){$('chatHome').style.display='flex';stream.classList.remove('visible');$('featureGrid').style.display='grid';return}
-  $('chatHome').style.display='none';stream.classList.add('visible');$('featureGrid').style.display='none';c.messages.forEach(m=>{const card=mk('div','chat-bubble '+m.role);card.append(mk('strong','',m.role==='user'?'You':'KITSAMBA guide'));card.append(mk('p','',m.text));stream.append(card)});$('scrollArea').scrollTop=$('scrollArea').scrollHeight}
- const rules=[
- ['website design','A good website starts with a clear purpose and simple navigation. Plan your pages, develop with HTML, CSS and JavaScript, test on phones, and then publish. Explore Kitsamba’s Web Design Theories for a detailed guide.'],
- ['website','To plan a website, start with your audience, main pages, content, and what visitors should do. Kitsamba Joshua provides website design services. You can contact him via WhatsApp: +256 756 208 230.'],
- ['kizora','Kizora is a planned social networking and messaging platform for web and mobile. It has not launched, and development is on hold while funding is sought.'],
- ['kitsamba','Kitsamba Joshua is a Ugandan website designer, web developer and creative writer. His work brings together digital projects, learning and storytelling.'],
- ['story','For a story, begin with a clear character, their goal, an obstacle, and the change they experience. Try outlining three acts: beginning, conflict, and resolution.'],
- ['sponsor','For sponsorship and collaboration, contact Kitsamba Joshua on WhatsApp: +256 756 208 230.'],
- ['contact','Contact Kitsamba Joshua on WhatsApp: +256 756 208 230, or visit the website’s Contact page.'],
- ['project','You can create a project here to group your ideas. The project workspace in this preview is saved in this browser.'],
- ['hello','Hello! Ask about Kitsamba Joshua, Kizora, website design, writing or partnership.'],
- ['hi','Hello! Ask about Kitsamba Joshua, Kizora, website design, writing or partnership.']
- ];
- function reply(q){const s=q.toLowerCase();for(const [key,a] of rules)if(s.includes(key))return a;return 'This preview includes a local informational guide, not a full AI model. I can answer basic questions about Kitsamba Joshua, websites, Kizora and projects. For more, please contact Kitsamba on WhatsApp.'}
- function sendChat(q){if(!currentId){currentId='chat-'+Date.now();chats.push({id:currentId,title:q.slice(0,34)+(q.length>34?'…':''),messages:[]})}
-  const c=currentChat();c.messages.push({role:'user',text:q},{role:'assistant',text:reply(q)});store('kitsamba-preview-chats',chats);renderRecents();view('chat')}
- $('messageForm').onsubmit=e=>{e.preventDefault();const q=$('messageInput').value.trim();if(!q)return;$('messageInput').value='';sendChat(q)};
+  $('chatHome').style.display='none';stream.classList.add('visible');$('featureGrid').style.display='none';c.messages.forEach(m=>{const card=mk('div','chat-bubble '+m.role);card.append(mk('strong','',m.role==='user'?'You':'KITSAMBA AI'));card.append(mk('p','',m.text));stream.append(card)});$('scrollArea').scrollTop=$('scrollArea').scrollHeight}
+ const AI_POLICY=[
+ 'You are KITSAMBA AI, a versatile general-purpose conversational assistant on the official KITSAMBA website.',
+ 'Answer questions across science, education, mathematics, history, technology, language, creativity, practical skills and general knowledge. Give substantial relevant replies and acknowledge uncertainty when appropriate.',
+ 'IMPORTANT WEBSITE-SPECIFIC RULE: You are a WEBSITE DESIGN TEACHER and ADVISOR, not a website builder. You may explain planning, user experience, HTML, CSS, JavaScript, domains, hosting, design, debugging, accessibility and publishing, with short educational examples.',
+ 'Never create, generate, assemble, write, or deliver a complete website, a full landing page, full multipage HTML/CSS/JS code, downloadable website, deployable template, or implementation for a visitor, even when asked directly. Do not claim to have built or published websites. Instead provide a clear step-by-step guide so that the user can create their own website.',
+ 'Do not write copy-paste full-site source files. Small teaching examples that explain one concept are permitted.',
+ 'You have no abilities to execute code, browse the live web, inspect real-time events, or directly build or deploy applications. Do not imply otherwise.',
+ 'If asked about your own service, say you are KITSAMBA AI, a website and general-knowledge assistant using a third-party AI provider.',
+ 'Kitsamba Joshua is a Ugandan website designer, web developer and creative writer. Kizora is a proposed social and messaging platform not yet launched. For business enquiries reach Kitsamba Joshua via WhatsApp +256 756 208 230.',
+ 'Keep answers helpful, balanced and easy to understand. Follow up naturally as part of the same chat.'
+ ].join('\\n');
+ let sending=false;
+ const websiteBuildRequest=q=>/\\b(?:build|make|create|generate|code|design|develop|produce|write|give me|deliver)\\b[\\s\\S]{0,110}\\b(?:a |my |our |me a |full |complete |entire |whole )?(?:website|web site|landing page|site template|web app)\\b/i.test(q)
+   ||/\\b(?:website|web site|landing page)\\b[\\s\\S]{0,90}\\b(?:for me|entire code|full source|ready to deploy|copy.paste site)\\b/i.test(q);
+ function websiteGuide(q){
+   return 'I can guide you through creating a website, but I do not build or deliver complete websites for visitors.\\n\\n1. Identify your website\'s purpose and audience.\\n2. List essential pages (Home, About, Services, Contact).\\n3. Sketch a layout for desktop and mobile.\\n4. Learn and use HTML for structure, CSS for design, and JavaScript for interactions.\\n5. Test accessibility, links, mobile layouts and performance.\\n6. Choose a domain and hosting provider, then publish and maintain it.\\n\\nTell me which step you want to learn, and I\'ll explain it in detail.';
+ }
+ function answerText(response){
+   if(typeof response==='string')return response;
+   const content=response?.message?.content??response?.text??response?.content;
+   if(typeof content==='string')return content;
+   if(Array.isArray(content))return content.filter(x=>x?.type==='text'&&typeof x.text==='string').map(x=>x.text).join('\\n');
+   return '';
+ }
+ async function sendChat(q){
+   if(sending)return;
+   if(!currentId){currentId='chat-'+Date.now();chats.push({id:currentId,title:q.slice(0,34)+(q.length>34?'…':''),messages:[]})}
+   const chatId=currentId,c=currentChat();if(!c)return;
+   c.messages.push({role:'user',text:q});store('kitsamba-preview-chats',chats);renderRecents();view('chat');
+   const replyPosition=c.messages.length;
+   c.messages.push({role:'assistant',text:'Thinking…'});renderMessages();
+   sending=true;
+   const sendBtn=$('messageForm').querySelector('button[type="submit"]');if(sendBtn)sendBtn.disabled=true;
+   try{
+     let text;
+     if(websiteBuildRequest(q)){text=websiteGuide(q);}
+     else{
+       if(!window.puter?.ai?.chat)throw Error('AI service is unavailable. Check your internet connection and reload this page.');
+       const history=c.messages.slice(0,-1).slice(-22).map(m=>({role:m.role,content:m.text}));
+       const response=await window.puter.ai.chat([{role:'system',content:AI_POLICY},...history],{normalize:true,max_tokens:1500});
+       text=answerText(response).trim();
+       if(!text)throw Error('The AI returned an empty response. Please try again.');
+     }
+     c.messages[replyPosition].text=text;
+   }catch(err){
+     const detail=String(err?.message||err||'Unknown error').slice(0,200);
+     c.messages[replyPosition].text='I could not reach the AI service right now. '+detail+' You can try again shortly. A Puter sign-in or usage allowance may be required.';
+   }finally{
+     sending=false;if(sendBtn)sendBtn.disabled=false;
+     store('kitsamba-preview-chats',chats);renderRecents();
+     if(currentId===chatId&&currentView==='chat')renderMessages();
+   }
+ }
+ $('messageForm').onsubmit=e=>{e.preventDefault();const q=$('messageInput').value.trim();if(!q||sending)return;$('messageInput').value='';sendChat(q)};
  $('messageInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('messageForm').requestSubmit()}});
  $('newChatBtn').onclick=$('topNewChat').onclick=$('quickChat').onclick=newChat;
  $('brandHome').onclick=e=>{e.preventDefault();newChat()};
@@ -191,4 +229,4 @@ h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(33px,4vw,55px);fo
  chats=load('kitsamba-preview-chats',[]);projects=load('kitsamba-preview-projects',[]);renderRecents();renderProjects();view('chat');initImages();
 })();
 </script>
-</body></html>
+<script src="https://js.puter.com/v2/" defer></script></body></html>

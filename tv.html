@@ -78,7 +78,7 @@ subjects.forEach(s=>{s.hidden=topic!=='All'&&s.id!=='ktv-'+topic});
 insights.hidden=topic!=='All'&&topic!=='quotes';
 entertainment.hidden=topic!=='All'&&topic!=='entertainment';
 const active=tabs.find(b=>b.dataset.libraryFilter===topic);
-count.textContent=topic==='All'?'All topics · 23 learning videos':(active?active.textContent:'')+(topic==='entertainment'?' · 5 original videos':topic==='quotes'?' · technology leaders' insights':' · Lessons and background notes');
+count.textContent=topic==='All'?'All topics · 23 learning videos':(active?active.textContent:'')+(topic==='entertainment'?' · 5 original videos':topic==='quotes'?" · technology leaders’ insights":' · Lessons and background notes');
 if(scroll)topicNav.scrollIntoView({behavior:'smooth',block:'start'});
 }
 tabs.forEach(b=>b.addEventListener('click',()=>selectTopic(b.dataset.libraryFilter,true)));

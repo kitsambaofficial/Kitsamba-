@@ -48,6 +48,26 @@
     toggle.classList.add('nav-theme');
     siteHeader.insertBefore(toggle,menuButton.nextSibling);
   }
+  // Keep the KTV destination visible beside the theme toggle on every page.
+  // The existing KITSAMBA TV link inside the full menu is preserved.
+  if(siteHeader&&menuButton&&!siteHeader.querySelector('.kitsamba-nav-ktv')){
+    const ktv=document.createElement('a');
+    ktv.className='kitsamba-nav-ktv';
+    ktv.href='tv.html';
+    ktv.setAttribute('aria-label','Open KITSAMBA TV');
+    ktv.title='Watch KITSAMBA TV';
+    const mark=document.createElement('img');
+    mark.src='assets/ktv-logo.svg?v=5';
+    mark.alt='';
+    mark.width=35;
+    mark.height=27;
+    const label=document.createElement('span');
+    label.textContent='KTV';
+    ktv.append(mark,label);
+    const themeInHeader=siteHeader.querySelector('#kitsamba-theme-floating');
+    siteHeader.insertBefore(ktv,themeInHeader||menuButton.nextSibling);
+    if(location.pathname.endsWith('/tv.html'))ktv.setAttribute('aria-current','page');
+  }
 
   // Website Lectures stays on-site, readable and draggable like AssistiveTouch.
   // It is a link: a tap opens WhatsApp, while a drag only changes its position.

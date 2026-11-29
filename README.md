@@ -23,6 +23,18 @@ There are no advertisements, ad-network integrations, analytics trackers, or hid
 ## Maintaining the site
 Update the centralized stylesheet and script rather than inserting more competing inline styles into individual pages. Add any new page to the website menu and test the links before publishing.
 
+## Vercel setup — keep KITSAMBA AI inside the website
+
+The repository is also prepared for **Vercel**: `vercel.json` runs the static build, and `api/chat.js` and `api/images.js` provide server-side endpoints. Visitors use the KITSAMBA AI interface at `/ai.html`, without visiting Grok's website.
+
+1. Connect **Vercel** to GitHub repository `kitsambaofficial/Kitsamba-` (main branch), and import the project. Use **Framework Preset: Other**; the `vercel.json` build settings use `npm run build` and output directory `dist`.
+2. Under **Project Settings → Environment Variables**, add `XAI_API_KEY` (secret xAI API key). Set usage limits and a spending budget with the AI provider. Optionally set `KITSAMBA_GROK_MODEL` to a currently supported model name. Never add an API key to HTML, JavaScript, GitHub, chat, or screenshots.
+3. Deploy/redeploy and use the project website URL supplied by Vercel. Test `/ai.html`, `/api/chat` (POST), and `/api/images` (POST). Check that answers and generated images appear in the existing KITSAMBA interface.
+4. For a single official website address, connect an owned custom domain to the Vercel project when available. The current GitHub Pages URL remains **static** and will show the limited guide until a verified backend URL is configured there.
+5. **Before public AI launch:** Enable Vercel Firewall / rate limiting or equivalent server-side protections and provider spending controls. Netlify's function rate-limit configuration does **not** automatically apply to Vercel. Monitor usage and test a mobile browser. Image responses must fit Vercel's function payload limits.
+
+The source files and Vercel configuration do not prove that the project has been deployed or that billing and API access are activated. Real AI works only after the owner connects hosting and supplies a valid private key.
+
 ## KITSAMBA AI — Grok chat and Grok Imagine images
 
 The website now contains two private-backend functions:

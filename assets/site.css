@@ -1,4 +1,4 @@
-@import url("./lessons.css?v=design-6");
+@import url("./lessons.css?v=editorial-9");
 /* KITSAMBA — one authoritative stylesheet. Light: white/black. Dark: black/white. */
 /* Prevent Android auto-dark from turning pure white into gray. Manual theme remains explicit. */
 :root{color-scheme:only light;--bg:#ffffff;--fg:#000000;--gold:#D4AF37;--gold-hover:#F2D66D}
@@ -15,7 +15,7 @@ button:hover,.btn:hover{opacity:.86}.btn.primary,button.primary{background:var(-
 header{height:76px;position:sticky;top:0;z-index:100;display:flex;align-items:center;gap:16px;padding:0 6vw;border-bottom:1px solid var(--fg)}
 .logo{display:flex;align-items:center;gap:11px;margin-right:auto;text-decoration:none}.logo svg{width:38px;height:38px;fill:currentColor}.logo strong{font-size:23px;letter-spacing:3px}.logo small{display:block;font-size:10px}
 header #menu{border:0;border-radius:0;padding:10px 0;background:transparent;color:var(--fg);font-size:14px;text-transform:uppercase;letter-spacing:2px}
-nav{position:fixed;top:76px;left:0;right:0;bottom:0;z-index:90;padding:4vh 8vw 7vh;overflow:auto;border-bottom:2px solid var(--fg)}
+header #nav{position:fixed;top:76px;left:0;right:0;bottom:0;z-index:90;padding:4vh 8vw 7vh;overflow:auto;border-bottom:2px solid var(--fg)}
 .navbrand{font-size:12px;letter-spacing:3px;font-weight:800}
 .menulinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 7vw;margin:20px 0}
 .menulinks a{display:block;padding:12px 0;text-decoration:none;font-weight:800;font-size:clamp(18px,3.1vw,36px);letter-spacing:-.025em;border-bottom:1px solid var(--fg)}.menulinks a[aria-current="page"]{text-decoration:underline}
@@ -64,7 +64,7 @@ input,textarea{display:block;width:100%;min-width:0;border:1px solid var(--fg);b
 .kitsamba-floating a{min-height:49px;border-radius:28px;padding:11px 14px;display:flex;align-items:center;gap:9px;text-decoration:none;font-size:13px;line-height:1.2;max-width:210px}
 .kitsamba-floating a svg{width:22px;height:22px;flex-shrink:0}.kitsamba-floating button svg{display:block;width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .kitsamba-floating button:hover,.kitsamba-floating a:hover{background:var(--gold-hover)!important;opacity:1}
-@media(max-width:800px){header{height:66px;padding:0 5vw}.logo strong{font-size:19px}.logo svg{width:32px;height:32px}nav{top:66px}.menulinks{grid-template-columns:1fr;margin:15px 0}.menulinks a{font-size:22px;padding:10px 0}main{padding:33px 5vw 65px}.hero{min-height:unset;grid-template-columns:1fr}.hero::after{grid-column:1;grid-row:1;min-height:51svh;background-position:center 35%}.hero .intro{grid-column:1;grid-row:2;padding:40px 5vw 50px}.hero .intro h1{font-size:clamp(56px,11vw,110px)}.hero .intro h2{max-width:35ch}.homeblock{padding:48px 5vw}.footgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.footgrid>div:first-child{grid-column:1/-1}.footintro{align-items:flex-start;flex-direction:column}.simpleai{grid-template-columns:1fr}.simpleaiside{border-right:0;border-bottom:1px solid var(--fg);flex-direction:row;flex-wrap:wrap}.simpleaiside p{display:none}}
+@media(max-width:800px){header{height:66px;padding:0 5vw}.logo strong{font-size:19px}.logo svg{width:32px;height:32px}header #nav{top:66px}.menulinks{grid-template-columns:1fr;margin:15px 0}.menulinks a{font-size:22px;padding:10px 0}main{padding:33px 5vw 65px}.hero{min-height:unset;grid-template-columns:1fr}.hero::after{grid-column:1;grid-row:1;min-height:51svh;background-position:center 35%}.hero .intro{grid-column:1;grid-row:2;padding:40px 5vw 50px}.hero .intro h1{font-size:clamp(56px,11vw,110px)}.hero .intro h2{max-width:35ch}.homeblock{padding:48px 5vw}.footgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.footgrid>div:first-child{grid-column:1/-1}.footintro{align-items:flex-start;flex-direction:column}.simpleai{grid-template-columns:1fr}.simpleaiside{border-right:0;border-bottom:1px solid var(--fg);flex-direction:row;flex-wrap:wrap}.simpleaiside p{display:none}}
 @media(max-width:600px){.theorytitles{grid-template-columns:1fr}.gallerygrid{grid-template-columns:repeat(2,minmax(0,1fr))}.biophotos{gap:4px}.footgrid{grid-template-columns:1fr 1fr}.footgrid>div:first-child{grid-column:1/-1}.kitsamba-floating{right:8px;gap:9px}.kitsamba-floating a{max-width:168px;font-size:12px;padding:10px 10px}.kitsamba-floating button{width:46px;height:46px;font-size:25px}.footbottom{align-items:flex-start;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 
@@ -202,3 +202,116 @@ body:has(#home) .hero .intro h1{font-size:clamp(56px,8vw,118px)}
 .billionaire-source{display:block;font-size:12px;opacity:.8;margin-top:8px}
 .billionaire-quote-note{border-left:4px solid var(--gold);padding:8px 16px!important;font-size:14px!important}
 @media(max-width:700px){.billionaire-quote-grid{grid-template-columns:1fr}.billionaire-quote-card{padding:23px 21px}.billionaire-quote-card blockquote{font-size:24px}}
+
+
+/* KITSAMBA editorial design — shared across every public content page.
+   Hero hierarchy, white/black palette, gold details, rounded cards, mobile layouts. */
+body.kitsamba-editorial{--editorial-line:rgba(0,0,0,.16);--editorial-muted:rgba(0,0,0,.69);--editorial-shadow:0 10px 32px rgba(0,0,0,.035);font-family:Arial,Helvetica,sans-serif;line-height:1.67;letter-spacing:-.008em}
+:root[data-theme="dark"] body.kitsamba-editorial{--editorial-line:rgba(255,255,255,.22);--editorial-muted:rgba(255,255,255,.75);--editorial-shadow:none}
+body.kitsamba-editorial header{background:var(--bg);border-color:var(--editorial-line)}
+body.kitsamba-editorial header #menu{border:1.25px solid var(--fg);background:var(--bg);border-radius:999px;padding:10px 20px;min-width:110px;font-size:13px;letter-spacing:.06em}
+body.kitsamba-editorial header #menu:hover{background:var(--fg);color:var(--bg)}
+body.kitsamba-editorial #nav{background:var(--bg);border-color:var(--editorial-line)}
+body.kitsamba-editorial main{width:100%;max-width:1440px;padding:46px clamp(18px,5vw,75px) 95px}
+body.kitsamba-editorial:not(.page-index) main>section>.eyebrow{display:block;text-align:center;font-size:11px;letter-spacing:2.6px;margin:0 auto 12px;opacity:.73}
+body.kitsamba-editorial:not(.page-index) main>section>h1{font:700 clamp(45px,6.5vw,78px)/1.08 Georgia,"Times New Roman",serif;text-align:center;letter-spacing:-.055em;margin:8px auto 22px;max-width:21ch}
+body.kitsamba-editorial:not(.page-index) main>section>h1:after{content:"";display:block;width:64px;height:4px;margin:13px auto 0;background:#d3a41a;border-radius:99px}
+body.kitsamba-editorial:not(.page-index) main>section>h1+p{font-size:clamp(15px,1.55vw,18px);max-width:860px;margin:0 auto 34px;text-align:center;line-height:1.67}
+body.kitsamba-editorial h2{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.04em}
+body.kitsamba-editorial .launch-section{border-color:var(--editorial-line);scroll-margin-top:95px}
+body.kitsamba-editorial .launch-section>h2{max-width:100%;font-size:clamp(28px,3.2vw,42px)}
+body.kitsamba-editorial .launch-section>h2:before{content:"";display:inline-block;width:5px;height:.9em;vertical-align:-.07em;background:#d0a01b;margin-right:14px}
+body.kitsamba-editorial .grid .card,body.kitsamba-editorial .contactlayout .card,body.kitsamba-editorial .launch-card,body.kitsamba-editorial .home-feature{
+  border:1px solid var(--editorial-line);border-radius:15px;padding:22px 23px;
+  box-shadow:var(--editorial-shadow);background:var(--bg);color:var(--fg)
+}
+body.kitsamba-editorial .grid .card h2,body.kitsamba-editorial .launch-card h3{font-size:clamp(20px,2.1vw,26px);line-height:1.23}
+body.kitsamba-editorial .btn{border-color:var(--fg);padding:12px 21px}
+body.kitsamba-editorial .sitefooter,body.kitsamba-editorial .footgrid,body.kitsamba-editorial .footintro,body.kitsamba-editorial .footbottom{border-color:var(--editorial-line)}
+body.kitsamba-editorial .footbrand{font-family:Georgia,serif}
+body.kitsamba-editorial .gallerygrid figure{overflow:hidden;border:1px solid var(--editorial-line);border-radius:13px}
+body.kitsamba-editorial .gallerygrid img{transition:transform .22s ease}
+body.kitsamba-editorial .gallerygrid a:hover img{transform:scale(1.035)}
+body.kitsamba-editorial .biophotos img{border-radius:10px}
+body.kitsamba-editorial .theoryarticle{border-color:var(--editorial-line)}
+body.kitsamba-editorial .eyebrow{font-weight:850}
+body.kitsamba-editorial .homeblock{border-color:var(--editorial-line)}
+body.kitsamba-editorial .homeblock>h2{font-family:Georgia,serif}
+body.kitsamba-editorial .home-discover a{border-color:var(--editorial-line)}
+body.kitsamba-editorial .launch-section summary{font-family:Georgia,serif;font-size:18px}
+body.kitsamba-editorial a:not(.btn):focus-visible{outline-color:#d4af37}
+@media(max-width:800px){
+ body.kitsamba-editorial main{padding:34px 5vw 65px}
+ body.kitsamba-editorial header #menu{min-width:auto;padding:9px 15px;font-size:12px}
+ body.kitsamba-editorial .grid .card,body.kitsamba-editorial .launch-card{padding:20px}
+}
+@media(max-width:600px){
+ body.kitsamba-editorial:not(.page-index) main>section>h1{font-size:clamp(43px,11vw,62px)}
+ body.kitsamba-editorial .grid,.contactlayout{grid-template-columns:1fr}
+ body.kitsamba-editorial .footgrid{gap:13px}
+ body.kitsamba-editorial header #menu{min-width:auto;padding:9px 12px}
+}
+/* Quotes — approved five-card design. Fix: only #nav may be full-screen; quote links stay inline. */
+.page-quotes main{max-width:1640px!important;padding-top:25px!important}
+.page-quotes .quotes-page-hero{text-align:center;padding:0 0 25px}
+.page-quotes .quotes-page-hero>.eyebrow{display:block;color:var(--editorial-muted);font-size:11px;letter-spacing:.18em;margin-bottom:8px}
+.page-quotes .quotes-page-hero>h1{font:700 clamp(54px,6vw,84px)/1.08 Georgia,"Times New Roman",serif;letter-spacing:-.055em;margin:0 auto 14px}
+.page-quotes .quotes-page-hero>h1:after{content:"";display:block;background:#cc9a08;border-radius:9px;width:65px;height:4px;margin:9px auto 0}
+.page-quotes .quotes-page-hero>p{font-size:clamp(15px,1.35vw,18px);line-height:1.6;max-width:980px;margin:0 auto 25px}
+.page-quotes .quote-jump-nav{position:static!important;inset:auto!important;z-index:auto;display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:14px;margin:0 auto;padding:0!important;border:0!important;overflow:visible!important;max-width:1010px}
+.page-quotes .quote-jump-nav a{flex:1 1 225px;max-width:305px;min-width:0;padding:10px 19px;border:1.5px solid var(--fg);border-radius:999px;background:var(--bg);font:700 clamp(14px,1.4vw,18px)/1.35 Georgia,"Times New Roman",serif;color:var(--fg);text-decoration:none;text-align:center}
+.page-quotes .quote-jump-nav a.quote-nav-featured{background:var(--fg);color:var(--bg);border-color:#cba020;box-shadow:0 0 0 1px #cba020}
+.page-quotes .quote-jump-nav a:hover{background:var(--fg);color:var(--bg)}
+.page-quotes .quote-jump-nav a.quote-nav-featured:hover{background:var(--bg);color:var(--fg)}
+.page-quotes .quotes-showcase{border-top:1px solid var(--editorial-line);margin:0;padding:18px 0 25px;scroll-margin-top:84px}
+.page-quotes .quotes-section-heading{display:flex;justify-content:space-between;align-items:center;gap:22px;margin:0 0 14px}
+.page-quotes .quotes-section-heading h2{font:700 clamp(26px,2.8vw,38px)/1.16 Georgia,serif;letter-spacing:-.04em;margin:0;display:flex;align-items:center}
+.page-quotes .quotes-section-heading h2:before{content:"";height:.95em;width:6px;background:#cf9e10;display:inline-block;margin-right:16px;flex:none}
+.page-quotes .quotes-section-heading p{font-size:14px;text-align:right;margin:0;max-width:570px}
+.page-quotes .billionaire-quote-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:17px 0 15px}
+.page-quotes .billionaire-quote-card{min-width:0;min-height:306px;border:1px solid var(--editorial-line);border-radius:13px;padding:17px 17px 15px;background:var(--bg);color:var(--fg);display:flex;flex-direction:column;box-shadow:var(--editorial-shadow)}
+.page-quotes .quote-person{display:flex;align-items:center;gap:10px;min-height:68px}
+.page-quotes .quote-person-avatar{position:relative;display:grid;place-items:center;width:66px;height:66px;flex:none;overflow:hidden;border:2px solid var(--editorial-line);border-radius:50%;background:var(--fg);color:var(--bg);font:900 18px/1 Arial,Helvetica,sans-serif}
+.page-quotes .quote-person-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.page-quotes .quote-person-info{min-width:0}
+.page-quotes .quote-person-info h3{font:800 clamp(14px,1.15vw,17px)/1.16 Arial,Helvetica,sans-serif;margin:0 0 4px;letter-spacing:-.04em}
+.page-quotes .quote-person-info p{font-size:11px;line-height:1.26;margin:0;max-width:unset}
+.page-quotes .billionaire-quote-card blockquote{position:relative;font:italic 400 clamp(16px,1.15vw,19px)/1.35 Georgia,"Times New Roman",serif;letter-spacing:0;margin:22px 0 14px;padding-left:16px;max-width:100%;overflow-wrap:anywhere}
+.page-quotes .billionaire-quote-card blockquote:before{content:"“";position:absolute;left:0;top:-9px;color:#c39105;font:700 30px Georgia,serif}
+.page-quotes .quote-source-link{font-weight:700;font-size:12px;line-height:1.4;text-decoration:underline;text-decoration-color:#c69d21;text-decoration-thickness:1px;text-underline-offset:5px;margin-top:auto}
+.page-quotes .quote-source-link span{color:#c39105;font-size:18px}
+.page-quotes .quote-card-insight{margin-top:14px;border-top:1px solid var(--editorial-line);padding-top:8px;width:100%;font-size:11px}
+.page-quotes .quote-card-insight summary{font-size:11px;font-family:Arial,sans-serif;cursor:pointer;font-weight:700}
+.page-quotes .quote-card-insight p{font-size:12px;line-height:1.5;margin:9px 0}
+.page-quotes .quote-photo-credits,.page-quotes .more-reflections{font-size:12px;margin:13px 0}
+.page-quotes .quote-photo-credits summary,.page-quotes .more-reflections summary{font-size:12px;font-family:Arial,sans-serif}
+.page-quotes .quote-photo-credits ul{margin-top:8px}
+.page-quotes .quote-source-note{font-size:12px;line-height:1.55;color:var(--editorial-muted);margin:8px 0 0;max-width:100%}
+.page-quotes .original-quote-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:18px 0}
+.page-quotes .original-quote-card{border:1px solid var(--editorial-line);border-radius:13px;padding:17px 22px;display:flex;align-items:flex-start;gap:8px;min-height:100px;box-shadow:var(--editorial-shadow)}
+.page-quotes .original-quote-card .quote-glyph{font:700 38px/1 Georgia,serif;color:#c39105}
+.page-quotes .original-quote-card blockquote{font:italic 400 clamp(17px,1.65vw,22px)/1.38 Georgia,serif;margin:4px 0}
+.page-quotes .more-reflections{margin:24px 0}
+.page-quotes .more-reflections summary{font-size:15px;font-family:Arial,sans-serif;padding:12px 0;font-weight:800}
+.page-quotes .original-more-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:15px 0}
+.page-quotes .original-more-card{border:1px solid var(--editorial-line);border-radius:12px;padding:16px}
+.page-quotes .original-more-card .launch-quote{font-size:18px}
+.page-quotes #reflections-in-practice{margin-top:22px}
+@media(max-width:1200px){
+ .page-quotes .billionaire-quote-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .page-quotes .billionaire-quote-card{min-height:275px}
+}
+@media(max-width:790px){
+ .page-quotes .billionaire-quote-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .page-quotes .original-quote-grid,.page-quotes .original-more-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .page-quotes .quotes-section-heading{align-items:flex-start;flex-direction:column;gap:8px}
+ .page-quotes .quotes-section-heading p{text-align:left}
+}
+@media(max-width:560px){
+ .page-quotes .billionaire-quote-grid,.page-quotes .original-quote-grid,.page-quotes .original-more-grid{grid-template-columns:1fr}
+ .page-quotes .billionaire-quote-card{min-height:unset}
+ .page-quotes .quote-jump-nav{gap:8px}
+ .page-quotes .quote-jump-nav a{flex:1 1 100%;max-width:none;padding:11px 12px}
+ .page-quotes .quotes-page-hero{padding-top:7px}
+ .page-quotes .quotes-page-hero>p{font-size:15px}
+}

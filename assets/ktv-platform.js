@@ -34,7 +34,7 @@ function openCollection(name,scroll=true){
  }
  categoryCards.forEach(b=>{const active=b.dataset.ktvOpen===name;b.setAttribute('aria-expanded',String(active));b.classList.toggle('active',active)});
  filter='All';filters.forEach(b=>{b.classList.toggle('active',b.dataset.ktvFilter==='All');b.setAttribute('aria-pressed',String(b.dataset.ktvFilter==='All'))});
- search.value='';render();if(scroll)content.scrollIntoView({behavior:'smooth',block:'start'});
+ if(scroll)search.value='';render();if(scroll)content.scrollIntoView({behavior:'smooth',block:'start'});
 }
 function select(i){
  const v=data[i];if(!v)return;

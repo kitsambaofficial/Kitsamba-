@@ -94,8 +94,23 @@ h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(33px,4vw,55px);fo
 .mobile-wa{display:none!important}
 #themeBtn{border:1.5px solid var(--text);background:var(--bg);color:var(--text);box-shadow:0 2px 12px rgba(0,0,0,.13)}
 </style>
-</head>
-<body><a class="skip-link" href="#messageInput">Skip to chat</a>
+<style>
+/* Shared KITSAMBA site navigation, styled to coexist with the full-screen AI workspace. */
+html body>.kitsamba-site-nav{height:76px;position:relative;z-index:120;display:flex;align-items:center;gap:16px;padding:0 6vw;background:var(--bg);color:var(--text);border-bottom:1px solid var(--stroke);font:16px/1.5 Arial,Helvetica,sans-serif}
+html body>.kitsamba-site-nav .logo{display:flex;align-items:center;gap:11px;margin-right:auto;text-decoration:none;color:var(--text)}
+html body>.kitsamba-site-nav .logo svg{width:38px;height:38px;fill:currentColor}
+html body>.kitsamba-site-nav .logo strong{font-size:23px;letter-spacing:3px}
+html body>.kitsamba-site-nav #menu{border:0;border-radius:0;padding:10px 0;background:transparent;color:var(--text);font-size:14px;text-transform:uppercase;letter-spacing:2px;min-height:42px}
+html body>.kitsamba-site-nav #nav{position:fixed;top:76px;left:0;right:0;bottom:0;z-index:500;padding:4vh 8vw 7vh;background:var(--bg);color:var(--text);overflow:auto;border-top:1px solid var(--stroke);box-shadow:0 10px 22px rgba(0,0,0,.13)}
+html body>.kitsamba-site-nav #nav[hidden]{display:none!important}
+html body>.kitsamba-site-nav #nav .navbrand{font-size:12px;font-weight:800;letter-spacing:.18em;opacity:.6;margin-bottom:15px}
+html body>.kitsamba-site-nav #nav .menulinks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 25px}
+html body>.kitsamba-site-nav #nav .menulinks a{color:var(--text);display:block;text-decoration:none;padding:12px 0;border-bottom:1px solid var(--stroke);font-size:clamp(15px,1.7vw,23px);font-weight:700}
+html body>.kitsamba-site-nav #nav .menulinks a:hover{text-decoration:underline}
+html body>.kitsamba-site-nav~.app{height:calc(100dvh - 76px)}
+@media(max-width:650px){html body>.kitsamba-site-nav{height:66px;padding:0 4vw}html body>.kitsamba-site-nav .logo svg{width:27px;height:27px}html body>.kitsamba-site-nav .logo strong{font-size:15px;letter-spacing:1px}html body>.kitsamba-site-nav #nav{top:66px}html body>.kitsamba-site-nav #nav .menulinks{grid-template-columns:1fr 1fr;gap:5px 14px}html body>.kitsamba-site-nav #nav .menulinks a{font-size:14px}html body>.kitsamba-site-nav~.app{height:calc(100dvh - 66px)}}
+</style></head>
+<body><header class="kitsamba-site-nav"><a class="logo" href="index.html"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M5 4H17V56H5ZM21 29L44 4H59L34 29L59 56H43Z"/></svg><span><strong>KITSAMBA</strong></span></a><button id="menu" type="button" aria-controls="nav" aria-expanded="false">Menu ☰</button><nav id="nav" aria-label="Site navigation" hidden><div class="navbrand">EXPLORE</div><div class="menulinks"><a href="index.html">HOME</a><a href="biography.html">BIOGRAPHY</a><a href="ai.html">KITSAMBA AI</a><a href="quotes.html">QUOTES</a><a href="portfolio.html">PORTFOLIO</a><a href="projects.html">PROJECTS</a><a href="partnership.html">PARTNERSHIP</a><a href="business.html">OTHER BUSINESS</a><a href="technology.html">TECHNOLOGY</a><a href="gallery.html">GALLERY</a><a href="tv.html">KITSAMBA TV</a><a href="contact.html">CONTACT</a><a href="others.html">OTHERS</a></div></nav></header><a class="skip-link" href="#messageInput">Skip to chat</a>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute"><defs>
 <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>

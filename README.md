@@ -1,10 +1,10 @@
 # KITSAMBA — Official Website
 Official portfolio and creative technology website of Kitsamba Joshua.
 
-**Website:** https://kitsambaofficial.github.io/Kitsamba-/
+**Official website:** https://kitsamba.vercel.app/\n\n**Legacy GitHub Pages URL:** https://kitsambaofficial.github.io/Kitsamba-/ (page visits redirect to the matching Vercel page)
 
 ## Publishing
-GitHub Pages publishes the `main` branch at the repository root. The `.nojekyll` marker makes GitHub Pages serve the site's HTML, CSS, JavaScript, and images directly. Watch the repository's **Actions → pages build and deployment** run to confirm a new commit has been deployed.
+Vercel publishes the `main` branch and runs the private `/api/chat` and `/api/images` functions. The Vercel deployment and verified live AI access are separate: a valid secret `XAI_API_KEY` and provider billing are needed. GitHub Pages publishes a legacy static copy of the `main` branch at the repository root. The `.nojekyll` marker makes GitHub Pages serve the site's HTML, CSS, JavaScript, and images directly. Watch the repository's **Actions → pages build and deployment** run to confirm a new commit has been deployed.
 
 ## Design
 The entire site uses one main stylesheet, `assets/site.css`, a shared floating-control stylesheet, `assets/lessons.css`, and one shared script, `assets/site.js`, to prevent conflicting page designs. Light mode is pure white (`#FFFFFF`) with black text; dark mode is pure black (`#000000`) with white text. The theme icon stays on the right of the navigation bar, with Menu centered. Kitsamba Website Lectures is a readable, movable WhatsApp button that floats over all pages instead of occupying the navigation. Its position and the light/dark choice are saved in the visitor's browser. The homepage photograph fills the first screen; other pages retain clean solid backgrounds.
@@ -69,7 +69,7 @@ References: https://docs.x.ai/overview and https://docs.x.ai/developers/model-ca
 
 ## Public website content and launch review — 28 November 2026
 
-The **14 public content pages** have been expanded with informative, original copy: Home, Biography, Business, Contact, Gallery, Others (privacy), Partnership, Portfolio, Projects, Quotes, Technology, Web Design Theories, Inspiration, and KITSAMBA AI help. The site also includes a friendly custom 404 page.
+The **15 public content pages** have been expanded with informative, original copy: Home, Biography, Business, Contact, Gallery, Others (privacy), Partnership, Portfolio, Projects, Quotes, Technology, Web Design Theories, Inspiration, and KITSAMBA AI help. The site also includes a friendly custom 404 page.
 
 Launch review completed in the source:
 - All 14 public pages have unique page titles, descriptions, canonical URLs, sharing metadata, a favicon, a mobile viewport and a skip link.

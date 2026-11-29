@@ -8,7 +8,7 @@ const pages = [
   "index.html", "biography.html", "business.html", "contact.html",
   "gallery.html", "others.html", "partnership.html", "portfolio.html",
   "projects.html", "quotes.html", "technology.html", "theories.html",
-  "zuckerberg.html", "ai.html"
+  "zuckerberg.html", "ai.html", "tv.html"
 ];
 const errors = [];
 const content = path => readFileSync(resolve(root, path), "utf8");
@@ -17,6 +17,18 @@ const check = (condition, message) => { if (!condition) errors.push(message); };
 for (const page of pages) {
   const html = content(page);
   check(/<title>[^<]+<\/title>/i.test(html), page + ": missing title");
+  // Shared navigation must keep the six priority destinations in order.
+  const menu = html.match(/<div class="menulinks">([\\s\\S]*?)<\\/div>/i);
+  check(Boolean(menu), page + ": missing global navigation menu");
+  if (menu) {
+    const destinations = [...menu[1].matchAll(/href="([^"]+)"/g)].map(match => match[1]);
+    const priority = ["index.html", "ai.html", "tv.html", "contact.html", "partnership.html", "technology.html"];
+    check(priority.every((destination, index) => destinations[index] === destination),
+      page + ": main menu is not in the approved order");
+    check(destinations.includes("tv.html"), page + ": KITSAMBA TV menu link missing");
+  }
+  check(html.includes("assets/site.js"), page + ": shared navigation JavaScript missing");
+
   check(/name="description"/i.test(html), page + ": missing description");
   check(/name="viewport"/i.test(html), page + ": missing viewport");
   check(/rel="canonical"/i.test(html), page + ": missing canonical link");
@@ -50,6 +62,17 @@ for (const page of pages) {
       try { new Script(script[1], { filename: page }); }
       catch (error) { errors.push(page + ": invalid inline script: " + error.message); }
     }
+  }
+}
+
+// Check every SVG, stylesheet, and image referenced by the main stylesheet.
+for (const stylesheet of ["assets/site.css", "assets/ktv-platform.css", "assets/lessons.css"]) {
+  const styles = content(stylesheet);
+  for (const match of styles.matchAll(/url\\(\\s*["']?([^"')]+)["']?\\s*\\)/g)) {
+    const url = match[1].trim().split(/[?#]/)[0];
+    if (!url || /^(?:https?:|data:|\\/\\/)/i.test(url)) continue;
+    const asset = resolve(root, "assets", url);
+    check(existsSync(asset), stylesheet + ": missing CSS image/font " + url);
   }
 }
 

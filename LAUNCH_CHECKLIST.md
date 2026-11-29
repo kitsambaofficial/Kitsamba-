@@ -1,12 +1,12 @@
 # KITSAMBA — public website launch checklist
 
-**Status:** The portfolio, biography, educational content, creative projects, contact pages and gallery are ready for an initial **public website launch**, subject to the owner's final factual and visual review. **Grok-powered general AI and image generation are not activated on GitHub Pages**.
+**Status:** The portfolio, biography, educational content, creative projects, KITSAMBA TV, contact pages and gallery are ready for an initial **public beta launch**, subject to the owner's final factual and visual review. **Grok-powered general AI and image generation are not activated on GitHub Pages**.
 
 ## Completed and verified from source
 
-- [x] Meaningful text on all 14 public pages, including services, project descriptions, writing, learning materials, gallery context, contact information and privacy explanations.
-- [x] Dedicated Billionaires’ Quotes section with Jeff Bezos, Warren Buffett, Mark Zuckerberg, Bill Gates and Richard Branson, each linked to a first-person or primary-source document.
-- [x] Navigation to Home, Biography, KITSAMBA AI, Quotes, Portfolio, Projects, Partnership, Business, Technology, Gallery, Contact and Others.
+- [x] Meaningful text on all 15 public pages, including services, project descriptions, writing, learning materials, gallery context, contact information and privacy explanations.
+- [x] Dedicated Billionaires’ Quotes section with Jeff Bezos, Warren Buffett, Mark Zuckerberg, Bill Gates and Richard Branson, with contextual descriptions and portrait attribution information.
+- [x] Consistent navigation across the 15 pages, ordered Home, KITSAMBA AI, KITSAMBA TV, Contact, Partnership, Technology, then the remaining sections.
 - [x] Individual HTML titles, descriptions, canonical and OpenGraph tags.
 - [x] Mobile viewport and responsive site CSS.
 - [x] Pure white light theme, pure black dark theme and gold accents.
@@ -15,7 +15,10 @@
 - [x] Branded favicon, XML sitemap, robots.txt and custom 404 page.
 - [x] Updated privacy explanation of local chat, project and image storage.
 - [x] Incomplete projects marked as developing, planned or on hold, not represented as launched.
-- [x] Testable `npm run check:launch` quality gate.
+- [x] Original KITSAMBA TV interactive lessons and original contextual illustrations on all ten theories.
+- [x] Verified internal page links, local image references, gallery video filenames, inline script syntax and navigation against repository contents.
+- [x] Corrected KIXORA spelling throughout the public site.
+- [x] Expanded `npm run check:launch` quality gate to check all 15 pages and shared navigation.
 
 ## Owner confirmation and real-device review
 
@@ -41,4 +44,4 @@ Update project status and contact information when they change. Review the galle
 
 **Official website:** https://kitsambaofficial.github.io/Kitsamba-/
 
-**Last source review:** 28 November 2026. No claim is made that third-party sites, all mobile devices, or a live xAI API have been tested.
+**Last source review:** 29 November 2026. No claim is made that third-party sites, all mobile devices, or a live xAI API have been tested.

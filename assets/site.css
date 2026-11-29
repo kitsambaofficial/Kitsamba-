@@ -370,3 +370,51 @@ body.kitsamba-editorial .page-media-feature a{font-weight:750}
  body.kitsamba-editorial .page-media-feature{margin:22px 0 30px}
 }
 @media(prefers-reduced-motion:reduce){body.kitsamba-editorial .photo-story-strip img{transition:none}}
+
+
+/* KITSAMBA Gallery: carefully separate PC and phone arrangements.
+   Show complete portraits instead of cutting faces or clothing off. */
+body.page-gallery .gallery-memories{padding:5px 0 28px}
+body.page-gallery .gallery-chapter-heading{border-top:1px solid var(--editorial-line);padding-top:24px;margin:16px 0 15px}
+body.page-gallery .gallery-chapter-heading .eyebrow{display:block;font-size:11px;letter-spacing:2px;opacity:.7}
+body.page-gallery .gallery-chapter-heading h2{font-size:clamp(26px,2.7vw,37px);margin:11px 0 8px;letter-spacing:-.035em}
+body.page-gallery .gallery-chapter-heading p{font-size:15px;max-width:770px;line-height:1.55;margin:0 0 14px}
+body.page-gallery .gallery-chapter-grid{display:grid;gap:16px;margin:15px 0 38px}
+body.page-gallery .gallery-chapter-grid--friends{grid-template-columns:repeat(2,minmax(0,1fr))}
+body.page-gallery .gallery-chapter-grid--outdoors{grid-template-columns:repeat(3,minmax(0,1fr))}
+body.page-gallery .gallery-chapter-grid figure{margin:0;border:1px solid var(--editorial-line);border-radius:15px;overflow:hidden;min-width:0;background:var(--bg);box-shadow:var(--editorial-shadow)}
+body.page-gallery .gallery-chapter-grid a{display:flex;align-items:center;justify-content:center;height:430px;background:#eeeae2}
+:root[data-theme="dark"] body.page-gallery .gallery-chapter-grid a{background:#171717}
+body.page-gallery .gallery-chapter-grid img{display:block;max-width:100%;width:100%;height:100%;object-fit:contain;object-position:center}
+body.page-gallery .gallery-chapter-grid figcaption{font-size:13px;line-height:1.5;padding:12px 15px;font-weight:650;color:var(--fg)}
+body.page-gallery .gallerygrid{gap:15px}
+body.page-gallery .gallerygrid figure{background:var(--bg);border:1px solid var(--editorial-line);border-radius:14px;overflow:hidden;min-width:0}
+body.page-gallery .gallerygrid a{display:flex;align-items:center;justify-content:center;background:#eeeae2;height:330px}
+:root[data-theme="dark"] body.page-gallery .gallerygrid a{background:#171717}
+body.page-gallery .gallerygrid img{display:block;width:100%;height:100%;aspect-ratio:auto;object-fit:contain;object-position:center;transition:none}
+body.page-gallery .gallerygrid a:hover img{transform:none}
+body.page-gallery .gallerygrid a:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+body.page-gallery .gallery-lightbox-image{width:100%;max-height:calc(92dvh - 108px);object-fit:contain}
+@media(min-width:1200px){
+ body.page-gallery main{max-width:1500px}
+ body.page-gallery .gallery-chapter-grid--friends a{height:520px}
+ body.page-gallery .gallery-chapter-grid--outdoors a{height:385px}
+ body.page-gallery .gallerygrid a{height:385px}
+}
+@media(max-width:850px){
+ body.page-gallery .gallery-chapter-grid--outdoors{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.page-gallery .gallery-chapter-grid a{height:340px}
+ body.page-gallery .gallerygrid a{height:310px}
+}
+@media(max-width:600px){
+ body.page-gallery .gallery-chapter-grid--friends,
+ body.page-gallery .gallery-chapter-grid--outdoors,
+ body.page-gallery .gallerygrid{grid-template-columns:1fr;gap:13px}
+ body.page-gallery .gallery-chapter-grid a{height:auto;min-height:180px;max-height:none;padding:0}
+ body.page-gallery .gallery-chapter-grid img{height:auto;max-height:580px;object-fit:contain}
+ body.page-gallery .gallerygrid a{height:auto;min-height:160px}
+ body.page-gallery .gallerygrid img{height:auto;max-height:570px;object-fit:contain}
+ body.page-gallery .gallery-chapter-grid figcaption{padding:10px 12px}
+ body.page-gallery .gallery-chapter-heading{padding-top:22px}
+ body.page-gallery .gallery-chapter-heading h2{font-size:27px}
+}

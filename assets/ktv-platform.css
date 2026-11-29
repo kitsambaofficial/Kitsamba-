@@ -150,3 +150,26 @@ body.page-tv .ktv-return a{color:var(--ktv-ink)}
 body.page-tv .ktv-coming-soon{background:var(--ktv-hover)!important}
 @media(max-width:1050px){body.page-tv .ktv-layout{grid-template-columns:78px minmax(0,1fr)}body.page-tv .ktv-sidebar{padding:12px 5px}body.page-tv .ktv-sidebar a{padding:12px 7px;display:flex;flex-direction:column;gap:5px;justify-content:center;font-size:10px;line-height:1.2;text-align:center}body.page-tv .ktv-sidebar span:not(.material-symbols-rounded){display:block}body.page-tv .ktv-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){body.page-tv .ktv-toolbar{padding:7px 12px;min-height:58px;gap:8px}body.page-tv .ktv-brand{font-size:18px}body.page-tv .ktv-top-link span:last-child{display:none}body.page-tv .ktv-search{order:3;flex-basis:100%;margin:4px 0 6px}body.page-tv .ktv-layout{display:block}body.page-tv .ktv-sidebar{position:static;display:flex;flex-direction:row;height:auto;padding:3px 5px;justify-content:space-around;border-bottom:1px solid var(--ktv-edge)}body.page-tv .ktv-sidebar a{flex:1;max-width:115px;gap:3px;font-size:10px;padding:7px 2px}body.page-tv .ktv-main{padding:18px 12px 50px}body.page-tv .ktv-category-grid{grid-template-columns:1fr;gap:24px}body.page-tv .ktv-category-card>.ktv-category-art{border-radius:12px}body.page-tv .ktv-tiles{grid-template-columns:1fr}body.page-tv .ktv-category-card strong{font-size:16px}}
+
+/* K TV mobile search and discoverable bottom navigation */
+body.page-tv .ktv-visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+body.page-tv .ktv-mobile-menu{display:none;border:0;background:var(--ktv-hover);color:var(--ktv-ink);border-radius:50%;width:40px;height:40px;align-items:center;justify-content:center;cursor:pointer}
+body.page-tv .ktv-mobile-menu>.material-symbols-rounded{font-size:25px}
+body.page-tv .ktv-toolbar #kitsamba-theme-floating{position:static!important;inset:auto!important;display:flex!important;flex:none!important;width:40px!important;height:40px!important;border-radius:50%!important;background:var(--ktv-hover)!important;color:var(--ktv-ink)!important;box-shadow:none!important;border:none!important;align-items:center;justify-content:center}
+body.page-tv .ktv-toolbar #kitsamba-theme-floating svg{width:21px;height:21px}
+@media(max-width:650px){
+body.page-tv .ktv-toolbar{position:sticky;top:0;z-index:60;padding:7px 10px;gap:8px}
+body.page-tv .ktv-mobile-menu{display:flex;order:0}
+body.page-tv .ktv-brand{order:1;flex:1}
+body.page-tv .ktv-toolbar #kitsamba-theme-floating{order:2;width:36px!important;height:36px!important}
+body.page-tv .ktv-search{order:3;flex-basis:100%;width:100%;margin:0 0 5px}
+body.page-tv .ktv-search input{font-size:15px}
+body.page-tv .ktv-layout{display:block}
+body.page-tv .ktv-sidebar{position:fixed!important;top:auto!important;bottom:0!important;left:0!important;right:0!important;z-index:55!important;height:auto!important;min-height:62px;background:var(--ktv-bg)!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));padding:5px max(5px,env(safe-area-inset-right)) calc(5px + env(safe-area-inset-bottom)) max(5px,env(safe-area-inset-left));border-top:1px solid var(--ktv-edge);border-bottom:0!important;box-shadow:0 -2px 12px rgba(0,0,0,.07)}
+body.page-tv .ktv-sidebar a{display:flex!important;flex-direction:column!important;align-items:center;justify-content:center;gap:2px!important;min-width:0;max-width:none!important;padding:6px 0!important;font-size:10px!important;line-height:1.2!important;border-radius:9px}
+body.page-tv .ktv-sidebar a>.material-symbols-rounded{font-size:24px}
+body.page-tv .ktv-sidebar a span:not(.material-symbols-rounded){display:block!important;white-space:nowrap}
+body.page-tv .ktv-main{padding-bottom:calc(100px + env(safe-area-inset-bottom))!important}
+body.page-tv .ktv-return{padding-bottom:20px}
+body.page-tv .ktv-sidebar.is-expanded{box-shadow:0 -3px 18px rgba(0,0,0,.2);border-top:2px solid var(--tv-accent)}
+}

@@ -2,6 +2,25 @@
 (function(){
 'use strict';
 const player=document.getElementById('ktv-main-video');if(!player)return;
+
+// Keep the existing website theme control accessible in K TV's own toolbar.
+const themeButton=document.getElementById('kitsamba-theme-floating');
+const toolbar=document.querySelector('.ktv-toolbar');
+if(themeButton&&toolbar){toolbar.insertBefore(themeButton,toolbar.querySelector('.ktv-search'));}
+const mobileMenu=document.getElementById('ktv-mobile-menu');
+const sidebar=document.getElementById('ktv-sidebar');
+if(mobileMenu&&sidebar){
+  mobileMenu.addEventListener('click',()=>{
+    const open=sidebar.classList.toggle('is-expanded');
+    mobileMenu.setAttribute('aria-expanded',String(open));
+    mobileMenu.setAttribute('aria-label',open?'Collapse navigation':'Show navigation');
+  });
+  sidebar.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+    sidebar.classList.remove('is-expanded');
+    mobileMenu.setAttribute('aria-expanded','false');
+  }));
+}
+
 const tiles=[...document.querySelectorAll('[data-ktv-video]')];
 const filters=[...document.querySelectorAll('[data-ktv-filter]')];
 const search=document.getElementById('ktv-search-input');

@@ -1,0 +1,86 @@
+import { existsSync, readFileSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { Script } from "node:vm";
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const pages = [
+  "index.html", "biography.html", "business.html", "contact.html",
+  "gallery.html", "others.html", "partnership.html", "portfolio.html",
+  "projects.html", "quotes.html", "technology.html", "theories.html",
+  "zuckerberg.html", "ai.html"
+];
+const errors = [];
+const content = path => readFileSync(resolve(root, path), "utf8");
+const check = (condition, message) => { if (!condition) errors.push(message); };
+
+for (const page of pages) {
+  const html = content(page);
+  check(/<title>[^<]+<\/title>/i.test(html), page + ": missing title");
+  check(/name="description"/i.test(html), page + ": missing description");
+  check(/name="viewport"/i.test(html), page + ": missing viewport");
+  check(/rel="canonical"/i.test(html), page + ": missing canonical link");
+  check(/rel="icon"/i.test(html), page + ": missing favicon");
+  check(/property="og:title"/i.test(html), page + ": missing sharing title");
+  check(/<h1\b/i.test(html), page + ": missing main heading");
+  check(/class="skip-link"/i.test(html), page + ": missing skip link");
+  check(page === "ai.html" || /<main\b/i.test(html), page + ": missing main landmark");
+
+  const textOnly = (html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i) || [])[1] || html;
+  const words = textOnly
+    .replace(/<script\b[\s\S]*?<\/script>/gi, "")
+    .replace(/<style\b[\s\S]*?<\/style>/gi, "")
+    .replace(/<[^>]+>/g, " ")
+    .split(/\s+/).filter(Boolean);
+  check(words.length >= 70, page + ": page content is unusually short");
+
+  for (const match of html.matchAll(/(?:href|src)=["']([^"']+)["']/g)) {
+    const url = match[1].replace(/&amp;/g, "&");
+    if (/^(?:https?:|mailto:|tel:|data:|#|\/\/|javascript:)/i.test(url)) continue;
+    const clean = url.split(/[?#]/)[0];
+    if (!clean) continue;
+    const local = clean.startsWith("/Kitsamba-/") ? clean.slice("/Kitsamba-/".length) : clean;
+    check(!local.startsWith("/") && !local.includes("../"), page + ": unexpected local path " + url);
+    if (local.startsWith("/") || local.includes("../")) continue;
+    check(existsSync(resolve(root, local)), page + ": missing file " + url);
+  }
+
+  for (const script of html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)) {
+    if (script[1].trim()) {
+      try { new Script(script[1], { filename: page }); }
+      catch (error) { errors.push(page + ": invalid inline script: " + error.message); }
+    }
+  }
+}
+
+const css = content("assets/site.css");
+const js = content("assets/site.js");
+check(css.includes("--bg:#ffffff") && css.includes("--bg:#000000"), "Pure white/black themes missing");
+check(css.includes("max-width:600px"), "Mobile stylesheet missing");
+check(js.includes("gallery-lightbox"), "On-page gallery missing");
+check(js.includes("kitsamba-lessons-position"), "Movable WhatsApp lessons control missing");
+try { new Script(js, { filename: "assets/site.js" }); }
+catch (error) { errors.push("Shared site JavaScript invalid: " + error.message); }
+
+for (const file of ["404.html", "robots.txt", "sitemap.xml", "assets/favicon.svg",
+  "netlify/functions/chat.mjs", "netlify/functions/images.mjs"]) {
+  check(existsSync(resolve(root, file)), "Launch file missing: " + file);
+}
+const sitemap = content("sitemap.xml");
+for (const page of pages) check(sitemap.includes("/" + page + "</loc>"), "Page missing in sitemap: " + page);
+
+const ai = content("ai.html");
+check(ai.includes("function activeBackend()"), "AI fallback integration missing");
+check(ai.includes("const imageEndpoint="), "Image endpoint wiring missing");
+check(ai.includes("not activated") || ai.includes("awaiting activation"), "AI activation limitation not explained");
+check(!ai.includes("XAI_API_KEY"), "Potential secret name referenced in public page");
+check((ai.match(/<meta name="theme-color"/g) || []).length === 1, "AI page has duplicate theme-color metadata");
+
+if (errors.length) {
+  console.error("KITSAMBA launch checks failed (" + errors.length + "):");
+  errors.forEach(problem => console.error("  • " + problem));
+  process.exitCode = 1;
+} else {
+  console.log("KITSAMBA launch checks passed: " + pages.length + " content pages, local links/assets, JavaScript syntax, themes and project status.");
+  console.log("Note: this verifies repository source. Browser/device tests and Grok activation are separate.");
+}

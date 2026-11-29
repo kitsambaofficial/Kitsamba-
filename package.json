@@ -4,7 +4,8 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "build": "node scripts/build-netlify.mjs"
+    "build": "npm run check:launch && node scripts/build-netlify.mjs",
+    "check:launch": "node scripts/check-launch.mjs"
   },
   "dependencies": {
     "openai": "^6.0.0"

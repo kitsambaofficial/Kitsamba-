@@ -487,3 +487,35 @@ body.page-tv .ktv-hero p{color:#e6dfff;font-size:clamp(15px,1.8vw,19px);line-hei
 body.page-tv .ktv-hero .btn{background:#fff;color:#241647;border:0;margin-top:14px}
 body.page-tv .ktv-back{margin-top:28px}
 @media(max-width:620px){body.page-tv .ktv-page{padding:16px 12px 45px}body.page-tv .ktv-hero{padding:28px 18px;border-radius:16px}body.page-tv .ktv-hero-brand{flex-direction:column;align-items:flex-start;gap:8px}body.page-tv .ktv-logo{width:160px}body.page-tv .ktv-hero h1{font-size:44px}}
+
+
+/* KITSAMBA TV: respect the shared light/dark toggle across the whole TV experience.
+   Cinematic dark treatment stays unchanged in dark mode. */
+:root[data-theme="light"] body.page-tv .ktv-hero{
+ background:linear-gradient(115deg,#f0eafe 0%,#e7dcff 63%,#d2c0fb 100%);
+ color:#211637;border:1px solid #dbcef6;box-shadow:0 10px 28px rgba(63,40,112,.08);
+}
+:root[data-theme="light"] body.page-tv .ktv-hero h1{color:#241442}
+:root[data-theme="light"] body.page-tv .ktv-hero p{color:#514369}
+:root[data-theme="light"] body.page-tv .ktv-hero .eyebrow{color:#5e399c}
+:root[data-theme="light"] body.page-tv .ktv-hero .btn{background:#5836a1;color:#fff}
+:root[data-theme="light"] body.page-tv .cinema-collection{
+ background:#f5f1fc;color:#241c35;border:1px solid #e5dcef;
+ box-shadow:0 12px 30px rgba(42,28,73,.07);
+}
+:root[data-theme="light"] body.page-tv .cinema-heading h2{color:#241c35}
+:root[data-theme="light"] body.page-tv .cinema-heading p{color:#655d70}
+:root[data-theme="light"] body.page-tv .cinema-eyebrow{color:#673eaa}
+:root[data-theme="light"] body.page-tv .cinema-count{color:#655679}
+:root[data-theme="light"] body.page-tv .cinema-card{
+ background:#fff;border-color:#e0d7eb;box-shadow:0 3px 12px rgba(35,23,62,.05);
+}
+:root[data-theme="light"] body.page-tv .cinema-card:hover{border-color:#8061ba}
+:root[data-theme="light"] body.page-tv .cinema-info h3{color:#211a30}
+:root[data-theme="light"] body.page-tv .cinema-info p{color:#615a6d}
+:root[data-theme="light"] body.page-tv .cinema-meta{color:#6b4b99}
+:root[data-theme="light"] body.page-tv .cinema-screen{background:linear-gradient(125deg,#e4d9f7,#c7c0dc)}
+:root[data-theme="light"] body.page-tv .cinema-card:nth-child(n) .cinema-screen{background:linear-gradient(125deg,#e4d9f7,#c7c0dc)}
+:root[data-theme="light"] body.page-tv .cinema-screen video{background:transparent}
+:root[data-theme="dark"] body.page-tv .cinema-collection{background:#101014;color:#f5f5f7}
+:root[data-theme="dark"] body.page-tv .ktv-hero{background:linear-gradient(115deg,#11101c 0%,#30215b 65%,#6b46bf 100%)}

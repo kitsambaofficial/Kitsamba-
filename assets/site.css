@@ -475,3 +475,15 @@ body.page-gallery .cinema-info p{color:#acaab9;font-size:13px;margin:0}
 body.page-gallery .cinema-play:focus-visible{outline:3px solid #c3adff;outline-offset:-4px}
 @media(max-width:650px){body.page-gallery .cinema-collection{padding:20px 12px;border-radius:17px;margin:36px 0}body.page-gallery .cinema-heading{padding:0 6px;align-items:flex-start}body.page-gallery .cinema-count{font-size:10px;margin-top:5px}body.page-gallery .cinema-grid{grid-template-columns:1fr;gap:15px}body.page-gallery .cinema-card--featured{grid-column:auto}body.page-gallery .cinema-play-circle{height:58px;width:58px;font-size:21px}body.page-gallery .cinema-info{padding:14px 15px 17px}}
 @media(prefers-reduced-motion:reduce){body.page-gallery .cinema-card,body.page-gallery .cinema-play-circle{transition:none}}
+
+/* KITSAMBA TV landing and logo */
+body.page-tv .ktv-page{max-width:1500px;margin:0 auto;padding:32px clamp(16px,4vw,54px) 60px}
+body.page-tv .ktv-hero{border-radius:22px;background:linear-gradient(115deg,#11101c 0%,#30215b 65%,#6b46bf 100%);color:#fff;padding:clamp(24px,5vw,65px);margin:0 0 28px;overflow:hidden}
+body.page-tv .ktv-hero-brand{display:flex;align-items:center;gap:clamp(18px,4vw,46px)}
+body.page-tv .ktv-logo{display:block;width:clamp(130px,24vw,260px);height:auto;flex-shrink:0;filter:drop-shadow(0 10px 22px rgba(0,0,0,.3))}
+body.page-tv .ktv-hero .eyebrow{color:#dacaff;letter-spacing:.17em}
+body.page-tv .ktv-hero h1{color:#fff;font:800 clamp(40px,6.5vw,85px)/1.02 Arial,sans-serif;letter-spacing:-.05em;margin:12px 0}
+body.page-tv .ktv-hero p{color:#e6dfff;font-size:clamp(15px,1.8vw,19px);line-height:1.6;max-width:42ch}
+body.page-tv .ktv-hero .btn{background:#fff;color:#241647;border:0;margin-top:14px}
+body.page-tv .ktv-back{margin-top:28px}
+@media(max-width:620px){body.page-tv .ktv-page{padding:16px 12px 45px}body.page-tv .ktv-hero{padding:28px 18px;border-radius:16px}body.page-tv .ktv-hero-brand{flex-direction:column;align-items:flex-start;gap:8px}body.page-tv .ktv-logo{width:160px}body.page-tv .ktv-hero h1{font-size:44px}}

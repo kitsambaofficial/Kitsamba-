@@ -57,9 +57,15 @@ for (const page of pages) {
     check(existsSync(resolve(root, local)), page + ": missing file " + url);
   }
 
-  for (const script of html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)) {
-    if (script[1].trim()) {
-      try { new Script(script[1], { filename: page }); }
+  // Structured-data script tags contain JSON, not JavaScript.
+  for (const script of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) {
+    const [, attributes, body] = script;
+    if (!body.trim()) continue;
+    if (/\btype=["']application\/ld\+json["']/i.test(attributes)) {
+      try { JSON.parse(body); }
+      catch (error) { errors.push(page + ": invalid search structured data: " + error.message); }
+    } else if (!/\bsrc=/i.test(attributes)) {
+      try { new Script(body, { filename: page }); }
       catch (error) { errors.push(page + ": invalid inline script: " + error.message); }
     }
   }

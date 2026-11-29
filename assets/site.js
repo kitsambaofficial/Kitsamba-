@@ -1,6 +1,27 @@
 /* KITSAMBA site interactions — no external trackers or ad scripts. */
 (function(){
   'use strict';
+  // KITSAMBA Watch: one active video at a time, accessible native playback controls.
+  document.addEventListener('click',function(event){
+    const play=event.target.closest('[data-cinema-play]');
+    if(!play)return;
+    const card=play.closest('[data-cinema-card]');const video=card&&card.querySelector('video');
+    if(!video)return;
+    document.querySelectorAll('[data-cinema-card] video').forEach(function(other){if(other!==video)other.pause()});
+    card.classList.add('is-playing');
+    video.controls=true;
+    const playing=video.play();
+    if(playing&&typeof playing.catch==='function')playing.catch(function(){card.classList.remove('is-playing')});
+  });
+  document.addEventListener('pause',function(event){
+    if(event.target.matches&&event.target.matches('[data-cinema-card] video')){
+      // Keep native controls visible for resuming a paused movie.
+    }
+  },true);
+  document.addEventListener('ended',function(event){
+    if(event.target.matches&&event.target.matches('[data-cinema-card] video'))event.target.closest('[data-cinema-card]').classList.remove('is-playing');
+  },true);
+
   const root=document.documentElement;
   // Sun and moon icon approach adapted from Kitsamba Writes Africa's theme.js.
   const sunIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path></svg>';

@@ -519,3 +519,24 @@ body.page-tv .ktv-back{margin-top:28px}
 :root[data-theme="light"] body.page-tv .cinema-screen video{background:transparent}
 :root[data-theme="dark"] body.page-tv .cinema-collection{background:#101014;color:#f5f5f7}
 :root[data-theme="dark"] body.page-tv .ktv-hero{background:linear-gradient(115deg,#11101c 0%,#30215b 65%,#6b46bf 100%)}
+
+/* KTV shortcut appears in the common navigation beside light/dark mode. */
+body.kitsamba-editorial header>a.kitsamba-nav-ktv{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  margin-left:auto;flex:0 0 auto;min-height:42px;padding:5px 10px;
+  background:var(--bg);color:var(--fg);border:1.5px solid var(--fg);
+  border-radius:999px;text-decoration:none;font:800 13px/1 Arial,Helvetica,sans-serif;
+  box-shadow:0 2px 10px rgba(0,0,0,.08)
+}
+body.kitsamba-editorial header>a.kitsamba-nav-ktv img{display:block;width:33px;height:25px;object-fit:contain}
+body.kitsamba-editorial header>a.kitsamba-nav-ktv:hover{background:var(--fg);color:var(--bg)}
+body.kitsamba-editorial header>.nav-theme{margin-left:0}
+@media(max-width:650px){
+  body.kitsamba-editorial header>a.kitsamba-nav-ktv{padding:4px 6px;gap:3px;min-height:37px;font-size:11px}
+  body.kitsamba-editorial header>a.kitsamba-nav-ktv img{width:28px;height:23px}
+}
+@media(max-width:390px){
+  body.kitsamba-editorial header>a.kitsamba-nav-ktv{padding:4px 5px}
+  body.kitsamba-editorial header>a.kitsamba-nav-ktv span{display:none}
+  body.kitsamba-editorial header #menu{left:49%}
+}

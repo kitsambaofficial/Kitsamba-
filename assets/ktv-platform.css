@@ -76,3 +76,17 @@ body.page-tv #ktv-collection-content[hidden],body.page-tv #ktv-watch[hidden],bod
 @media(max-width:850px){body.page-tv .ktv-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:550px){body.page-tv .ktv-category-grid{grid-template-columns:1fr;gap:12px}body.page-tv .ktv-category-card{padding:17px 18px}body.page-tv .ktv-category-art{height:48px;width:48px;font-size:23px;margin-bottom:0}body.page-tv .ktv-collection-heading{align-items:flex-start;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){body.page-tv .ktv-category-card{transition:none}}
+
+/* Google Material Symbols Rounded: familiar video-platform navigation icons */
+body.page-tv .material-symbols-rounded{font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;font-size:24px;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;word-wrap:normal;direction:ltr;font-feature-settings:'liga';-webkit-font-smoothing:antialiased}
+body.page-tv .ktv-sidebar a{gap:18px;font-size:14px;align-items:center}
+body.page-tv .ktv-sidebar a>.material-symbols-rounded{flex:0 0 26px;font-size:25px;text-align:center}
+body.page-tv .ktv-sidebar a.active{color:var(--tv-text)}
+body.page-tv .ktv-category-art{border-radius:15px}
+body.page-tv .ktv-category-art>.material-symbols-rounded{font-size:32px}
+body.page-tv .ktv-search button{display:grid;place-items:center}
+body.page-tv .ktv-search button>.material-symbols-rounded{font-size:23px}
+body.page-tv .ktv-brand img{width:64px;height:39px}
+body.page-tv .ktv-headerlogo{width:126px;height:78px}
+@media(max-width:1050px){body.page-tv .ktv-sidebar a{gap:0}body.page-tv .ktv-sidebar a>.material-symbols-rounded{font-size:25px}}
+@media(max-width:650px){body.page-tv .ktv-sidebar a{gap:0}body.page-tv .ktv-sidebar a>.material-symbols-rounded{font-size:24px}body.page-tv .ktv-brand img{width:50px;height:32px}}

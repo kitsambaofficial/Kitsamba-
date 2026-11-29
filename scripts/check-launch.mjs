@@ -18,7 +18,7 @@ for (const page of pages) {
   const html = content(page);
   check(/<title>[^<]+<\/title>/i.test(html), page + ": missing title");
   // Shared navigation must keep the six priority destinations in order.
-  const menu = html.match(/<div class="menulinks">([\\s\\S]*?)<\\/div>/i);
+  const menu = html.match(/<div class="menulinks">([\s\S]*?)<\/div>/i);
   check(Boolean(menu), page + ": missing global navigation menu");
   if (menu) {
     const destinations = [...menu[1].matchAll(/href="([^"]+)"/g)].map(match => match[1]);
@@ -68,9 +68,9 @@ for (const page of pages) {
 // Check every SVG, stylesheet, and image referenced by the main stylesheet.
 for (const stylesheet of ["assets/site.css", "assets/ktv-platform.css", "assets/lessons.css"]) {
   const styles = content(stylesheet);
-  for (const match of styles.matchAll(/url\\(\\s*["']?([^"')]+)["']?\\s*\\)/g)) {
+  for (const match of styles.matchAll(/url\(\s*["']?([^"')]+)["']?\s*\)/g)) {
     const url = match[1].trim().split(/[?#]/)[0];
-    if (!url || /^(?:https?:|data:|\\/\\/)/i.test(url)) continue;
+    if (!url || /^(?:https?:|data:|\/\/)/i.test(url)) continue;
     const asset = resolve(root, "assets", url);
     check(existsSync(asset), stylesheet + ": missing CSS image/font " + url);
   }

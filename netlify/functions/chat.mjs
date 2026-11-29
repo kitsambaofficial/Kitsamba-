@@ -91,7 +91,8 @@ export default async (request) => {
   } catch(error) {
     const code=Number(error?.status)||503;
     if(code===429)return json({error:"KITSAMBA AI is busy or its usage limit has been reached. Please try again soon."},429,origin);
-    console.error("KITSAMBA Grok chat error",code,error?.name||"Error");
+    const providerDetail=String(error?.message||"Unknown provider response").replace(/(?:xai-[A-Za-z0-9_-]{12,}|sk-[A-Za-z0-9_-]{12,}|Bearer\s+\S+)/gi,"[REDACTED]").slice(0,350);
+    console.error("KITSAMBA Grok chat error",code,error?.name||"Error",providerDetail);
     return json({error:"KITSAMBA AI could not reach Grok right now. Please try again."},503,origin);
   }
 };

@@ -315,3 +315,58 @@ body.kitsamba-editorial a:not(.btn):focus-visible{outline-color:#d4af37}
  .page-quotes .quotes-page-hero{padding-top:7px}
  .page-quotes .quotes-page-hero>p{font-size:15px}
 }
+
+
+/* Curated imagery: the owner's own photo archive + original KITSAMBA SVG illustrations.
+   Photos have descriptive, conservative captions; illustrations are not presented as real client work. */
+body.kitsamba-editorial .page-media-feature,
+body.kitsamba-editorial .portrait-feature,
+body.kitsamba-editorial .photo-story-strip,
+body.kitsamba-editorial .media-story-pair{max-width:100%;box-sizing:border-box}
+body.kitsamba-editorial .page-media-feature{margin:28px 0 42px;border:1px solid var(--editorial-line);border-radius:19px;overflow:hidden;background:var(--bg);box-shadow:var(--editorial-shadow)}
+body.kitsamba-editorial .page-media-feature img{width:100%;height:clamp(215px,31vw,360px);display:block;object-fit:cover;background:#121212}
+body.kitsamba-editorial .page-media-feature figcaption{font-size:12px;line-height:1.55;padding:10px 16px;color:var(--editorial-muted);font-weight:600;letter-spacing:.012em}
+body.kitsamba-editorial .page-media-feature--compact{max-width:920px;margin-inline:auto}
+body.kitsamba-editorial .page-media-feature--compact img{height:clamp(200px,28vw,305px)}
+body.kitsamba-editorial .photo-story-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;margin:24px 0 30px}
+body.kitsamba-editorial .photo-story-strip figure{margin:0;min-width:0;border:1px solid var(--editorial-line);border-radius:15px;overflow:hidden;box-shadow:var(--editorial-shadow)}
+body.kitsamba-editorial .photo-story-strip img{width:100%;height:clamp(170px,21vw,265px);object-fit:cover;display:block;transition:transform .25s ease}
+body.kitsamba-editorial .photo-story-strip figure:hover img{transform:scale(1.035)}
+body.kitsamba-editorial .photo-story-strip figcaption{font-size:12px;line-height:1.5;padding:11px 14px;color:var(--editorial-muted);font-weight:650}
+body.kitsamba-editorial .portrait-feature{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:0;border:1px solid var(--editorial-line);border-radius:19px;overflow:hidden;margin:25px 0 36px;box-shadow:var(--editorial-shadow)}
+body.kitsamba-editorial .portrait-feature figure{min-width:0;min-height:280px;margin:0;position:relative;background:#171717}
+body.kitsamba-editorial .portrait-feature img{width:100%;height:100%;min-height:280px;max-height:395px;object-fit:cover;object-position:center 34%;display:block}
+body.kitsamba-editorial .portrait-feature figcaption{position:absolute;bottom:0;left:0;right:0;color:#fff;font-size:11px;padding:30px 15px 12px;background:linear-gradient(transparent,rgba(0,0,0,.65));max-width:none}
+body.kitsamba-editorial .portrait-feature-copy{align-self:center;padding:clamp(21px,4vw,50px)}
+body.kitsamba-editorial .portrait-feature-copy h2{font:700 clamp(25px,3vw,42px)/1.16 Georgia,serif;margin:10px 0 18px;letter-spacing:-.035em}
+body.kitsamba-editorial .portrait-feature-copy p{line-height:1.75;font-size:clamp(15px,1.5vw,17px);margin:0 0 22px}
+body.kitsamba-editorial .portrait-feature-copy .eyebrow{font-size:11px}
+body.kitsamba-editorial .project-card-art{display:block;width:100%;height:180px;object-fit:cover;border-radius:12px;margin:0 0 19px;background:#171717;border:1px solid var(--editorial-line)}
+body.kitsamba-editorial .project-card-art--small{height:150px}
+body.kitsamba-editorial .photo-story-strip--gallery{margin-top:0}
+body.kitsamba-editorial .visual-caption-note{font-size:13px;line-height:1.6;opacity:.78;margin-top:0}
+body.kitsamba-editorial .feature-visual-heading{font:700 clamp(24px,3vw,35px)/1.2 Georgia,serif;margin:28px 0 16px}
+body.kitsamba-editorial .hero-gallery-intro{margin:15px 0;font-size:15px}
+body.kitsamba-editorial .media-story-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:25px 0}
+body.kitsamba-editorial .media-story-pair figure{margin:0;border:1px solid var(--editorial-line);border-radius:15px;overflow:hidden}
+body.kitsamba-editorial .media-story-pair img{display:block;width:100%;height:clamp(210px,28vw,345px);object-fit:cover}
+body.kitsamba-editorial .media-story-pair figcaption{padding:10px 13px;color:var(--editorial-muted);font-size:12px}
+body.kitsamba-editorial .page-media-feature a{font-weight:750}
+@media(max-width:800px){
+ body.kitsamba-editorial .portrait-feature{grid-template-columns:1fr}
+ body.kitsamba-editorial .portrait-feature figure,body.kitsamba-editorial .portrait-feature img{min-height:250px;max-height:370px}
+ body.kitsamba-editorial .photo-story-strip{gap:10px}
+ body.kitsamba-editorial .photo-story-strip figcaption{padding:9px 10px}
+}
+@media(max-width:600px){
+ body.kitsamba-editorial .photo-story-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ body.kitsamba-editorial .photo-story-strip figure:last-child:nth-child(odd){grid-column:1/-1}
+ body.kitsamba-editorial .photo-story-strip img{height:190px}
+ body.kitsamba-editorial .photo-story-strip figure:last-child:nth-child(odd) img{height:210px}
+ body.kitsamba-editorial .project-card-art{height:175px}
+ body.kitsamba-editorial .media-story-pair{grid-template-columns:1fr}
+ body.kitsamba-editorial .portrait-feature-copy{padding:25px 22px 28px}
+ body.kitsamba-editorial .page-media-feature img{height:235px}
+ body.kitsamba-editorial .page-media-feature{margin:22px 0 30px}
+}
+@media(prefers-reduced-motion:reduce){body.kitsamba-editorial .photo-story-strip img{transition:none}}

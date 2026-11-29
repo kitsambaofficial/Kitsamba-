@@ -71,29 +71,32 @@ export default async (request) => {
   const query=conversation[conversation.length-1].content.trim();
   if(!query) return json({error:"Please enter a message."},400,origin);
   if(websiteBuildRequest(query) && !learningRequest(query))return json({reply:websiteLesson(),mode:"website-guidance"},200,origin);
-  if(!process.env.XAI_API_KEY) return json({error:"KITSAMBA's Grok connection has not been activated yet."},503,origin);
+  // Chat uses Google Gemini through a private API key.
+  const geminiKey=String(process.env.GEMINI_API_KEY||"").trim();
+  if(!geminiKey)return json({error:"KITSAMBA AI needs its private Google Gemini API key configured by the website administrator."},503,origin);
   try {
     const client=new OpenAI({
-      apiKey:process.env.XAI_API_KEY,
-      baseURL:"https://api.x.ai/v1",
+      apiKey:geminiKey,
+      baseURL:"https://generativelanguage.googleapis.com/v1beta/openai/",
       timeout:50000,
       maxRetries:1
     });
-    const response=await client.responses.create({
-      model:process.env.KITSAMBA_GROK_MODEL || "grok-4.7",
-      input:[{role:"system",content:INSTRUCTIONS},...conversation],
-      max_output_tokens:1200
+    const response=await client.chat.completions.create({
+      model:process.env.KITSAMBA_GEMINI_MODEL||"gemini-2.5-flash",
+      messages:[{role:"system",content:INSTRUCTIONS},...conversation],
+      max_completion_tokens:1200
     });
-    const answer=extractText(response);
-    if(!answer) return json({error:"Grok did not return an answer. Please try again."},502,origin);
+    const answer=String(response.choices?.[0]?.message?.content||"").trim();
+    if(!answer)return json({error:"The AI provider returned no answer. Please try again."},502,origin);
     if(fullWebsiteOutput(answer))return json({reply:websiteLesson(),mode:"website-guidance"},200,origin);
-    return json({reply:answer,mode:"grok"},200,origin);
+    return json({reply:answer,mode:"gemini"},200,origin);
   } catch(error) {
     const code=Number(error?.status)||503;
-    if(code===429)return json({error:"KITSAMBA AI is busy or its usage limit has been reached. Please try again soon."},429,origin);
-    const providerDetail=String(error?.message||"Unknown provider response").replace(/(?:xai-[A-Za-z0-9_-]{12,}|sk-[A-Za-z0-9_-]{12,}|Bearer\s+\S+)/gi,"[REDACTED]").slice(0,350);
-    console.error("KITSAMBA Grok chat error",code,error?.name||"Error",providerDetail);
-    return json({error:"KITSAMBA AI could not reach Grok right now. Please try again."},503,origin);
+    if(code===429)return json({error:"KITSAMBA AI has reached its current usage limit. Please try again later."},429,origin);
+    const detail=String(error?.message||"Unknown provider error").slice(0,240);
+    console.error("KITSAMBA Gemini chat error",code,error?.name||"Error",detail.replace(/AIza[0-9A-Za-z_-]{20,}/g,"[REDACTED]"));
+    if([400,401,403].includes(code))return json({error:"KITSAMBA AI's Google connection needs attention from the website administrator."},503,origin);
+    return json({error:"KITSAMBA AI could not connect to Google Gemini right now. Please try again later."},503,origin);
   }
 };
 export const config={

@@ -70,3 +70,10 @@ Launch review completed in the source:
 **Still requires checking before publicly advertising full AI features:** deploy the private Grok backend to a supported hosting service, configure the xAI API key securely, verify budget and rate limits, and run real chat/image tests. Until then, the local guide is the functional AI experience on GitHub Pages. A GitHub Pages publication is not evidence that the Grok API functions are running.
 
 **Additional review recommended:** inspect the rendered pages on real phone browsers, double-check that all personal biographical details and the intended contact information are correct, verify external media and social links, and test the full contact/WhatsApp journey.
+
+
+## Quotes from billionaires — sourced collection
+
+The public Quotes page now includes a dedicated `#billionaire-quotes` collection featuring Jeff Bezos, Warren Buffett, Mark Zuckerberg, Bill Gates and Richard Branson. These are short remarks checked against their original shareholder letters, regulatory filing, personal essay and direct interview. Each card provides its original source link and editorial context. The original KITSAMBA reflections remain separate and are **not attributed to those people**.
+
+The homepage links directly to the new collection. For launch, verify that external source links remain available and continue avoiding unverified social-media quote attributions.

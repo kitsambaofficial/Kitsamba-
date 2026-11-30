@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192" role="img" aria-label="KITSAMBA TV icon">
+<rect width="192" height="192" rx="34" fill="#fff"/>
+<circle cx="96" cy="92" r="74" fill="none" stroke="#0a0a0a" stroke-width="9"/>
+<path d="M26 92 A70 70 0 0 0 54 152" fill="none" stroke="#ffdf00" stroke-width="12"/>
+<path d="M54 152 A70 70 0 0 0 138 151" fill="none" stroke="#e60012" stroke-width="12"/>
+<path d="M62 48 H83 V89 L116 48 H143 L104 97 L144 145 H115 L83 108 V145 H62Z" fill="#050505"/>
+<path d="M52 123 Q94 88 140 76" stroke="#fff" stroke-width="17" fill="none"/>
+<path d="M52 123 Q94 88 140 76" stroke="#080808" stroke-width="7" fill="none"/>
+<path d="M49 135 Q94 100 143 86" stroke="#ffdf00" stroke-width="8" fill="none"/>
+<path d="M51 142 Q96 109 147 96" stroke="#e60012" stroke-width="8" fill="none"/>
+<rect x="92" y="139" width="89" height="39" rx="13" fill="#050505"/>
+<text x="136" y="168" text-anchor="middle" fill="#fff" font-family="Arial,Helvetica,sans-serif" font-size="33" font-weight="900">TV</text>
+</svg>

@@ -77,11 +77,10 @@
     const mark=document.createElement('img');
     mark.src='assets/ktv-logo.svg?v=ugtv1';
     mark.alt='';
-    mark.width=35;
-    mark.height=27;
-    const label=document.createElement('span');
-    label.textContent='KTV';
-    ktv.append(mark,label);
+    mark.width=88;
+    mark.height=38;
+    // Logo artwork is the complete KTV identity; no duplicate black text.
+    ktv.append(mark);
     const themeInHeader=siteHeader.querySelector('#kitsamba-theme-floating');
     siteHeader.insertBefore(ktv,themeInHeader||menuButton.nextSibling);
     if(location.pathname.endsWith('/tv.html'))ktv.setAttribute('aria-current','page');

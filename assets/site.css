@@ -556,22 +556,114 @@ header .logo .kitsamba-brand-copy small{font-size:9px;letter-spacing:3.7px;font-
 @media(max-width:650px){header .logo{gap:6px!important}header .logo .kitsamba-official-icon{width:31px;height:31px;min-width:31px}header .logo .kitsamba-brand-copy strong{font-size:13px;letter-spacing:.3px}header .logo .kitsamba-brand-copy small{font-size:7px;letter-spacing:2px}.kitsamba-footer-brand img{width:45px;height:45px}.kitsamba-footer-brand strong{font-size:18px}}
 
 
-/* KITSAMBA Official PWA — mobile install button in the top navigation. */
-body.kitsamba-editorial header .kitsamba-install-app{
- display:inline-flex;align-items:center;justify-content:center;flex:none;gap:7px;
- min-height:40px;padding:8px 13px;border-radius:999px;border:1.5px solid #141414;
- font:800 12px/1.2 Arial,Helvetica,sans-serif;letter-spacing:.015em;
- background:#ffe151;color:#161616;box-shadow:0 2px 0 #c40d13;text-align:center;
- white-space:nowrap;cursor:pointer;position:relative;z-index:2
+
+/* Main-site header: logo left, Menu centered, KTV artwork only, theme switch far right.
+   The install invitation is no longer a permanent navigation item. */
+body.kitsamba-editorial header{position:sticky}
+body.kitsamba-editorial header .logo{margin-right:0;flex:0 1 auto;min-width:0}
+body.kitsamba-editorial header #menu{
+ position:absolute!important;left:50%!important;top:50%;transform:translate(-50%,-50%)!important;
+ margin:0;z-index:101;white-space:nowrap
 }
-body.kitsamba-editorial header .kitsamba-install-app:hover{background:#ffed89;box-shadow:0 3px 0 #c40d13}
-body.kitsamba-editorial header .kitsamba-install-app:focus-visible{outline:3px solid #e01818;outline-offset:2px}
-body.kitsamba-editorial header .kitsamba-install-app.is-installed{background:var(--bg);color:var(--fg);border-color:var(--fg);box-shadow:0 2px 0 #e01818}
-body.kitsamba-editorial header .kitsamba-install-app svg{width:17px;height:17px;flex:none}
-body.kitsamba-editorial header .kitsamba-install-app[hidden]{display:none!important}
-.kitsamba-install-dialog{box-sizing:border-box;width:min(440px,calc(100vw - 28px));max-height:calc(100dvh - 40px);overflow:auto;
- border:1.5px solid var(--fg);border-radius:19px;padding:23px;background:var(--bg);color:var(--fg);
- box-shadow:0 15px 90px rgba(0,0,0,.35);margin:auto}
+body.kitsamba-editorial header>a.kitsamba-nav-ktv{
+ display:inline-flex!important;align-items:center;justify-content:center;
+ flex:0 0 auto;order:2;
+ margin-left:auto!important;margin-right:0!important;
+ width:88px;height:42px;min-height:42px;padding:0!important;gap:0;
+ background:#fff;color:#111;border:1px solid var(--fg);border-radius:10px;
+ box-shadow:none;overflow:hidden;text-decoration:none
+}
+body.kitsamba-editorial header>a.kitsamba-nav-ktv img{
+ display:block;width:100%!important;height:100%!important;object-fit:cover;
+ border:0;margin:0;border-radius:8px
+}
+body.kitsamba-editorial header>a.kitsamba-nav-ktv span{display:none!important}
+body.kitsamba-editorial header>.nav-theme{
+ display:grid!important;place-items:center;flex:0 0 auto;order:3;
+ margin-left:0!important;margin-right:0!important;position:static!important;
+ width:43px;height:43px;padding:0;border:1.4px solid var(--fg);border-radius:50%;
+ background:var(--bg)!important;color:var(--fg)!important
+}
+body.kitsamba-editorial header>.nav-theme svg{display:block;width:21px;height:21px}
+@media(max-width:900px){
+ body.kitsamba-editorial header>a.kitsamba-nav-ktv{display:inline-flex!important}
+ body.kitsamba-editorial header #menu{left:50%!important}
+}
+@media(max-width:650px){
+ body.kitsamba-editorial header{gap:7px}
+ body.kitsamba-editorial header>a.kitsamba-nav-ktv{
+  display:inline-flex!important;width:61px;height:32px;min-height:32px;
+  border-radius:7px;margin-left:auto!important
+ }
+ body.kitsamba-editorial header>a.kitsamba-nav-ktv img{border-radius:6px}
+ body.kitsamba-editorial header>.nav-theme{width:34px;height:34px;min-width:34px}
+ body.kitsamba-editorial header>.nav-theme svg{width:18px;height:18px}
+ body.kitsamba-editorial header #menu{min-width:65px;padding:7px 9px;font-size:11px}
+}
+@media(max-width:380px){
+ body.kitsamba-editorial header{gap:4px}
+ body.kitsamba-editorial header>a.kitsamba-nav-ktv{width:53px;height:29px;min-height:29px}
+ body.kitsamba-editorial header>.nav-theme{width:32px;height:32px;min-width:32px}
+ body.kitsamba-editorial header #menu{min-width:57px;padding:6px 8px;font-size:10px}
+ body.kitsamba-editorial header .logo .kitsamba-brand-copy small{letter-spacing:1.2px}
+}
+
+/* Dismissible Get App invitation, displayed once per visit until dismissed.
+   Closing it snoozes reminders for three days; it never stays in the header. */
+.kitsamba-getapp-banner{
+ display:flex;align-items:center;gap:13px;padding:13px max(18px,6vw);
+ background:var(--bg);color:var(--fg);border-bottom:1px solid var(--fg);
+ box-shadow:0 8px 22px rgba(0,0,0,.09);position:relative;z-index:95;
+ font:inherit
+}
+.kitsamba-getapp-banner[hidden]{display:none!important}
+.kitsamba-getapp-banner .kitsamba-getapp-icon{
+ display:block;width:48px;height:48px;flex:none;object-fit:cover;
+ background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:13px
+}
+.kitsamba-getapp-banner .kitsamba-getapp-message{min-width:0;flex:1}
+.kitsamba-getapp-banner .kitsamba-getapp-message strong{
+ display:block;font-size:15px;font-weight:850;line-height:1.32;letter-spacing:-.01em
+}
+.kitsamba-getapp-banner .kitsamba-getapp-message small{
+ display:block;color:var(--fg);font-size:12px;line-height:1.4;opacity:.78;margin-top:3px
+}
+.kitsamba-getapp-banner .kitsamba-getapp-cta{
+ border:1.5px solid #171717;border-radius:999px;background:#ffdb30;color:#111;
+ padding:10px 16px;min-height:40px;white-space:nowrap;
+ font:800 13px/1.2 Arial,Helvetica,sans-serif;cursor:pointer
+}
+.kitsamba-getapp-banner .kitsamba-getapp-cta:hover{background:#ffe879}
+.kitsamba-getapp-banner .kitsamba-getapp-close{
+ display:grid;place-items:center;min-width:32px;width:32px;height:32px;padding:0;
+ border:0;border-radius:50%;background:transparent;color:var(--fg);
+ cursor:pointer;font-size:23px;line-height:1
+}
+.kitsamba-getapp-banner .kitsamba-getapp-close:hover{background:rgba(100,100,100,.12)}
+.kitsamba-getapp-banner button:focus-visible{outline:3px solid #d51920;outline-offset:2px}
+@media(max-width:650px){
+ .kitsamba-getapp-banner{gap:9px;padding:11px 12px;box-shadow:0 5px 12px rgba(0,0,0,.09)}
+ .kitsamba-getapp-banner .kitsamba-getapp-icon{width:40px;height:40px;border-radius:10px}
+ .kitsamba-getapp-banner .kitsamba-getapp-message strong{font-size:13px}
+ .kitsamba-getapp-banner .kitsamba-getapp-message small{font-size:11px}
+ .kitsamba-getapp-banner .kitsamba-getapp-cta{font-size:11px;min-height:35px;padding:8px 10px}
+ .kitsamba-getapp-banner .kitsamba-getapp-close{min-width:29px;width:29px;height:29px;font-size:21px}
+}
+@media(max-width:355px){
+ .kitsamba-getapp-banner{gap:7px;padding:10px 8px}
+ .kitsamba-getapp-banner .kitsamba-getapp-message strong{font-size:12px}
+ .kitsamba-getapp-banner .kitsamba-getapp-message small{font-size:10px}
+ .kitsamba-getapp-banner .kitsamba-getapp-icon{width:34px;height:34px}
+ .kitsamba-getapp-banner .kitsamba-getapp-cta{font-size:10px;padding:7px}
+}
+/* Platform-specific install instructions appear only after Get App is tapped. */
+.kitsamba-install-dialog{
+ box-sizing:border-box;width:min(440px,calc(100vw - 28px));max-height:calc(100dvh - 40px);
+ overflow:auto;margin:auto;padding:23px;
+ border:1.5px solid var(--fg);border-radius:19px;
+ background:var(--bg);color:var(--fg);
+ box-shadow:0 15px 90px rgba(0,0,0,.35)
+}
 .kitsamba-install-dialog::backdrop{background:rgba(0,0,0,.66)}
 .kitsamba-install-dialog .kitsamba-install-dialog-head{display:flex;align-items:center;gap:14px}
 .kitsamba-install-dialog .kitsamba-install-dialog-head img{border-radius:13px;flex:none}
@@ -579,76 +671,9 @@ body.kitsamba-editorial header .kitsamba-install-app[hidden]{display:none!import
 .kitsamba-install-dialog .kitsamba-install-dialog-head p{font-size:12px;margin:5px 0 0}
 .kitsamba-install-dialog #kitsambaInstallInstructions{font-size:15px;line-height:1.7;margin:20px 0}
 .kitsamba-install-dialog .kitsamba-install-dialog-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
-.kitsamba-install-dialog .kitsamba-install-dialog-actions button{padding:10px 15px;border-radius:999px;border:1px solid var(--fg);font-weight:750;cursor:pointer}
+.kitsamba-install-dialog .kitsamba-install-dialog-actions button{
+ padding:10px 15px;border-radius:999px;border:1px solid var(--fg);
+ font-weight:750;cursor:pointer
+}
 .kitsamba-install-dialog .kitsamba-install-confirm{background:#ffe151;color:#131313}
 .kitsamba-install-dialog .kitsamba-install-close{background:var(--bg);color:var(--fg)}
-@media(max-width:750px){
- body.kitsamba-editorial header .kitsamba-install-app{min-height:37px;padding:7px 10px;font-size:11px;margin-left:0}
- body.kitsamba-editorial header .kitsamba-install-app svg{width:14px;height:14px}
-}
-@media(max-width:650px){
- body.kitsamba-editorial header .kitsamba-nav-ktv{display:none!important} /* TV remains in the central Menu */
- body.kitsamba-editorial header .kitsamba-install-app{margin-left:auto}
-}
-@media(max-width:385px){
- body.kitsamba-editorial header .kitsamba-install-app{padding:7px 7px;gap:4px;font-size:10px}
- body.kitsamba-editorial header .kitsamba-install-app svg{width:13px;height:13px}
-}
-
-
-/* KITSAMBA Official compact Menu/theme/Install cluster - desktop and phones.
-   Leave the KTV shortcut at the far right on desktop and the original logo at left. */
-body.kitsamba-editorial header .kitsamba-nav-controls{
- position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
- z-index:105;display:flex;align-items:center;justify-content:center;gap:9px;
- width:max-content;max-width:calc(100% - 20px)
-}
-body.kitsamba-editorial header .kitsamba-nav-controls #menu{
- position:static!important;left:auto!important;top:auto!important;transform:none!important;
- display:flex;align-items:center;justify-content:center;flex:none;
- margin:0;min-height:41px;min-width:94px;padding:8px 15px;
- border:1.4px solid var(--fg);border-radius:999px;background:var(--bg);color:var(--fg);
- font-size:12px;line-height:1.1;letter-spacing:.045em
-}
-body.kitsamba-editorial header .kitsamba-nav-controls>.nav-theme{
- display:grid;place-items:center;position:static!important;
- margin:0!important;flex:none;width:41px;height:41px;padding:0;
- border:1.4px solid var(--fg);border-radius:50%;
- background:var(--bg)!important;color:var(--fg)!important;
- box-shadow:0 2px 12px rgba(0,0,0,.09);cursor:pointer
-}
-body.kitsamba-editorial header .kitsamba-nav-controls>.nav-theme svg{
- display:block;width:21px;height:21px;stroke:currentColor;fill:none;
- stroke-linecap:round;stroke-linejoin:round;stroke-width:1.9
-}
-body.kitsamba-editorial header .kitsamba-nav-controls>.nav-theme:hover{
- background:var(--fg)!important;color:var(--bg)!important
-}
-body.kitsamba-editorial header .kitsamba-nav-controls .kitsamba-install-app{
- display:inline-flex;gap:5px;min-height:41px;min-width:87px;
- margin:0!important;padding:9px 14px;font-size:12px;box-shadow:0 2px 0 #d71920
-}
-body.kitsamba-editorial header .kitsamba-nav-controls #menu:focus-visible,
-body.kitsamba-editorial header .kitsamba-nav-controls>.nav-theme:focus-visible,
-body.kitsamba-editorial header .kitsamba-nav-controls .kitsamba-install-app:focus-visible{outline:3px solid #db1626;outline-offset:3px}
-@media(max-width:900px){
- body.kitsamba-editorial header>a.kitsamba-nav-ktv{display:none!important} /* TV remains in the Menu on tablets and phones */
- body.kitsamba-editorial header .kitsamba-nav-controls{left:auto;right:9px;transform:translateY(-50%);gap:5px}
- body.kitsamba-editorial header .kitsamba-nav-controls #menu{min-width:72px;padding:8px 11px}
- body.kitsamba-editorial header .kitsamba-nav-controls>.nav-theme{width:38px;height:38px}
- body.kitsamba-editorial header .kitsamba-nav-controls .kitsamba-install-app{min-width:73px;padding:8px 10px;font-size:11px}
-}
-@media(max-width:650px){
- body.kitsamba-editorial header .kitsamba-nav-controls{right:8px;gap:4px}
- body.kitsamba-editorial header .kitsamba-nav-controls #menu{min-width:65px;min-height:35px;padding:7px 8px;font-size:11px}
- body.kitsamba-editorial header .kitsamba-nav-controls>.nav-theme{width:35px;height:35px}
- body.kitsamba-editorial header .kitsamba-nav-controls>.nav-theme svg{width:18px;height:18px}
- body.kitsamba-editorial header .kitsamba-nav-controls .kitsamba-install-app{min-width:65px;min-height:35px;padding:7px 8px;font-size:11px}
- body.kitsamba-editorial header .kitsamba-nav-controls .kitsamba-install-app svg{width:13px;height:13px}
-}
-@media(max-width:370px){
- body.kitsamba-editorial header .kitsamba-nav-controls{right:5px;gap:3px}
- body.kitsamba-editorial header .kitsamba-nav-controls #menu{min-width:59px;padding:6px 6px;font-size:10px}
- body.kitsamba-editorial header .kitsamba-nav-controls>.nav-theme{width:32px;height:32px}
- body.kitsamba-editorial header .kitsamba-nav-controls .kitsamba-install-app{min-width:55px;padding:6px 6px;font-size:10px}
-}

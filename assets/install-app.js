@@ -1,4 +1,4 @@
-/* KITSAMBA Official install experience; separate from KITSAMBA AI. */
+/* KITSAMBA Official: opt-in, dismissible Get App invitation on mobile. */
 (function(){
 'use strict';
 if(!['kitsambawritesafrica.com','www.kitsambawritesafrica.com'].includes(location.hostname))return;
@@ -7,112 +7,104 @@ if(!header)return;
 const standalone=()=>window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const isAndroid=/Android/.test(navigator.userAgent);
-const installedKey='kitsamba-official-app-installed-v1';
-const previouslyInstalled=()=>{try{return localStorage.getItem(installedKey)==='yes'}catch(e){return false}};
-const setInstalled=value=>{try{if(value)localStorage.setItem(installedKey,'yes');else localStorage.removeItem(installedKey)}catch(e){}};
-let promptEvent=null,knownInstalled=previouslyInstalled();
-const button=document.createElement('button');
-button.id='kitsamba-install-app';
-button.type='button';
-button.className='kitsamba-install-app';
-button.setAttribute('aria-label','Install KITSAMBA Official app');
-button.title='Install KITSAMBA Official';
-button.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4M4 17v4h16v-4"/></svg><span>Install</span>';
-// Keep Menu, theme and Install together without obstructing the site logo.
-const menuButton=header.querySelector('#menu');
-const themeButton=header.querySelector('#kitsamba-theme-floating');
-if(menuButton){
-  const controls=document.createElement('div');
-  controls.className='kitsamba-nav-controls';
-  controls.setAttribute('aria-label','Menu, theme and app installation');
-  header.insertBefore(controls,menuButton);
-  controls.append(menuButton);
-  if(themeButton)controls.append(themeButton);
-  controls.append(button);
-}else{
-  header.append(button);
-}
-const label=button.querySelector('span');
+const isMobile=isIOS||isAndroid||/Mobile/i.test(navigator.userAgent);
+const installKey='kitsamba-official-app-installed-v1';
+const dismissKey='kitsamba-getapp-dismissed-until-v1';
+const THREE_DAYS=3*24*60*60*1000;
+const getValue=key=>{try{return localStorage.getItem(key)}catch{return null}};
+const saveValue=(key,value)=>{try{localStorage.setItem(key,String(value))}catch{}};
+let installed=getValue(installKey)==='yes',promptEvent=null;
+const dismissedUntil=Number(getValue(dismissKey)||0);
+const banner=document.createElement('aside');
+banner.className='kitsamba-getapp-banner';
+banner.setAttribute('role','region');
+banner.setAttribute('aria-label','Get the KITSAMBA Official app');
+banner.innerHTML='<img class="kitsamba-getapp-icon" src="assets/kitsamba-app-192.png" alt="" width="48" height="48"><div class="kitsamba-getapp-message"><strong>Get the KITSAMBA App</strong><small>Enjoy quick access from your Home Screen.</small></div><button type="button" class="kitsamba-getapp-cta">Get App</button><button type="button" class="kitsamba-getapp-close" aria-label="Dismiss app invitation" title="Not now">×</button>';
+header.insertAdjacentElement('afterend',banner);
+const getApp=banner.querySelector('.kitsamba-getapp-cta');
+const dismiss=banner.querySelector('.kitsamba-getapp-close');
 const dialog=document.createElement('dialog');
 dialog.className='kitsamba-install-dialog';
 dialog.setAttribute('aria-labelledby','kitsambaInstallTitle');
-dialog.innerHTML='<div class="kitsamba-install-dialog-head"><img src="assets/kitsamba-app-192.png" width="60" height="60" alt=""><div><h2 id="kitsambaInstallTitle">KITSAMBA Official App</h2><p>Your website, right on your Home Screen.</p></div></div><p id="kitsambaInstallInstructions"></p><div class="kitsamba-install-dialog-actions"><button type="button" class="kitsamba-install-confirm" hidden>I\'ve added it</button><button type="button" class="kitsamba-install-close">Close</button></div>';
+dialog.innerHTML='<div class="kitsamba-install-dialog-head"><img src="assets/kitsamba-app-192.png" width="60" height="60" alt=""><div><h2 id="kitsambaInstallTitle">KITSAMBA Official App</h2><p>Your website, right on your Home Screen.</p></div></div><p id="kitsambaInstallInstructions"></p><div class="kitsamba-install-dialog-actions"><button type="button" class="kitsamba-install-confirm" hidden>I’ve added it</button><button type="button" class="kitsamba-install-close">Close</button></div>';
 document.body.append(dialog);
-const close=dialog.querySelector('.kitsamba-install-close');
-const confirm=dialog.querySelector('.kitsamba-install-confirm');
 const instructions=dialog.querySelector('#kitsambaInstallInstructions');
-close.addEventListener('click',()=>{if(dialog.open)dialog.close();else dialog.hidden=true});
-dialog.addEventListener('click',event=>{if(event.target===dialog&&dialog.open)dialog.close()});
-function showHelp(message,markOption){
+const confirm=dialog.querySelector('.kitsamba-install-confirm');
+const close=dialog.querySelector('.kitsamba-install-close');
+function updateVisibility(){
+  banner.hidden=Boolean(standalone()||installed||!isMobile||Date.now()<dismissedUntil);
+}
+function snooze(ms=THREE_DAYS){
+  saveValue(dismissKey,Date.now()+ms);
+  banner.hidden=true;
+}
+function markInstalled(){
+  installed=true;
+  saveValue(installKey,'yes');
+  banner.hidden=true;
+}
+function showHelp(message,canConfirm=false){
   instructions.textContent=message;
-  confirm.hidden=!markOption;
-  if(typeof dialog.showModal==='function'){if(!dialog.open)dialog.showModal();}
-  else{dialog.hidden=false;dialog.setAttribute('open','')}
+  confirm.hidden=!canConfirm;
+  if(typeof dialog.showModal==='function'){
+    if(!dialog.open)dialog.showModal();
+  }else{
+    dialog.hidden=false;
+    dialog.setAttribute('open','');
+  }
 }
-function display(){
-  if(standalone()){button.hidden=true;return}
-  button.hidden=false; // Show Install on desktop and mobile, even before install prompt is ready.
-  const installed=knownInstalled;
-  label.textContent=installed?'Open App':'Install';
-  button.title=installed?'Open your KITSAMBA app':'Install KITSAMBA Official on this device';
-  button.setAttribute('aria-label',button.title);
-  button.classList.toggle('is-installed',installed);
+function closeHelp(){
+  if(dialog.open&&typeof dialog.close==='function')dialog.close();
+  else{dialog.hidden=true;dialog.removeAttribute('open')}
 }
-confirm.addEventListener('click',()=>{
-  setInstalled(true);knownInstalled=true;display();
-  if(dialog.open)dialog.close();else dialog.hidden=true;
-});
+dismiss.addEventListener('click',()=>snooze());
+close.addEventListener('click',closeHelp);
+dialog.addEventListener('click',event=>{if(event.target===dialog)closeHelp()});
+confirm.addEventListener('click',()=>{markInstalled();closeHelp()});
 window.addEventListener('beforeinstallprompt',event=>{
-  // Chromium provides a browser-controlled confirmation; never install silently.
   event.preventDefault();
   promptEvent=event;
-  if(knownInstalled){knownInstalled=false;setInstalled(false)}
-  display();
+  // The browser is offering installation; do not overwrite a user's dismissal.
+  updateVisibility();
 });
 window.addEventListener('appinstalled',()=>{
-  knownInstalled=true;setInstalled(true);promptEvent=null;display();
+  promptEvent=null;
+  markInstalled();
 });
-button.addEventListener('click',async()=>{
-  if(knownInstalled){
-    showHelp('KITSAMBA is installed on this device. Tap its KITSAMBA icon on your Home Screen to launch it. Browsers do not always permit websites to open an already installed app directly.',false);
-    return;
-  }
+getApp.addEventListener('click',async()=>{
+  if(installed||standalone()){banner.hidden=true;return}
   if(promptEvent){
-    const event=promptEvent;promptEvent=null;
+    const pending=promptEvent;
+    promptEvent=null;
     try{
-      await event.prompt();
-      const choice=await event.userChoice;
-      // appinstalled is the authoritative installation signal.
-      if(choice?.outcome==='accepted')setTimeout(display,600);
-      else display();
-    }catch(error){
-      display();
-      showHelp('Your browser could not show the install prompt. Open the browser menu and choose Install app or Add to Home Screen.',false);
+      await pending.prompt();
+      const outcome=await pending.userChoice;
+      if(outcome?.outcome==='dismissed')snooze(24*60*60*1000);
+      else banner.hidden=true; // appinstalled will record confirmed installation
+    }catch{
+      showHelp('Open your browser menu and choose Install app or Add to Home Screen.',false);
     }
     return;
   }
-  if(typeof navigator.install==='function'){
-    try{await navigator.install();return}catch(error){}
-  }
   if(isIOS){
-    showHelp('On your iPhone or iPad: tap the Share icon in the browser, choose Add to Home Screen, select Open as Web App if shown, then tap Add. The KITSAMBA icon will appear on your Home Screen.',true);
+    showHelp('On iPhone or iPad, tap the Share button in Safari, choose Add to Home Screen, then tap Add. Select Open as Web App if your device offers it.',true);
   }else if(isAndroid){
-    showHelp('On Android: open Chrome’s ⋮ menu and choose Install app or Add to Home Screen. Confirm the installation, then open KITSAMBA from your phone’s Home Screen.',true);
+    showHelp('On Android, open Chrome’s ⋮ menu and choose Install app or Add to Home Screen. Confirm, then launch KITSAMBA from your Home Screen.',true);
   }else{
-    showHelp('On a computer, use Chrome or Edge and choose Install app from the address bar or browser menu. If your browser supports a direct install prompt, clicking Install here will show it.',false);
+    showHelp('Open your browser menu and choose Install app or Create shortcut if supported.',false);
   }
 });
-if(navigator.getInstalledRelatedApps){
+if(typeof navigator.getInstalledRelatedApps==='function'){
   navigator.getInstalledRelatedApps().then(apps=>{
     if(apps.some(app=>app.platform==='webapp'&&(app.url?.includes('kitsambawritesafrica.com')||app.id==='/'))){
-      knownInstalled=true;setInstalled(true);display();
+      markInstalled();
     }
   }).catch(()=>{});
 }
 if('serviceWorker' in navigator&&location.protocol==='https:'){
   navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(error=>{
-    console.warn('KITSAMBA app offline support unavailable',error?.name||'Error');
+    console.warn('KITSAMBA offline support unavailable',error?.name||'Error');
   });
 }
-display();
+updateVisibility();
 })();

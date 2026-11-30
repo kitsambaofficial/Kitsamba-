@@ -7,14 +7,22 @@
 <title>KITSAMBA AI | Official AI Workspace of Kitsamba Joshua</title>
 <meta name="description" content="KITSAMBA AI is the official AI and learning workspace by Kitsamba Joshua. Explore website design, technology guides, conversations and creative projects on KITSAMBA OFFICIAL.">
 <meta name="robots" content="index,follow">
-<link rel="canonical" href="https://kitsambawritesafrica.com/ai.html">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://ai.kitsambawritesafrica.com/">
+<link rel="icon" href="assets/kitsamba-ai-mark.svg?v=brand-1" type="image/svg+xml" sizes="any">
+<link rel="icon" href="assets/kitsamba-ai-icon-48.png?v=brand-1" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="assets/kitsamba-ai-icon-48.png?v=brand-1">
+<link rel="manifest" href="assets/kitsamba-ai.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:title" content="KITSAMBA AI | Intelligent Digital Assistant">
 <meta property="og:description" content="Meet KITSAMBA AI, an intelligent digital assistant for learning, creative writing, technology, and everyday questions.">
-<meta property="og:url" content="https://kitsambawritesafrica.com/ai.html">
+<meta property="og:url" content="https://ai.kitsambawritesafrica.com/">
+<meta property="og:site_name" content="KITSAMBA AI">
+<meta property="og:image" content="https://ai.kitsambawritesafrica.com/assets/kitsamba-ai-icon-48.png">
+<meta property="og:image:alt" content="KITSAMBA AI black-and-gold K logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://ai.kitsambawritesafrica.com/assets/kitsamba-ai-icon-48.png">
 <meta name="color-scheme" content="light dark">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"KITSAMBA AI","url":"https://kitsambawritesafrica.com/ai.html","applicationCategory":"EducationalApplication","description":"An independent AI assistant interface by Kitsamba Joshua for learning, technology and creative projects.","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"KITSAMBA OFFICIAL","url":"https://kitsambawritesafrica.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"KITSAMBA AI","url":"https://ai.kitsambawritesafrica.com/","applicationCategory":"EducationalApplication","description":"An independent AI assistant interface by Kitsamba Joshua for learning, technology and creative projects.","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"KITSAMBA OFFICIAL","url":"https://kitsambawritesafrica.com/"}}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BF1EQCLE4W"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-BF1EQCLE4W');try{if(localStorage.getItem('kitsamba-ai-theme-v2')==='dark'){document.documentElement.dataset.theme='dark';document.getElementById('browserTheme').content='#000000'}}catch(e){}</script>
 <style>
@@ -26,6 +34,12 @@
 .brand{display:flex;gap:11px;align-items:center;text-decoration:none;min-width:0}
 .mark{display:inline-flex;align-items:baseline;justify-content:center;white-space:nowrap;font-size:34px;font-weight:950;letter-spacing:-5px;line-height:1}
 .mark .k{font-style:italic;color:var(--gold);text-shadow:0 1px 0 #fff1c8}.mark .ai{font-size:21px;letter-spacing:-1.5px;color:var(--text)}
+.brand-symbol{display:block;flex:none;object-fit:contain;border-radius:12px;background:#050505}
+.brand-symbol-sidebar{width:48px;height:48px}
+.brand-symbol-header{width:39px;height:39px;border-radius:10px}
+.brand-symbol-hero{width:86px;height:86px;border-radius:22px}
+.brand-symbol-auth{width:64px;height:64px;border-radius:16px;margin:0 0 12px}
+@media(max-width:750px){.brand-symbol-header{width:35px;height:35px}}
 .brandwords{display:flex;flex-direction:column;gap:4px;min-width:0}.brandwords strong{font-size:15px;letter-spacing:.055em}.brandwords span{font-size:10px;color:var(--muted);letter-spacing:.02em}
 .newchat{width:100%;margin-top:34px;border:0;color:#171100;background:linear-gradient(160deg,#ffe4a3 0%,#efba50 70%,#dca02c 100%);font-weight:750;border-radius:13px;padding:13px 18px;box-shadow:inset 0 1px 0 #fff8e7,0 3px 13px #e2b74a22;display:flex;align-items:center;justify-content:center;gap:10px}.newchat:hover{filter:brightness(1.04)}
 .ico{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
@@ -92,7 +106,7 @@
 <div class="overlay" id="overlay" aria-hidden="true"></div>
 <div class="app">
 <aside class="sidebar" id="sidebar" aria-label="KITSAMBA AI navigation">
-  <a href="ai.html" class="brand" id="brandHome"><span class="mark" aria-hidden="true"><span class="k">K</span><span class="ai">AI</span></span><span class="brandwords"><strong>KITSAMBA AI</strong><span>Your Intelligent Digital Assistant</span></span></a>
+  <a href="ai.html" class="brand" id="brandHome"><img class="brand-symbol brand-symbol-sidebar" src="assets/kitsamba-ai-mark.svg" alt="" width="48" height="48"><span class="brandwords"><strong>KITSAMBA AI</strong><span>Your Intelligent Digital Assistant</span></span></a>
   <button class="newchat" id="sidebarNew"><svg class="ico"><use href="#i-plus"/></svg> New Chat</button>
   <nav class="sidebar-menu" aria-label="AI workspace">
     <button class="navitem active" id="navChats"><svg class="ico"><use href="#i-chat"/></svg> Chats</button>
@@ -109,7 +123,7 @@
   <header class="topbar">
     <div class="top-brand">
       <button class="roundbtn mobile-menu" id="mobileMenu" aria-label="Open AI sidebar" aria-expanded="false"><svg class="ico"><use href="#i-menu"/></svg></button>
-      <span class="mark" aria-hidden="true"><span class="k">K</span><span class="ai">AI</span></span>
+      <img class="brand-symbol brand-symbol-header" src="assets/kitsamba-ai-mark.svg" alt="" width="39" height="39">
       <span class="top-brand-title">KITSAMBA <em>AI</em></span>
     </div>
     <div class="top-actions">
@@ -121,7 +135,7 @@
   </header>
   <div class="main-scroll" id="mainScroll">
     <section class="landing" id="landing" aria-label="Start a KITSAMBA AI conversation">
-      <div class="hero-brand"><span class="mark" aria-hidden="true"><span class="k">K</span><span class="ai">AI</span></span><span class="hero-divider"></span><span class="hero-brand-text"><strong>KITSAMBA <em>AI</em></strong><small>BY KITSAMBA JOSHUA</small></span></div>
+      <div class="hero-brand"><img class="brand-symbol brand-symbol-hero" src="assets/kitsamba-ai-mark.svg" width="86" height="86" alt=""><span class="hero-divider"></span><span class="hero-brand-text"><strong>KITSAMBA <em>AI</em></strong><small>BY KITSAMBA JOSHUA</small></span></div>
       <h1>Hello! I'm <em>KITSAMBA AI</em></h1>
       <p class="subtitle">Your intelligent digital assistant for learning, creativity, coding, research and everyday problem solving.</p>
       <div class="earth-scene" aria-hidden="true"></div>
@@ -154,7 +168,7 @@
 <div class="modal-shade" id="authShade" role="presentation">
   <section class="modal" role="dialog" aria-modal="true" aria-labelledby="authHeading">
     <button class="roundbtn close" id="authClose" aria-label="Close sign in"><svg class="ico"><use href="#i-close"/></svg></button>
-    <div class="mark" aria-hidden="true"><span class="k">K</span><span class="ai">AI</span></div>
+    <img class="brand-symbol brand-symbol-auth" src="assets/kitsamba-ai-logo.svg" width="64" height="64" alt="">
     <h2 id="authHeading">Welcome to KITSAMBA AI</h2>
     <p>Create an account or sign in securely using your email address. Account access is provided through Supabase Authentication.</p>
     <div class="auth-tabs"><button id="tabSignin" type="button" class="selected">Sign In</button><button id="tabSignup" type="button">Sign Up</button></div>

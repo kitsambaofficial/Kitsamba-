@@ -17,17 +17,24 @@ const check = (condition, message) => { if (!condition) errors.push(message); };
 for (const page of pages) {
   const html = content(page);
   check(/<title>[^<]+<\/title>/i.test(html), page + ": missing title");
-  // Shared navigation must keep the six priority destinations in order.
-  const menu = html.match(/<div class="menulinks">([\s\S]*?)<\/div>/i);
-  check(Boolean(menu), page + ": missing global navigation menu");
-  if (menu) {
-    const destinations = [...menu[1].matchAll(/href="([^"]+)"/g)].map(match => match[1]);
-    const priority = ["index.html", "ai.html", "tv.html", "contact.html", "partnership.html", "technology.html"];
-    check(priority.every((destination, index) => destinations[index] === destination),
-      page + ": main menu is not in the approved order");
-    check(destinations.includes("tv.html"), page + ": KITSAMBA TV menu link missing");
+  // KITSAMBA AI is intentionally an independent application. Other pages
+  // keep the original site's six priority navigation destinations.
+  if (page === "ai.html") {
+    check(/class="sidebar"/i.test(html), "ai.html: standalone AI navigation missing");
+    check(/id="mobileMenu"/i.test(html), "ai.html: mobile navigation toggle missing");
+    check(!html.includes("kitsamba-site-nav"), "ai.html: unexpected official website menu");
+  } else {
+    const menu = html.match(/<div class="menulinks">([\\s\\S]*?)<\\/div>/i);
+    check(Boolean(menu), page + ": missing global navigation menu");
+    if (menu) {
+      const destinations = [...menu[1].matchAll(/href="([^"]+)"/g)].map(match => match[1]);
+      const priority = ["index.html", "ai.html", "tv.html", "contact.html", "partnership.html", "technology.html"];
+      check(priority.every((destination, index) => destinations[index] === destination),
+        page + ": main menu is not in the approved order");
+      check(destinations.includes("tv.html"), page + ": KITSAMBA TV menu link missing");
+    }
+    check(html.includes("assets/site.js"), page + ": shared navigation JavaScript missing");
   }
-  check(html.includes("assets/site.js"), page + ": shared navigation JavaScript missing");
 
   check(/name="description"/i.test(html), page + ": missing description");
   check(/name="viewport"/i.test(html), page + ": missing viewport");
@@ -102,9 +109,12 @@ for (const page of pages) {
 }
 
 const ai = content("ai.html");
-check(ai.includes("function activeBackend()"), "AI fallback integration missing");
-check(ai.includes("const imageEndpoint="), "Image endpoint wiring missing");
-check(ai.includes("not activated") || ai.includes("awaiting activation"), "AI activation limitation not explained");
+check(ai.includes("fetch('/api/chat'"), "AI chat endpoint wiring missing");
+check(ai.includes("const imageEndpoint=") || !ai.includes("id=\\\"imageGenerate\\\""), "Deprecated image integration retained");
+check(ai.includes("AI activation pending"), "AI activation limitation not explained");
+check(ai.includes("createUserWithEmailAndPassword") && ai.includes("signInWithEmailAndPassword"), "AI Firebase account forms missing");
+check(ai.includes("kitsamba-ai-theme-v2") && ai.includes("--bg:#fff") && ai.includes("--bg:#000"), "Standalone pure white/black themes missing");
+check(ai.includes("@media(max-width:750px)"), "Standalone AI mobile layout missing");
 check(!ai.includes("XAI_API_KEY"), "Potential secret name referenced in public page");
 check((ai.match(/<meta name="theme-color"/g) || []).length === 1, "AI page has duplicate theme-color metadata");
 
@@ -114,5 +124,5 @@ if (errors.length) {
   process.exitCode = 1;
 } else {
   console.log("KITSAMBA launch checks passed: " + pages.length + " content pages, local links/assets, JavaScript syntax, themes and project status.");
-  console.log("Note: this verifies repository source. Browser/device tests and Grok activation are separate.");
+  console.log("Note: this verifies repository source. Browser/device tests and model activation are separate.");
 }

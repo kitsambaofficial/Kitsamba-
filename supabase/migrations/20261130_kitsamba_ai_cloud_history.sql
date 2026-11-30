@@ -1,8 +1,10 @@
 -- KITSAMBA AI — private, per-user cloud chat history.
+-- Single PostgreSQL DO statement, suitable for editors requiring one query.
 -- Run once in Supabase Dashboard > SQL Editor > New query > Run.
 -- Requires only the existing Supabase Google/email sign-in; no service-role key
 -- is ever needed in the website.
-begin;
+DO $kitsamba_cloud$
+BEGIN
 
 create table if not exists public.kitsamba_ai_chats (
   user_id uuid not null references auth.users (id) on delete cascade,
@@ -53,4 +55,5 @@ create policy "AI chats: delete own"
 on public.kitsamba_ai_chats for delete to authenticated
 using ((select auth.uid()) = user_id);
 
-commit;
+END
+$kitsamba_cloud$;

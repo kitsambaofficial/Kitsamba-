@@ -1,1 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160" role="img" aria-labelledby="ktvTitle ktvDesc"><title id="ktvTitle">K TV</title><desc id="ktvDesc">K TV streaming logo with a purple play icon and bold clean lettering</desc><rect x="2" y="16" width="316" height="128" rx="26" fill="#16141C"/><rect x="19" y="34" width="103" height="92" rx="23" fill="#7651D6"/><path d="M60 50 99 80 60 110Z" fill="#FFFFFF"/><text x="140" y="106" fill="#FFFFFF" font-family="Arial,Helvetica,sans-serif" font-size="78" font-weight="800" letter-spacing="-5">K TV</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="580" height="245" viewBox="0 0 580 245" role="img" aria-labelledby="title desc">
+<title id="title">KITSAMBA TV</title>
+<desc id="desc">The KITSAMBA Official black K with black, yellow and red Uganda colours, joined by the TV wordmark</desc>
+<rect x="1" y="1" width="578" height="243" rx="23" fill="#fff"/>
+<g transform="translate(10 8)">
+  <path d="M44 61 A99 99 0 0 1 187 61" fill="none" stroke="#080808" stroke-width="15"/>
+  <path d="M44 61 A99 99 0 0 0 43 182" fill="none" stroke="#ffdf00" stroke-width="15"/>
+  <path d="M187 61 A99 99 0 0 1 188 182" fill="none" stroke="#ffdf00" stroke-width="15"/>
+  <path d="M43 182 A99 99 0 0 0 188 182" fill="none" stroke="#e60012" stroke-width="15"/>
+  <path d="M74 65 H113 V119 L165 65 H205 L141 126 L205 199 H161 L113 145 V199 H74Z" fill="#070707"/>
+  <path d="M71 170 C84 127 134 120 184 94 C159 124 113 142 83 173" fill="none" stroke="#ffffff" stroke-width="21" stroke-linecap="round"/>
+  <path d="M71 170 C84 127 134 120 184 94 C159 124 113 142 83 173" fill="none" stroke="#070707" stroke-width="9" stroke-linecap="round"/>
+  <path d="M70 182 C94 144 151 132 191 103" fill="none" stroke="#ffdf00" stroke-width="10" stroke-linecap="round"/>
+  <path d="M75 188 C101 159 158 141 196 111" fill="none" stroke="#e60012" stroke-width="9" stroke-linecap="round"/>
+  <path d="m171 58 5 13 13 5-13 5-5 13-5-13-13-5 13-5z" fill="#050505"/>
+</g>
+<text x="240" y="166" fill="#070707" font-family="Arial,Helvetica,sans-serif" font-size="145" font-weight="900" letter-spacing="-14">TV</text>
+<path d="M241 193 Q359 167 557 193" fill="none" stroke="#080808" stroke-width="11" stroke-linecap="round"/>
+<path d="M241 205 Q359 179 557 205" fill="none" stroke="#ffdf00" stroke-width="9" stroke-linecap="round"/>
+<path d="M241 216 Q359 191 557 216" fill="none" stroke="#e60012" stroke-width="8" stroke-linecap="round"/>
+</svg>

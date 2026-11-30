@@ -27,7 +27,8 @@ create index if not exists kitsamba_ai_chats_recent
 alter table public.kitsamba_ai_chats enable row level security;
 
 -- No anonymous access. Authenticated users can only access rows they own.
-revoke all on table public.kitsamba_ai_chats from public, anon;
+revoke all privileges on table public.kitsamba_ai_chats from public;
+revoke all privileges on table public.kitsamba_ai_chats from "anon";
 grant select, insert, update, delete
   on table public.kitsamba_ai_chats to authenticated;
 

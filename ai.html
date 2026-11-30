@@ -56,6 +56,7 @@
 .formatted pre code{border:0;padding:0;background:transparent;font-size:13px}
 .formatted blockquote{margin:8px 0 15px;padding:7px 15px;border-left:3px solid var(--gold);background:var(--soft);border-radius:0 8px 8px 0}
 .formatted hr{border:0;border-top:1px solid var(--line);margin:15px 0}
+.settings-sync{margin:15px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}.settings-sync p{font-size:12px;line-height:1.5;margin:9px 0 0;color:var(--muted)}
 .composer-area{padding:8px clamp(15px,3vw,38px) 13px;flex:none;background:var(--bg);position:relative;z-index:4}.composer-shell{max-width:980px;margin:0 auto;display:flex;align-items:end;gap:12px;padding:12px 12px 12px 19px;border:1px solid var(--line);border-radius:22px;background:var(--surface);box-shadow:0 2px 14px rgba(0,0,0,.04)}.composer-shell:focus-within{border-color:var(--gold)}#prompt{resize:none;min-width:0;max-height:155px;min-height:28px;flex:1;border:0;outline:0;background:transparent;color:var(--text);font-size:15px;line-height:1.5;padding:6px 0;overflow-y:auto}#prompt::placeholder{color:var(--muted)}.micbtn{width:37px;height:37px;border:0;background:transparent;color:var(--muted);border-radius:10px;display:grid;place-items:center;flex:none}.micbtn:hover{background:var(--hover)}.sendbtn{border:0;flex:none;width:43px;height:43px;border-radius:13px;background:linear-gradient(145deg,#ffe6ab,#e3a323 80%);color:#241a03;display:grid;place-items:center}.sendbtn:hover{filter:brightness(1.07)}.under-composer{font-size:11px;text-align:center;color:var(--muted);margin:9px 0 0}.connection{font-weight:600}.connection.ok{color:#26845a}.connection.pending{color:var(--goldtext)}
 .overlay{display:none;position:fixed;inset:0;background:#0008;z-index:24}.overlay.active{display:block}
 .modal-shade{position:fixed;inset:0;z-index:100;background:#0009;display:none;align-items:center;justify-content:center;padding:16px}.modal-shade.open{display:flex}.modal{width:min(100%,430px);max-height:min(95dvh,780px);overflow:auto;position:relative;background:var(--surface);border:1px solid var(--line);border-radius:23px;padding:28px;box-shadow:var(--shadow)}.modal h2{font-size:25px;margin:4px 0 5px;letter-spacing:-.035em}.modal p{color:var(--muted);line-height:1.55;font-size:13px}.modal .close{position:absolute;right:15px;top:14px}.auth-tabs{display:flex;gap:7px;background:var(--soft);padding:5px;border-radius:12px;margin:21px 0}.auth-tabs button{border:0;border-radius:9px;flex:1;padding:10px;background:transparent;color:var(--text);font-weight:700}.auth-tabs button.selected{background:var(--surface);box-shadow:0 1px 5px #0001;color:var(--goldtext)}.form-field{display:block;margin:12px 0;font-size:12px;font-weight:700}.form-field input{display:block;width:100%;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:13px 12px;margin-top:7px;color:var(--text);font-size:14px}.form-field input:focus{border-color:var(--gold);outline:2px solid #daab3b35}.auth-submit{width:100%;padding:13px;margin-top:12px}.auth-divider{display:flex;align-items:center;gap:12px;margin:16px 0 12px;color:var(--muted);font-size:12px}.auth-divider:before,.auth-divider:after{content:"";height:1px;flex:1;background:var(--line)}.google-login{display:flex;gap:12px;align-items:center;justify-content:center;width:100%;min-height:47px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);font-weight:700;font-size:14px}.google-login:hover{background:var(--hover);border-color:var(--gold)}.google-login:disabled{opacity:.7}.google-g{flex:none;height:20px;width:20px}.auth-note{min-height:17px;margin-top:9px;font-size:12px;line-height:1.5;color:var(--muted)}.auth-note.error{color:#d04a45}.textbtn{background:transparent;color:var(--goldtext);border:0;font-size:12px;padding:9px 0;font-weight:700}.profile-card{border:1px solid var(--line);border-radius:14px;padding:14px;margin:17px 0;word-break:break-all}.profile-card small{color:var(--muted)}.settings-theme{display:flex;gap:9px}.settings-theme button{flex:1}
@@ -169,13 +170,13 @@ Continue with Google
       <button class="textbtn" type="button" id="forgotPass">Forgot password?</button>
       <div class="auth-note" id="authNote" role="status" aria-live="polite"></div>
     </form>
-    <p>Chats are currently saved in this browser on this device. Signing in does not yet sync conversations between devices.</p>
+    <p id="authSyncNote">Sign in to preserve chats on this device and privately sync them when cloud history is set up.</p>
   </section>
 </div>
 <div class="modal-shade" id="accountShade" role="presentation"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="accountHeading">
   <button class="roundbtn close" id="accountClose" aria-label="Close account"><svg class="ico"><use href="#i-close"/></svg></button>
   <h2 id="accountHeading">My Account</h2><div class="profile-card" id="profileText"></div>
-  <p>Your chats are stored on this device. Do not rely on this browser as the only copy of important information.</p>
+  <p id="accountSyncNote">Your chats are saved on this device. Cloud history is being checked.</p>
   <button class="btn" id="signOutBtn">Sign Out</button>
 </section></div>
 <div class="modal-shade" id="settingsShade" role="presentation"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsHeading">
@@ -183,9 +184,11 @@ Continue with Google
   <h2 id="settingsHeading">AI Settings</h2><p>Choose the appearance of your KITSAMBA AI workspace.</p>
   <div class="settings-theme"><button class="btn" id="lightOption">☀ Light — White</button><button class="btn" id="darkOption">☾ Dark — Black</button></div>
   <p>Light mode is the default for first-time visitors. Your choice is remembered on this device.</p>
+   <div class="settings-sync"><button class="btn" type="button" id="syncChatsBtn">Sync chats now</button><p id="syncStatusText" role="status" aria-live="polite">Sign in to sync chats across your devices.</p></div>
   <p>Prompts are sent to the configured external AI provider for processing when live chat is enabled. Avoid sending sensitive personal information.</p>
 </section></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/ai-cloud-history.js"></script>
 <script>
 (function(){
 'use strict';
@@ -193,17 +196,51 @@ const el=id=>document.getElementById(id);
 const state={uid:'guest',user:null,chats:[],active:null,sending:false,authMode:'signin',aiConfigured:false};
 let toastTimer=0,recognition=null;
 const storeKey=()=>('kitsamba-ai-history-v2-'+state.uid);
+const cloud=window.createKitsambaCloudHistory({
+  getState:()=>state,
+  applyChats(chats){
+    state.chats=chats;
+    if(state.active&&!state.chats.some(c=>c.id===state.active))state.active=null;
+    persistChats();render();
+  },
+  onStatus(status){
+    const signed=Boolean(state.user);
+    const message={
+      checking:'Checking private cloud history…',
+      syncing:'Syncing your chats securely…',
+      synced:'Chats synced across devices',
+      setup:'Cloud setup pending · chats safe on this device',
+      offline:'Cloud unavailable · chats safe on this device',
+      device:'Chats saved on this device'
+    }[status]||'Chats saved on this device';
+    if(signed)el('sidebarAccountSub').textContent=message;
+    el('syncStatusText').textContent=signed?message:'Sign in to sync chats between devices.';
+    el('accountSyncNote').textContent=signed?message:'Sign in to sync chats between your devices.';
+    el('syncChatsBtn').disabled=!signed||status==='syncing';
+  }
+});
+window.KitsambaCloudHistory=cloud;
 function toast(message){const t=el('toast');t.textContent=message;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),3800)}
 function icon(name){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('class','ico');const u=document.createElementNS('http://www.w3.org/2000/svg','use');u.setAttribute('href','#i-'+name);s.append(u);return s}
 function setTheme(mode){mode=mode==='dark'?'dark':'light';document.documentElement.dataset.theme=mode;el('browserTheme').content=mode==='dark'?'#000000':'#ffffff';try{localStorage.setItem('kitsamba-ai-theme-v2',mode)}catch(e){};const b=el('themeToggle');b.replaceChildren(icon(mode==='dark'?'sun':'moon'));b.setAttribute('aria-label',mode==='dark'?'Switch to light mode':'Switch to dark mode');el('lightOption').classList.toggle('gold',mode==='light');el('darkOption').classList.toggle('gold',mode==='dark')}
 el('themeToggle').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');el('lightOption').onclick=()=>setTheme('light');el('darkOption').onclick=()=>setTheme('dark');setTheme(document.documentElement.dataset.theme);
 function closeSidebar(){el('sidebar').classList.remove('open');el('overlay').classList.remove('active');el('mobileMenu').setAttribute('aria-expanded','false')}
 el('mobileMenu').onclick=()=>{const opened=el('sidebar').classList.toggle('open');el('overlay').classList.toggle('active',opened);el('mobileMenu').setAttribute('aria-expanded',String(opened))};el('overlay').onclick=closeSidebar;
-function save(){try{localStorage.setItem(storeKey(),JSON.stringify(state.chats.slice(0,45).map(c=>({id:c.id,title:c.title,time:c.time,messages:c.messages.slice(-100)}))))}catch(e){}}
-function loadChats(){try{const c=JSON.parse(localStorage.getItem(storeKey())||'[]');state.chats=Array.isArray(c)?c.filter(x=>x&&typeof x.id==='string'&&Array.isArray(x.messages)).slice(0,45):[]}catch(e){state.chats=[]}state.active=null;render()}
+function persistChats(){
+  try{localStorage.setItem(storeKey(),JSON.stringify(state.chats.slice(0,45).map(c=>({id:c.id,title:c.title,time:c.time,updatedAt:c.updatedAt||c.time,messages:c.messages.slice(-100)}))))}catch(e){}
+}
+function save(){persistChats();if(state.user)cloud.changed()}
+function loadChats(){
+  try{
+    const c=JSON.parse(localStorage.getItem(storeKey())||'[]');
+    state.chats=Array.isArray(c)?c.filter(x=>x&&typeof x.id==='string'&&Array.isArray(x.messages))
+      .slice(0,45).map(x=>({...x,updatedAt:Number(x.updatedAt)||Number(x.time)||Date.now()})):[];
+  }catch(e){state.chats=[]}
+  state.active=null;render();
+}
 const activeChat=()=>state.chats.find(c=>c.id===state.active);
 function renderHistory(){const box=el('history');box.replaceChildren();if(!state.chats.length){const empty=document.createElement('div');empty.className='history-empty';empty.textContent='Your conversations will appear here.';box.append(empty);return}
-state.chats.forEach(c=>{const row=document.createElement('div');row.className='history-item'+(state.active===c.id?' active':'');const open=document.createElement('button');open.className='history-open';open.textContent=c.title;open.title=c.title;open.onclick=()=>{state.active=c.id;render();closeSidebar()};const del=document.createElement('button');del.className='history-delete';del.title='Delete chat';del.setAttribute('aria-label','Delete '+c.title);del.append(icon('i-trash'.slice(2)));del.onclick=()=>{if(!confirm('Delete this conversation from this device?'))return;state.chats=state.chats.filter(x=>x.id!==c.id);if(state.active===c.id)state.active=null;save();render()};row.append(open,del);box.append(row)})}
+state.chats.forEach(c=>{const row=document.createElement('div');row.className='history-item'+(state.active===c.id?' active':'');const open=document.createElement('button');open.className='history-open';open.textContent=c.title;open.title=c.title;open.onclick=()=>{state.active=c.id;render();closeSidebar()};const del=document.createElement('button');del.className='history-delete';del.title='Delete chat';del.setAttribute('aria-label','Delete '+c.title);del.append(icon('i-trash'.slice(2)));del.onclick=()=>{if(!confirm(state.user?'Delete this conversation from all signed-in devices?':'Delete this conversation from this device?'))return;if(state.user)cloud.deleted(c.id);state.chats=state.chats.filter(x=>x.id!==c.id);if(state.active===c.id)state.active=null;save();render()};row.append(open,del);box.append(row)})}
 // Format assistant replies safely using DOM nodes, never HTML injection.
 // Supports headings, paragraphs, lists, emphasis, links, and code examples.
 function renderRichText(target,markdown){
@@ -272,11 +309,11 @@ el('brandHome').onclick=e=>{e.preventDefault();newChat()};
 const textarea=el('prompt');function resizeInput(){textarea.style.height='auto';textarea.style.height=Math.min(155,Math.max(28,textarea.scrollHeight))+'px'}textarea.addEventListener('input',resizeInput);textarea.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();el('chatForm').requestSubmit()}});
 document.querySelectorAll('[data-prompt]').forEach(b=>b.onclick=()=>{textarea.value=b.getAttribute('data-prompt');resizeInput();textarea.focus()});
 async function sendMessage(text){if(state.sending||!text.trim())return;state.sending=true;el('sendBtn').disabled=true;
-let c=activeChat();if(!c){c={id:'chat-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),title:text.slice(0,48),time:Date.now(),messages:[]};state.chats.unshift(c);state.active=c.id}const id=c.id;
-c.messages.push({role:'user',text});save();render();const waiting={role:'assistant',text:'Thinking…'};c.messages.push(waiting);renderChat();
+let c=activeChat();if(!c){c={id:'chat-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),title:text.slice(0,48),time:Date.now(),messages:[]};state.chats.unshift(c);state.active=c.id}const id=c.id,requestUid=state.uid;
+c.messages.push({role:'user',text});c.updatedAt=Date.now();save();render();const waiting={role:'assistant',text:'Thinking…'};c.messages.push(waiting);renderChat();
 try{const ctl=new AbortController(),clock=setTimeout(()=>ctl.abort(),50000);let res;try{const messages=c.messages.filter(m=>m!==waiting&&m.role!=='error').slice(-22).map(m=>({role:m.role,content:m.text.slice(0,3200)}));res=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages}),signal:ctl.signal})}finally{clearTimeout(clock)}const data=await res.json().catch(()=>({}));if(!res.ok)throw new Error(data.error||'AI is currently unavailable. Please try again.');if(typeof data.reply!=='string'||!data.reply.trim())throw new Error('The AI returned no answer.');waiting.text=data.reply.trim()}
 catch(error){waiting.role='error';waiting.text=(error.name==='AbortError'?'The AI request timed out. Please try again.':error.message||'Unable to connect to the AI.');}
-finally{save();state.sending=false;el('sendBtn').disabled=false;if(state.active===id)render();textarea.focus()}}
+finally{c.updatedAt=Date.now();state.sending=false;if(state.uid===requestUid)save();el('sendBtn').disabled=false;if(state.active===id)render();textarea.focus()}}
 el('chatForm').onsubmit=e=>{e.preventDefault();const text=textarea.value.trim();if(!text||state.sending)return;textarea.value='';resizeInput();sendMessage(text)};
 el('micBtn').onclick=()=>{const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;if(!Speech){toast('Voice dictation is not supported in this browser.');return}if(recognition){recognition.stop();recognition=null;return}const rec=new Speech();recognition=rec;rec.lang=navigator.language||'en-US';rec.interimResults=false;rec.onresult=e=>{textarea.value+=(textarea.value?' ':'')+e.results[0][0].transcript;resizeInput();textarea.focus()};rec.onerror=e=>toast(e.error==='not-allowed'?'Microphone permission was denied.':'Voice recognition could not start.');rec.onend=()=>{recognition=null};try{rec.start();toast('Listening… tap the microphone again to stop.')}catch(e){recognition=null;toast('Could not start microphone.')}};
 function shade(id,open){const x=el(id);x.classList.toggle('open',open);if(open){closeSidebar();setTimeout(()=>x.querySelector('input,button')?.focus(),20)}}
@@ -300,6 +337,8 @@ function updateAuth(){
 el('signInBtn').onclick=()=>openAuth('signin');el('signUpBtn').onclick=()=>openAuth('signup');el('tabSignin').onclick=()=>{state.authMode='signin';updateAuth()};el('tabSignup').onclick=()=>{state.authMode='signup';updateAuth()};
 el('authClose').onclick=()=>shade('authShade',false);el('accountClose').onclick=()=>shade('accountShade',false);el('settingsClose').onclick=()=>shade('settingsShade',false);['authShade','accountShade','settingsShade'].forEach(id=>el(id).addEventListener('mousedown',e=>{if(e.target===el(id))shade(id,false)}));document.addEventListener('keydown',e=>{if(e.key==='Escape'){['authShade','accountShade','settingsShade'].forEach(id=>shade(id,false));closeSidebar()}});
 function openAccount(){if(!state.user){openAuth('signin');return}el('profileText').replaceChildren();const strong=document.createElement('strong');strong.textContent=state.user.user_metadata?.full_name||state.user.email||'KITSAMBA AI Member';const line=document.createElement('div');line.textContent=state.user.email||'';line.style.marginTop='7px';el('profileText').append(strong,line);shade('accountShade',true)}
+el('syncChatsBtn').onclick=()=>{if(!state.user){openAuth('signin');return}cloud.syncNow()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&state.user&&!state.sending)cloud.syncNow()});
 el('navAccount').onclick=openAccount;el('sidebarAccount').onclick=openAccount;el('accountTopBtn').onclick=openAccount;el('navSettings').onclick=()=>shade('settingsShade',true);el('navHelp').onclick=()=>{closeSidebar();window.location.href='mailto:kitsambajoshua03@gmail.com?subject=KITSAMBA%20AI%20Help%20and%20Feedback'};
 
 el('authForm').onsubmit=async e=>{
@@ -364,9 +403,9 @@ window.KitsambaSupabaseAuthHooks={
    el('signInBtn').hidden=signed;el('signUpBtn').hidden=signed;el('accountTopBtn').hidden=!signed;
    el('accountTopBtn').textContent=String(name).split('@')[0].slice(0,16);
    el('sidebarAccountName').textContent=signed?name:'Sign in to KITSAMBA AI';
-   el('sidebarAccountSub').textContent=signed?'Signed in · chats stored on this device':'Your account & settings';
+   if(!signed)el('sidebarAccountSub').textContent='Your account & settings';
    el('sidebarAvatar').textContent=signed?String(name).charAt(0).toUpperCase():'K';
-   if(changed)loadChats();
+   if(changed){loadChats();cloud.switchUser(nextId)}
  },
  startRecovery(){state.authMode='recovery';el('authHeading').textContent='Reset your password';updateAuth();shade('authShade',true)},
  authFailed(error){
@@ -420,6 +459,7 @@ loadChats();connectionStatus();
         return message.slice(0,250);
       }
     };
+    window.KitsambaCloudHistory?.attach(supabase);
     supabase.auth.onAuthStateChange((event,session)=>{
       window.KitsambaSupabaseAuthHooks.setUser(session?.user||null);
       if(event==='PASSWORD_RECOVERY')window.KitsambaSupabaseAuthHooks.startRecovery();

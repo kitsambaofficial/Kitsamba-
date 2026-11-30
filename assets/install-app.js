@@ -7,7 +7,6 @@ if(!header)return;
 const standalone=()=>window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const isAndroid=/Android/.test(navigator.userAgent);
-const isMobile=isIOS||isAndroid||/Mobile/i.test(navigator.userAgent);
 const installedKey='kitsamba-official-app-installed-v1';
 const previouslyInstalled=()=>{try{return localStorage.getItem(installedKey)==='yes'}catch(e){return false}};
 const setInstalled=value=>{try{if(value)localStorage.setItem(installedKey,'yes');else localStorage.removeItem(installedKey)}catch(e){}};
@@ -18,8 +17,21 @@ button.type='button';
 button.className='kitsamba-install-app';
 button.setAttribute('aria-label','Install KITSAMBA Official app');
 button.title='Install KITSAMBA Official';
-button.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4M4 17v4h16v-4"/></svg><span>Install App</span>';
-header.insertBefore(button,header.querySelector('#kitsamba-theme-floating')||null);
+button.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4M4 17v4h16v-4"/></svg><span>Install</span>';
+// Keep Menu, theme and Install together without obstructing the site logo.
+const menuButton=header.querySelector('#menu');
+const themeButton=header.querySelector('#kitsamba-theme-floating');
+if(menuButton){
+  const controls=document.createElement('div');
+  controls.className='kitsamba-nav-controls';
+  controls.setAttribute('aria-label','Menu, theme and app installation');
+  header.insertBefore(controls,menuButton);
+  controls.append(menuButton);
+  if(themeButton)controls.append(themeButton);
+  controls.append(button);
+}else{
+  header.append(button);
+}
 const label=button.querySelector('span');
 const dialog=document.createElement('dialog');
 dialog.className='kitsamba-install-dialog';
@@ -39,10 +51,10 @@ function showHelp(message,markOption){
 }
 function display(){
   if(standalone()){button.hidden=true;return}
-  button.hidden=!(isMobile||promptEvent||knownInstalled);
+  button.hidden=false; // Show Install on desktop and mobile, even before install prompt is ready.
   const installed=knownInstalled;
-  label.textContent=installed?'Open App':'Install App';
-  button.title=installed?'Open your KITSAMBA app':'Install KITSAMBA Official on your phone';
+  label.textContent=installed?'Open App':'Install';
+  button.title=installed?'Open your KITSAMBA app':'Install KITSAMBA Official on this device';
   button.setAttribute('aria-label',button.title);
   button.classList.toggle('is-installed',installed);
 }
@@ -62,7 +74,7 @@ window.addEventListener('appinstalled',()=>{
 });
 button.addEventListener('click',async()=>{
   if(knownInstalled){
-    showHelp('KITSAMBA is installed on this device. Tap its KITSAMBA icon on your Home Screen to launch it. On supported Android devices, opening its website link may switch to the installed app automatically.',false);
+    showHelp('KITSAMBA is installed on this device. Tap its KITSAMBA icon on your Home Screen to launch it. Browsers do not always permit websites to open an already installed app directly.',false);
     return;
   }
   if(promptEvent){
@@ -87,7 +99,7 @@ button.addEventListener('click',async()=>{
   }else if(isAndroid){
     showHelp('On Android: open Chrome’s ⋮ menu and choose Install app or Add to Home Screen. Confirm the installation, then open KITSAMBA from your phone’s Home Screen.',true);
   }else{
-    showHelp('Use your browser’s menu and select Install app or Create shortcut if supported.',false);
+    showHelp('On a computer, use Chrome or Edge and choose Install app from the address bar or browser menu. If your browser supports a direct install prompt, clicking Install here will show it.',false);
   }
 });
 if(navigator.getInstalledRelatedApps){

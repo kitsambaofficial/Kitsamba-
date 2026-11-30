@@ -224,10 +224,68 @@ el('signInBtn').onclick=()=>openAuth('signin');el('signUpBtn').onclick=()=>openA
 el('authClose').onclick=()=>shade('authShade',false);el('accountClose').onclick=()=>shade('accountShade',false);el('settingsClose').onclick=()=>shade('settingsShade',false);['authShade','accountShade','settingsShade'].forEach(id=>el(id).addEventListener('mousedown',e=>{if(e.target===el(id))shade(id,false)}));document.addEventListener('keydown',e=>{if(e.key==='Escape'){['authShade','accountShade','settingsShade'].forEach(id=>shade(id,false));closeSidebar()}});
 function openAccount(){if(!state.user){openAuth('signin');return}el('profileText').replaceChildren();const strong=document.createElement('strong');strong.textContent=state.user.user_metadata?.full_name||state.user.email||'KITSAMBA AI Member';const line=document.createElement('div');line.textContent=state.user.email||'';line.style.marginTop='7px';el('profileText').append(strong,line);shade('accountShade',true)}
 el('navAccount').onclick=openAccount;el('sidebarAccount').onclick=openAccount;el('accountTopBtn').onclick=openAccount;el('navSettings').onclick=()=>shade('settingsShade',true);el('navHelp').onclick=()=>{closeSidebar();window.location.href='mailto:kitsambajoshua03@gmail.com?subject=KITSAMBA%20AI%20Help%20and%20Feedback'};
-el('authForm').onsubmit=async e=>{e.preventDefault();const note=el('authNote');note.classList.remove('error');note.textContent='Please wait…';el('authSubmit').disabled=true;try{if(!window.KitsambaAIAuth)throw Error('Account connection is still loading. Try again shortly.');const email=el('authEmail').value.trim();const pass=el('authPassword').value;const name=el('authName').value.trim();if(state.authMode==='signup'){await window.KitsambaAIAuth.signUp(email,pass,name);toast('Account created. Welcome to KITSAMBA AI!')}else{await window.KitsambaAIAuth.signIn(email,pass);toast('Signed in successfully.')}shade('authShade',false);el('authPassword').value=''}catch(error){note.textContent=window.KitsambaAIAuth?window.KitsambaAIAuth.friendly(error):error.message;note.classList.add('error')}finally{el('authSubmit').disabled=false}};
-el('forgotPass').onclick=async()=>{const email=el('authEmail').value.trim();const note=el('authNote');if(!email){note.textContent='Enter your email address first.';note.classList.add('error');return}try{if(!window.KitsambaAIAuth)throw Error('Account connection is still loading.');await window.KitsambaAIAuth.reset(email);note.textContent='If the email has an account, a password-reset email will be sent.';note.classList.remove('error')}catch(e){note.textContent=window.KitsambaAIAuth?window.KitsambaAIAuth.friendly(e):e.message;note.classList.add('error')}};
-el('signOutBtn').onclick=async()=>{try{if(!window.KitsambaAIAuth)throw Error('Account connection unavailable');await window.KitsambaAIAuth.signOut();shade('accountShade',false);toast('Signed out.')}catch(e){toast(e.message)}};
-window.KitsambaAIAuthHooks={setUser(user){state.user=user||null;state.uid=user?.uid||'guest';const signed=Boolean(user);el('signInBtn').hidden=signed;el('signUpBtn').hidden=signed;el('accountTopBtn').hidden=!signed;el('accountTopBtn').textContent=(user?.displayName||user?.email||'Account').split('@')[0].slice(0,16);el('sidebarAccountName').textContent=signed?(user.displayName||user.email||'My Account'):'Sign in to KITSAMBA AI';el('sidebarAccountSub').textContent=signed?'Account active · chats on this device':'Your account & settings';el('sidebarAvatar').textContent=signed?(user.displayName||user.email||'K').charAt(0).toUpperCase():'K';loadChats()},authFailed(error){toast('Account service unavailable. Try again later.');console.warn('KITSAMBA AI Firebase initialization failed',error?.name||'Error')}};
+
+el('authForm').onsubmit=async e=>{
+ e.preventDefault();
+ const note=el('authNote');note.classList.remove('error');note.textContent='Please wait…';el('authSubmit').disabled=true;
+ try{
+   if(!window.KitsambaSupabaseAuth)throw Error('Supabase account setup is not active yet. The website administrator must connect the public project key.');
+   const email=el('authEmail').value.trim(),pass=el('authPassword').value,name=el('authName').value.trim();
+   if(state.authMode==='recovery'){
+     await window.KitsambaSupabaseAuth.updatePassword(pass);
+     toast('Password updated successfully.');shade('authShade',false);
+   }else if(state.authMode==='signup'){
+     const result=await window.KitsambaSupabaseAuth.signUp(email,pass,name);
+     if(result.needsConfirmation){
+       note.textContent='Account created. Please check your email and confirm your address before signing in.';
+       el('authPassword').value='';return;
+     }
+     toast('Account created. Welcome to KITSAMBA AI!');shade('authShade',false);
+   }else{
+     await window.KitsambaSupabaseAuth.signIn(email,pass);
+     toast('Signed in successfully.');shade('authShade',false);
+   }
+   el('authPassword').value='';
+ }catch(error){
+   note.textContent=window.KitsambaSupabaseAuth?window.KitsambaSupabaseAuth.friendly(error):error.message;
+   note.classList.add('error');
+ }finally{el('authSubmit').disabled=false}
+};
+el('forgotPass').onclick=async()=>{
+ const email=el('authEmail').value.trim(),note=el('authNote');
+ if(!email){note.textContent='Enter your email address first.';note.classList.add('error');return}
+ try{
+   if(!window.KitsambaSupabaseAuth)throw Error('Supabase setup is still pending.');
+   await window.KitsambaSupabaseAuth.reset(email);
+   note.textContent='If an account exists, a password-reset email will be sent. Check your inbox.';
+   note.classList.remove('error');
+ }catch(e){note.textContent=window.KitsambaSupabaseAuth?window.KitsambaSupabaseAuth.friendly(e):e.message;note.classList.add('error')}
+};
+el('signOutBtn').onclick=async()=>{
+ try{
+   if(!window.KitsambaSupabaseAuth)throw Error('Account connection unavailable');
+   await window.KitsambaSupabaseAuth.signOut();
+   shade('accountShade',false);toast('Signed out.');
+ }catch(e){toast(e.message)}
+};
+window.KitsambaSupabaseAuthHooks={
+ setUser(user){
+   const nextId=user?.id||'guest',changed=state.uid!==nextId;
+   state.user=user||null;state.uid=nextId;
+   const signed=Boolean(user),name=user?.user_metadata?.full_name||user?.user_metadata?.name||user?.email||'My Account';
+   el('signInBtn').hidden=signed;el('signUpBtn').hidden=signed;el('accountTopBtn').hidden=!signed;
+   el('accountTopBtn').textContent=String(name).split('@')[0].slice(0,16);
+   el('sidebarAccountName').textContent=signed?name:'Sign in to KITSAMBA AI';
+   el('sidebarAccountSub').textContent=signed?'Signed in · chats stored on this device':'Your account & settings';
+   el('sidebarAvatar').textContent=signed?String(name).charAt(0).toUpperCase():'K';
+   if(changed)loadChats();
+ },
+ startRecovery(){state.authMode='recovery';el('authHeading').textContent='Reset your password';updateAuth();shade('authShade',true)},
+ authFailed(error){
+   console.warn('KITSAMBA AI Supabase setup unavailable',error?.name||'Error');
+   el('authNote').textContent='Account sign-in is being configured. Please try again after setup.';
+ }
+};
 async function connectionStatus(){const s=el('status');try{const ctrl=new AbortController(),clock=setTimeout(()=>ctrl.abort(),7000);let r;try{r=await fetch('/api/chat',{method:'GET',signal:ctrl.signal})}finally{clearTimeout(clock)}const info=await r.json();state.aiConfigured=Boolean(info.configured);s.className='connection '+(state.aiConfigured?'ok':'pending');s.textContent=state.aiConfigured?'AI service configured':'AI activation pending'}catch(e){s.textContent='AI connection unavailable';s.className='connection pending'}}
 loadChats();connectionStatus();
 })();

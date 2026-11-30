@@ -24,7 +24,7 @@ for (const page of pages) {
     check(/id="mobileMenu"/i.test(html), "ai.html: mobile navigation toggle missing");
     check(!html.includes("kitsamba-site-nav"), "ai.html: unexpected official website menu");
   } else {
-    const menu = html.match(/<div class="menulinks">([\\s\\S]*?)<\\/div>/i);
+    const menu = html.match(/<div class="menulinks">([\s\S]*?)<\/div>/i);
     check(Boolean(menu), page + ": missing global navigation menu");
     if (menu) {
       const destinations = [...menu[1].matchAll(/href="([^"]+)"/g)].map(match => match[1]);
@@ -110,7 +110,7 @@ for (const page of pages) {
 
 const ai = content("ai.html");
 check(ai.includes("fetch('/api/chat'"), "AI chat endpoint wiring missing");
-check(ai.includes("const imageEndpoint=") || !ai.includes("id=\\\"imageGenerate\\\""), "Deprecated image integration retained");
+check(!ai.includes("id=\"imageGenerate\""), "Legacy image feature unexpectedly retained on standalone page");
 check(ai.includes("AI activation pending"), "AI activation limitation not explained");
 check(ai.includes("createUserWithEmailAndPassword") && ai.includes("signInWithEmailAndPassword"), "AI Firebase account forms missing");
 check(ai.includes("kitsamba-ai-theme-v2") && ai.includes("--bg:#fff") && ai.includes("--bg:#000"), "Standalone pure white/black themes missing");

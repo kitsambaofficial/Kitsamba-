@@ -288,8 +288,19 @@ html body>.kitsamba-site-nav>a.kitsamba-nav-ktv:hover{background:var(--text);col
 
  const hint=document.querySelector('.hint');
  if(hint)hint.textContent=liveEndpoint
-   ? 'KITSAMBA AI sends messages securely to an external AI model for answers. Avoid sharing private information; a free model provider may retain chats for improvement. Your conversation history is saved locally in this browser.'
+   ? 'Checking whether live KITSAMBA AI chat is configured…'
    : 'The full AI backend is awaiting activation. The local website-learning guide is available; you remain on KITSAMBA.';
+ if(hint&&liveEndpoint){
+   fetch(liveEndpoint,{method:'GET',credentials:'omit'})
+     .then(r=>r.ok?r.json():null)
+     .then(info=>{
+       if(!info)return;
+       hint.textContent=info.configured
+         ? 'KITSAMBA AI uses an external model to answer questions. Do not share sensitive information. Conversations are stored in this browser.'
+         : 'General AI chat is awaiting a private model key from the website administrator. You can still explore the learning interface.';
+     })
+     .catch(()=>{hint.textContent='KITSAMBA AI is temporarily unavailable. Please try again shortly.';});
+ }
  async function sendChat(q){
    if(sending)return;
    if(!currentId){currentId='chat-'+Date.now();chats.push({id:currentId,title:q.slice(0,34)+(q.length>34?'…':''),messages:[]})}

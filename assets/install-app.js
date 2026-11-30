@@ -10,16 +10,20 @@ const isAndroid=/Android/.test(navigator.userAgent);
 const isMobile=isIOS||isAndroid||/Mobile/i.test(navigator.userAgent);
 const installKey='kitsamba-official-app-installed-v1';
 const dismissKey='kitsamba-getapp-dismissed-until-v1';
-const THREE_DAYS=3*24*60*60*1000;
+const MOBILE_SNOOZE=3*24*60*60*1000;
+const DESKTOP_SNOOZE=15*24*60*60*1000;
+const desktopSeenKey='kitsamba-official-getapp-desktop-session-v1';
+const readSession=()=>{try{return sessionStorage.getItem(desktopSeenKey)==='yes'}catch{return false}};
+const markSession=()=>{try{sessionStorage.setItem(desktopSeenKey,'yes')}catch{}};
 const getValue=key=>{try{return localStorage.getItem(key)}catch{return null}};
 const saveValue=(key,value)=>{try{localStorage.setItem(key,String(value))}catch{}};
 let installed=getValue(installKey)==='yes',promptEvent=null;
-const dismissedUntil=Number(getValue(dismissKey)||0);
+let dismissedUntil=Number(getValue(dismissKey)||0);
 const banner=document.createElement('aside');
 banner.className='kitsamba-getapp-banner';
 banner.setAttribute('role','region');
 banner.setAttribute('aria-label','Get the KITSAMBA Official app');
-banner.innerHTML='<img class="kitsamba-getapp-icon" src="assets/kitsamba-app-192.png" alt="" width="48" height="48"><div class="kitsamba-getapp-message"><strong>Get the KITSAMBA App</strong><small>Enjoy quick access from your Home Screen.</small></div><button type="button" class="kitsamba-getapp-cta">Get App</button><button type="button" class="kitsamba-getapp-close" aria-label="Dismiss app invitation" title="Not now">×</button>';
+banner.innerHTML='<img class="kitsamba-getapp-icon" src="assets/kitsamba-app-192.png" alt="" width="48" height="48"><div class="kitsamba-getapp-message"><strong>Get KITSAMBA Official</strong><small>Biography, projects, gallery and KTV on your Home Screen.</small></div><button type="button" class="kitsamba-getapp-cta">Get App</button><button type="button" class="kitsamba-getapp-close" aria-label="Dismiss app invitation" title="Not now">×</button>';
 header.insertAdjacentElement('afterend',banner);
 const getApp=banner.querySelector('.kitsamba-getapp-cta');
 const dismiss=banner.querySelector('.kitsamba-getapp-close');
@@ -32,10 +36,21 @@ const instructions=dialog.querySelector('#kitsambaInstallInstructions');
 const confirm=dialog.querySelector('.kitsamba-install-confirm');
 const close=dialog.querySelector('.kitsamba-install-close');
 function updateVisibility(){
-  banner.hidden=Boolean(standalone()||installed||!isMobile||Date.now()<dismissedUntil);
+  // A dismissible offer, not a permanent header button.
+  banner.hidden=true;
+  if(standalone()||installed||Date.now()<dismissedUntil)return;
+  if(isMobile){banner.hidden=false;return}
+  // On desktop, at most once per browser-tab session, after 15 seconds.
+  if(readSession())return;
+  setTimeout(()=>{
+    if(standalone()||installed||Date.now()<dismissedUntil||readSession())return;
+    markSession();
+    banner.hidden=false;
+  },15000);
 }
-function snooze(ms=THREE_DAYS){
-  saveValue(dismissKey,Date.now()+ms);
+function snooze(ms=isMobile?MOBILE_SNOOZE:DESKTOP_SNOOZE){
+  dismissedUntil=Date.now()+ms;
+  saveValue(dismissKey,dismissedUntil);
   banner.hidden=true;
 }
 function markInstalled(){
@@ -96,7 +111,13 @@ getApp.addEventListener('click',async()=>{
 });
 if(typeof navigator.getInstalledRelatedApps==='function'){
   navigator.getInstalledRelatedApps().then(apps=>{
-    if(apps.some(app=>app.platform==='webapp'&&(app.url?.includes('kitsambawritesafrica.com')||app.id==='/'))){
+    if(apps.some(app=>{
+      // Never count the separate ai.kitsambawritesafrica.com app as
+      // an installation of KITSAMBA Official.
+      if(app.platform!=='webapp'||!app.url)return false;
+      try{return new URL(app.url).origin==='https://kitsambawritesafrica.com'}
+      catch{return false}
+    })){
       markInstalled();
     }
   }).catch(()=>{});

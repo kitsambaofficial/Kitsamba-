@@ -540,3 +540,17 @@ body.kitsamba-editorial header>.nav-theme{margin-left:0}
   body.kitsamba-editorial header>a.kitsamba-nav-ktv span{display:none}
   body.kitsamba-editorial header #menu{left:49%}
 }
+
+
+/* Approved Uganda-colour KITSAMBA Official mark; AI and KTV keep their separate identities. */
+header .logo .kitsamba-official-icon{display:block;width:46px;height:46px;min-width:46px;object-fit:contain;flex:none;background:#fff;border-radius:50%;border:1px solid rgba(0,0,0,.06)}
+header .logo .kitsamba-brand-copy{display:flex;flex-direction:column;align-items:flex-start;gap:3px;line-height:1.05}
+header .logo .kitsamba-brand-copy strong{font-size:21px;letter-spacing:1.6px;font-weight:900}
+header .logo .kitsamba-brand-copy small{font-size:9px;letter-spacing:3.7px;font-weight:800;color:var(--fg)}
+.kitsamba-footer-brand{max-width:1220px;margin:0 auto;padding:28px 0 5px;display:flex;align-items:center;gap:12px;color:var(--fg)}
+.kitsamba-footer-brand img{display:block;width:58px;height:58px;object-fit:contain;background:#fff;border-radius:50%;flex:none}
+.kitsamba-footer-brand span{display:flex;flex-direction:column;gap:5px}
+.kitsamba-footer-brand strong{font-size:22px;letter-spacing:2px;font-weight:900;line-height:1}
+.kitsamba-footer-brand small{font-size:10px;letter-spacing:4px;font-weight:700;line-height:1.3}
+@media(max-width:800px){header .logo .kitsamba-official-icon{width:38px;height:38px;min-width:38px}header .logo .kitsamba-brand-copy strong{font-size:16px;letter-spacing:.9px}header .logo .kitsamba-brand-copy small{font-size:8px;letter-spacing:2.7px}}
+@media(max-width:650px){header .logo{gap:6px!important}header .logo .kitsamba-official-icon{width:31px;height:31px;min-width:31px}header .logo .kitsamba-brand-copy strong{font-size:13px;letter-spacing:.3px}header .logo .kitsamba-brand-copy small{font-size:7px;letter-spacing:2px}.kitsamba-footer-brand img{width:45px;height:45px}.kitsamba-footer-brand strong{font-size:18px}}

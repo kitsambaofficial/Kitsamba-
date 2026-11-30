@@ -1,4 +1,3 @@
-import OpenAI from "openai";
 import { generateText } from "ai";
 
 // Use the configured Google Gemini key if supplied; otherwise a free-priced model on
@@ -47,6 +46,40 @@ const extractText = response => {
 const fullWebsiteOutput = answer => /<!doctype html|<html[\s>]|<head[\s>]|<body[\s>]/i.test(answer)
    || (/\bindex\.html\b/i.test(answer) && /\bstyle\.css\b/i.test(answer) && /\bscript\.js\b/i.test(answer));
 
+// Use Google's native generateContent endpoint; it avoids OpenAI-compatibility
+// proxy errors seen in production. Never log the private API key.
+async function generateGeminiReply(apiKey,model,conversation) {
+  const endpoint="https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model)+":generateContent";
+  const response=await fetch(endpoint,{
+    method:"POST",
+    headers:{"Content-Type":"application/json","x-goog-api-key":apiKey},
+    body:JSON.stringify({
+      systemInstruction:{parts:[{text:INSTRUCTIONS}]},
+      contents:conversation.map(m=>({role:m.role==="assistant"?"model":"user",parts:[{text:m.content}]})),
+      generationConfig:{maxOutputTokens:1800}
+    }),
+    signal:AbortSignal.timeout(18000)
+  });
+  const raw=await response.text();
+  let data={};
+  try{data=JSON.parse(raw)}catch{}
+  if(!response.ok) {
+    const error=new Error("Gemini API request failed");
+    error.status=response.status;
+    error.providerStatus=String(data?.error?.status||"").slice(0,50);
+    throw error;
+  }
+  const text=(data?.candidates?.[0]?.content?.parts||[])
+    .filter(part=>typeof part?.text==="string")
+    .map(part=>part.text).join("\n").trim();
+  if(!text){
+    const error=new Error("Gemini returned no text");
+    error.status=502;
+    throw error;
+  }
+  return text;
+}
+
 export default async (request) => {
   const origin=request.headers.get("origin")||"";
   const ownOrigin=new URL(request.url).origin;
@@ -85,18 +118,18 @@ export default async (request) => {
   try {
     let answer="";
     if(useGemini){
-      const client=new OpenAI({
-        apiKey:geminiKey,
-        baseURL:"https://generativelanguage.googleapis.com/v1beta/openai/",
-        timeout:45000,
-        maxRetries:0
-      });
-      const response=await client.chat.completions.create({
-        model:process.env.KITSAMBA_GEMINI_MODEL||"gemini-2.5-flash",
-        messages:[{role:"system",content:INSTRUCTIONS},...conversation],
-        max_completion_tokens:1200
-      });
-      answer=String(response.choices?.[0]?.message?.content||"").trim();
+      const primary=process.env.KITSAMBA_GEMINI_MODEL||"gemini-3.6-flash";
+      const fallback=primary==="gemini-3.5-flash-lite"?"gemini-3.6-flash":"gemini-3.5-flash-lite";
+      try {
+        answer=await generateGeminiReply(geminiKey,primary,conversation);
+      } catch(error) {
+        const code=Number(error?.status)||0;
+        if(![0,404,500,502,503,504].includes(code))throw error;
+        // A single fallback model limits retries, latency, and potential spend.
+        console.warn("KITSAMBA AI Gemini primary unavailable",primary,code,error?.providerStatus||"");
+        await new Promise(resolve=>setTimeout(resolve,1000));
+        answer=await generateGeminiReply(geminiKey,fallback,conversation);
+      }
     } else {
       const response=await generateText({
         model:freeModel,
@@ -116,6 +149,8 @@ export default async (request) => {
     const detail=String(error?.message||"Unknown provider error").slice(0,240);
     console.error("KITSAMBA AI chat error",useGemini?"Gemini":"Vercel Gateway",code,error?.name||"Error",detail.replace(/AIza[0-9A-Za-z_-]{20,}/g,"[REDACTED]"));
     if([400,401,403].includes(code))return json({error:useGemini?"KITSAMBA AI's Google Gemini connection needs attention from the website administrator.":"The Vercel AI Gateway currently requires separate billing activation. The website administrator has not enabled it."},503,origin);
+    if(useGemini&&code===404)return json({error:"Neither configured Gemini chat model is available to this API project. Please check model access in Google AI Studio."},503,origin);
+    if(useGemini&&[500,502,503,504].includes(code))return json({error:"Google Gemini is temporarily unavailable. Please retry shortly."},503,origin);
     return json({error:"KITSAMBA AI could not connect to its model right now. Please try again later."},503,origin);
   }
 };

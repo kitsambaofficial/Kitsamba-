@@ -632,6 +632,7 @@ body.kitsamba-editorial header .kitsamba-nav-controls #menu:focus-visible,
 body.kitsamba-editorial header .kitsamba-nav-controls>.nav-theme:focus-visible,
 body.kitsamba-editorial header .kitsamba-nav-controls .kitsamba-install-app:focus-visible{outline:3px solid #db1626;outline-offset:3px}
 @media(max-width:900px){
+ body.kitsamba-editorial header>a.kitsamba-nav-ktv{display:none!important} /* TV remains in the Menu on tablets and phones */
  body.kitsamba-editorial header .kitsamba-nav-controls{left:auto;right:9px;transform:translateY(-50%);gap:5px}
  body.kitsamba-editorial header .kitsamba-nav-controls #menu{min-width:72px;padding:8px 11px}
  body.kitsamba-editorial header .kitsamba-nav-controls>.nav-theme{width:38px;height:38px}

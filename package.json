@@ -8,6 +8,7 @@
     "check:launch": "node scripts/check-launch.mjs"
   },
   "dependencies": {
-    "openai": "^6.0.0"
+    "openai": "^6.0.0",
+    "ai": "^6.0.0"
   }
 }

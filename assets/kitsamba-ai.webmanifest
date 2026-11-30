@@ -1,25 +1,38 @@
 {
-  "name": "KITSAMBA AI — Your Intelligent Digital Assistant",
+  "name": "KITSAMBA AI",
   "short_name": "KITSAMBA AI",
-  "description": "KITSAMBA AI helps you learn HTML, CSS, programming and much more.",
+  "description": "Your independent AI assistant for studying, coding, writing and learning.",
   "start_url": "https://ai.kitsambawritesafrica.com/",
-  "scope": "/",
+  "scope": "https://ai.kitsambawritesafrica.com/",
   "display": "standalone",
   "background_color": "#000000",
   "theme_color": "#000000",
   "icons": [
     {
-      "src": "kitsamba-ai-mark.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "src": "kitsamba-ai-app-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any"
     },
     {
-      "src": "kitsamba-ai-icon-48.png",
-      "sizes": "48x48",
+      "src": "kitsamba-ai-app-512.png",
       "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any"
+    },
+    {
+      "src": "kitsamba-ai-mark.svg",
+      "type": "image/svg+xml",
+      "sizes": "any",
       "purpose": "any"
     }
   ],
-  "id": "/"
+  "id": "https://ai.kitsambawritesafrica.com/",
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "https://ai.kitsambawritesafrica.com/assets/kitsamba-ai.webmanifest"
+    }
+  ],
+  "prefer_related_applications": false
 }

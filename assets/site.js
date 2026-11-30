@@ -75,7 +75,7 @@
     ktv.setAttribute('aria-label','Open KITSAMBA TV');
     ktv.title='Watch KITSAMBA TV';
     const mark=document.createElement('img');
-    mark.src='assets/ktv-logo.svg?v=5';
+    mark.src='assets/ktv-logo.svg?v=ugtv1';
     mark.alt='';
     mark.width=35;
     mark.height=27;

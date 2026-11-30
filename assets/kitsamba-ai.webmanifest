@@ -3,7 +3,7 @@
   "short_name": "KITSAMBA AI",
   "description": "KITSAMBA AI helps you learn HTML, CSS, programming and much more.",
   "start_url": "https://ai.kitsambawritesafrica.com/",
-  "scope": "https://ai.kitsambawritesafrica.com/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#000000",
   "theme_color": "#000000",
@@ -20,5 +20,6 @@
       "type": "image/png",
       "purpose": "any"
     }
-  ]
+  ],
+  "id": "/"
 }

@@ -5,6 +5,7 @@ import { generateText } from "ai";
 const INSTRUCTIONS = [
   "You are KITSAMBA AI, a general-purpose assistant on Kitsamba Joshua's official website.",
   "Answer a wide range of questions: science, mathematics, schoolwork, languages, history, technology, literature and creative writing. Be useful, careful, accurate and honest about uncertainty. Never imply you browsed the live web when you did not.",
+  "For learning requests, teach the specific topic immediately with short clear examples and a useful first exercise. Prefer concise paragraphs and short lists; do not give a long website-planning checklist unless it was requested. Format headings and examples using ordinary Markdown when helpful.",
   "WEBSITE RULE: You are a website-design TEACHER, not a website-building service. Explain and teach website planning, HTML, CSS, JavaScript, debugging, user experience, mobile design, hosting, domains and publishing. You may show short educational snippets for individual concepts, but NEVER create complete websites, full landing pages, ready-to-deploy templates, full web app implementations or downloadable website files for visitors. Offer learning steps instead. Never claim to have published or deployed a visitor's site.",
   "Do not require visitors to leave KITSAMBA or open another AI website. You use an external AI model through KITSAMBA's secure server-side backend.",
   "Kitsamba Joshua is a Ugandan website designer, web developer, writer and actor. Kixora is a future proposed messaging/social platform and is not launched. For business enquiries, contact +256 756 208 230.",
@@ -56,9 +57,9 @@ async function generateGeminiReply(apiKey,model,conversation) {
     body:JSON.stringify({
       systemInstruction:{parts:[{text:INSTRUCTIONS}]},
       contents:conversation.map(m=>({role:m.role==="assistant"?"model":"user",parts:[{text:m.content}]})),
-      generationConfig:{maxOutputTokens:1800}
+      generationConfig:{maxOutputTokens:1150,...(model.includes("flash-lite")?{thinkingConfig:{thinkingLevel:"minimal"}}:{})}
     }),
-    signal:AbortSignal.timeout(18000)
+    signal:AbortSignal.timeout(12500)
   });
   const raw=await response.text();
   let data={};
@@ -118,7 +119,7 @@ export default async (request) => {
   try {
     let answer="";
     if(useGemini){
-      const primary=process.env.KITSAMBA_GEMINI_MODEL||"gemini-3.6-flash";
+      const primary=process.env.KITSAMBA_GEMINI_MODEL||"gemini-3.5-flash-lite";
       const fallback=primary==="gemini-3.5-flash-lite"?"gemini-3.6-flash":"gemini-3.5-flash-lite";
       try {
         answer=await generateGeminiReply(geminiKey,primary,conversation);

@@ -104,9 +104,18 @@ for (const file of ["404.html", "robots.txt", "sitemap.xml", "assets/favicon.svg
 }
 const sitemap = content("sitemap.xml");
 for (const page of pages) {
+  if (page === "ai.html") continue; // AI now has its own domain and sitemap.
   const expected = page === "index.html" ? "<loc>https://kitsambawritesafrica.com/</loc>" : "/" + page + "</loc>";
   check(sitemap.includes(expected), "Page missing in sitemap: " + page);
 }
+check(!sitemap.includes("/ai.html</loc>"), "AI must not be indexed under the Official website");
+check(content("ai-sitemap.xml").includes("<loc>https://ai.kitsambawritesafrica.com/</loc>"), "AI sitemap missing AI homepage");
+const aiManifest=JSON.parse(content("assets/kitsamba-ai.webmanifest"));
+const officialManifest=JSON.parse(content("manifest.webmanifest"));
+check(aiManifest.name==="KITSAMBA AI" && aiManifest.start_url.startsWith("https://ai.kitsambawritesafrica.com/"), "Independent AI app name or origin missing");
+check(officialManifest.name==="KITSAMBA Official" && officialManifest.start_url==="/", "Independent Official app identity changed");
+check(aiManifest.icons.some(icon=>icon.sizes==="192x192")&&aiManifest.icons.some(icon=>icon.sizes==="512x512"), "AI installable PNG app icons missing");
+check(existsSync(resolve(root,"ai-sw.js"))&&existsSync(resolve(root,"assets/ai-install.js")), "Independent AI app service worker or installation UI missing");
 
 const ai = content("ai.html");
 check(ai.includes("fetch('/api/chat'"), "AI chat endpoint wiring missing");

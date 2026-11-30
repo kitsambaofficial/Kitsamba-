@@ -15,6 +15,26 @@
       "dest": "/ai.html"
     },
     {
+      "src": "^/robots\\.txt$",
+      "has": [
+        {
+          "type": "host",
+          "value": "ai.kitsambawritesafrica.com"
+        }
+      ],
+      "dest": "/ai-robots.txt"
+    },
+    {
+      "src": "^/sitemap\\.xml$",
+      "has": [
+        {
+          "type": "host",
+          "value": "ai.kitsambawritesafrica.com"
+        }
+      ],
+      "dest": "/ai-sitemap.xml"
+    },
+    {
       "src": "/(.*)",
       "continue": true,
       "headers": {

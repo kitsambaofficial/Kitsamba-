@@ -53,6 +53,7 @@ export default async (request) => {
   const allowed=!origin || origin===ownOrigin || origin==="https://kitsambaofficial.github.io";
   if (!allowed) return json({error:"This AI endpoint is reserved for KITSAMBA."},403,origin,false);
   if (request.method==="OPTIONS") return new Response(null,{status:204,headers:headers(origin,true)});
+  if (request.method==="GET") return json({service:"KITSAMBA AI",configured:Boolean(String(process.env.GEMINI_API_KEY||"").trim())||process.env.KITSAMBA_ENABLE_VERCEL_GATEWAY==="true",keyRequired:!Boolean(String(process.env.GEMINI_API_KEY||"").trim())},200,origin);
   if (request.method!=="POST") return json({error:"Use POST."},405,origin);
   if (+request.headers.get("content-length")>30000) return json({error:"The message is too long."},413,origin);
   let body;

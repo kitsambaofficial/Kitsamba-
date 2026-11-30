@@ -244,7 +244,7 @@ html body>.kitsamba-site-nav>a.kitsamba-nav-ktv:hover{background:var(--text);col
  chats.slice().reverse().slice(0,10).forEach(c=>{let b=mk('button','recent-item'+(c.id===currentId?' selected':''),c.title);b.onclick=()=>{currentId=c.id;view('chat');renderRecents()};list.append(b)})}
  function renderMessages(){const stream=$('chatStream');stream.replaceChildren();const c=currentChat();if(!c||!c.messages.length){$('chatHome').style.display='flex';stream.classList.remove('visible');$('featureGrid').style.display='grid';return}
   $('chatHome').style.display='none';stream.classList.add('visible');$('featureGrid').style.display='none';c.messages.forEach(m=>{const card=mk('div','chat-bubble '+m.role);card.append(mk('strong','',m.role==='user'?'You':'KITSAMBA AI'));card.append(mk('p','',m.text));stream.append(card)});$('scrollArea').scrollTop=$('scrollArea').scrollHeight}
- // This entire chat runs on the KITSAMBA page. No outside account, popup, login, or AI provider is used.
+ // Chats stay on the KITSAMBA website, but external AI providers process prompts through a private server-side endpoint.
  let sending=false;
  const websiteBuildRequest=q=>/\b(?:build|make|create|generate|code|design|develop|produce|write|give me|deliver)\b[\s\S]{0,110}\b(?:a |my |our |me a |full |complete |entire |whole )?(?:website|web site|landing page|site template|web app)\b/i.test(q)
    ||/\b(?:website|web site|landing page)\b[\s\S]{0,90}\b(?:for me|entire code|full source|ready to deploy|copy.paste site)\b/i.test(q);
@@ -288,7 +288,7 @@ html body>.kitsamba-site-nav>a.kitsamba-nav-ktv:hover{background:var(--text);col
 
  const hint=document.querySelector('.hint');
  if(hint)hint.textContent=liveEndpoint
-   ? 'KITSAMBA AI answers questions here. Website-building requests receive lessons, not finished websites. Chats are saved locally in your browser.'
+   ? 'KITSAMBA AI sends messages securely to an external AI model for answers. Avoid sharing private information; a free model provider may retain chats for improvement. Your conversation history is saved locally in this browser.'
    : 'The full AI backend is awaiting activation. The local website-learning guide is available; you remain on KITSAMBA.';
  async function sendChat(q){
    if(sending)return;

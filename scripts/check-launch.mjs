@@ -96,7 +96,7 @@ for (const file of ["404.html", "robots.txt", "sitemap.xml", "assets/favicon.svg
   check(existsSync(resolve(root, file)), "Launch file missing: " + file);
 }
 const sitemap = content("sitemap.xml");
-for (const page of pages) check(sitemap.includes("/" + page + "</loc>"), "Page missing in sitemap: " + page);
+for (const page of pages) {\n  const expected = page === "index.html" ? "<loc>https://kitsambawritesafrica.com/</loc>" : "/" + page + "</loc>";\n  check(sitemap.includes(expected), "Page missing in sitemap: " + page);\n}
 
 const ai = content("ai.html");
 check(ai.includes("function activeBackend()"), "AI fallback integration missing");

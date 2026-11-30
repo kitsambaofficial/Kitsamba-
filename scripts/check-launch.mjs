@@ -112,7 +112,7 @@ const ai = content("ai.html");
 check(ai.includes("fetch('/api/chat'"), "AI chat endpoint wiring missing");
 check(!ai.includes("id=\"imageGenerate\""), "Legacy image feature unexpectedly retained on standalone page");
 check(ai.includes("AI activation pending"), "AI activation limitation not explained");
-check(ai.includes("createUserWithEmailAndPassword") && ai.includes("signInWithEmailAndPassword"), "AI Firebase account forms missing");
+check((ai.includes("createUserWithEmailAndPassword") && ai.includes("signInWithEmailAndPassword")) || (ai.includes("signUp(") && ai.includes("signInWithPassword") && ai.includes("/api/auth-public-config")), "AI authentication forms missing");
 check(ai.includes("kitsamba-ai-theme-v2") && ai.includes("--bg:#fff") && ai.includes("--bg:#000"), "Standalone pure white/black themes missing");
 check(ai.includes("@media(max-width:750px)"), "Standalone AI mobile layout missing");
 check(!ai.includes("XAI_API_KEY"), "Potential secret name referenced in public page");

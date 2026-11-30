@@ -1,5 +1,5 @@
 /* KITSAMBA Official PWA - cache only public static files. No user/private/AI data. */
-const SHELL="kitsamba-official-shell-v1";
+const SHELL="kitsamba-official-shell-v2";
 const CORE=["/","/index.html","/favicon.png","/assets/site.css","/assets/site.js","/assets/kitsamba-app-192.png","/assets/kitsamba-app-512.png"];
 self.addEventListener("install",event=>{
   event.waitUntil(caches.open(SHELL).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting()));
@@ -17,9 +17,11 @@ self.addEventListener("fetch",event=>{
     return;
   }
   if(CORE.includes(url.pathname)){
-    event.respondWith(caches.match(req).then(cached=>cached||fetch(req).then(response=>{
+    // Network first keeps live website updates visible after installation;
+    // cached public files remain available when the connection drops.
+    event.respondWith(fetch(req).then(response=>{
       if(response.ok){const copy=response.clone();event.waitUntil(caches.open(SHELL).then(cache=>cache.put(req,copy)));}
       return response;
-    })));
+    }).catch(()=>caches.match(req)));
   }
 });

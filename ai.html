@@ -292,34 +292,45 @@ loadChats();connectionStatus();
 </script>
 <script type="module">
 (async()=>{
-  try{
-    const [{initializeApp},{getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,updateProfile,sendPasswordResetEmail,signOut}]=await Promise.all([
-      import('https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js'),
-      import('https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js')
-    ]);
-    // Public Firebase web-app configuration from the user's KITSAMBA Writes Africa project.
-    // No administrator/service-account key is present in the client.
-    const cfg={apiKey:'AIzaSyB1ahoK14-qgqFzqd2szzMGCgqK_o0k1GE',authDomain:'kitsamba-writes-ug-2026.firebaseapp.com',projectId:'kitsamba-writes-ug-2026',appId:'1:426323932964:web:f60a57659c219eb03be5b1',messagingSenderId:'426323932964'};
-    const auth=getAuth(initializeApp(cfg));
-    window.KitsambaAIAuth={
-      signIn:(email,pass)=>signInWithEmailAndPassword(auth,email,pass),
-      signUp:async(email,pass,name)=>{const result=await createUserWithEmailAndPassword(auth,email,pass);if(name){await updateProfile(result.user,{displayName:name})}window.KitsambaAIAuthHooks.setUser(auth.currentUser);return result},
-      signOut:()=>signOut(auth),
-      reset:(email)=>sendPasswordResetEmail(auth,email),
-      friendly(error){const code=String(error?.code||'');const map={
-        'auth/invalid-email':'Enter a valid email address.',
-        'auth/email-already-in-use':'This email already has an account. Sign in instead.',
-        'auth/weak-password':'Please use a stronger password (at least six characters).',
-        'auth/invalid-credential':'Email or password incorrect. Please try again.',
-        'auth/user-disabled':'This account has been disabled.',
-        'auth/operation-not-allowed':'Email sign-in has not been enabled in Firebase yet.',
-        'auth/unauthorized-domain':'This website domain needs to be authorized in Firebase.',
-        'auth/too-many-requests':'Too many attempts. Please wait and try again.',
-        'auth/network-request-failed':'Network error. Check your connection and try again.'
-      };return map[code]||'Account request failed. Please try again.'}
+  try {
+    const response=await fetch('/api/auth-public-config',{method:'GET',cache:'no-store'});
+    if(!response.ok)throw new Error('Could not load account settings');
+    const cfg=await response.json();
+    if(!cfg.configured||!cfg.publishableKey||!cfg.url)throw new Error('Supabase public project key is not configured yet');
+    const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/+esm');
+    const supabase=createClient(cfg.url,cfg.publishableKey,{
+      auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:'kitsamba-ai-supabase-auth'}
+    });
+    const redirectTo='https://kitsambawritesafrica.com/ai.html';
+    const unwrap=({data,error})=>{if(error)throw error;return data};
+    window.KitsambaSupabaseAuth={
+      signIn:async(email,pass)=>unwrap(await supabase.auth.signInWithPassword({email,password:pass})),
+      signUp:async(email,pass,name)=>{
+        const data=unwrap(await supabase.auth.signUp({email,password:pass,options:{data:{full_name:name},emailRedirectTo:redirectTo}}));
+        return {needsConfirmation:!data.session};
+      },
+      signOut:async()=>unwrap(await supabase.auth.signOut()),
+      reset:async(email)=>unwrap(await supabase.auth.resetPasswordForEmail(email,{redirectTo})),
+      updatePassword:async(pass)=>unwrap(await supabase.auth.updateUser({password:pass})),
+      friendly(error){
+        const message=String(error?.message||'Account request failed.');
+        if(/invalid login credentials/i.test(message))return 'Incorrect email or password. Please try again.';
+        if(/email not confirmed/i.test(message))return 'Confirm your email address using the link in your inbox before signing in.';
+        if(/already registered|already exists/i.test(message))return 'That email may already have an account. Try signing in instead.';
+        if(/password.*(short|weak|length)|at least 6/i.test(message))return 'Use a stronger password with at least six characters.';
+        if(/rate limit|too many requests/i.test(message))return 'Too many requests. Please wait a little and try again.';
+        if(/failed to fetch|network/i.test(message))return 'Could not connect to Supabase. Check your internet connection.';
+        return message.slice(0,250);
+      }
     };
-    onAuthStateChanged(auth,user=>window.KitsambaAIAuthHooks.setUser(user),error=>window.KitsambaAIAuthHooks.authFailed(error));
-  }catch(e){window.KitsambaAIAuthHooks.authFailed(e)}
+    supabase.auth.onAuthStateChange((event,session)=>{
+      window.KitsambaSupabaseAuthHooks.setUser(session?.user||null);
+      if(event==='PASSWORD_RECOVERY')window.KitsambaSupabaseAuthHooks.startRecovery();
+    });
+    const {data:{session},error}=await supabase.auth.getSession();
+    if(error)throw error;
+    window.KitsambaSupabaseAuthHooks.setUser(session?.user||null);
+  }catch(error){window.KitsambaSupabaseAuthHooks.authFailed(error)}
 })();
 </script>
 </body>

@@ -44,8 +44,14 @@ const extractText = response => {
   }
   return all.join("\n").trim();
 };
-const fullWebsiteOutput = answer => /<!doctype html|<html[\s>]|<head[\s>]|<body[\s>]/i.test(answer)
-   || (/\bindex\.html\b/i.test(answer) && /\bstyle\.css\b/i.test(answer) && /\bscript\.js\b/i.test(answer));
+// Allow short HTML teaching examples while preventing complete website deliveries.
+const fullWebsiteOutput = answer => (
+  answer.length>1800
+  && /<html[\s>]/i.test(answer)
+  && /<head[\s>]/i.test(answer)
+  && /<body[\s>]/i.test(answer)
+  && /<\/html\s*>/i.test(answer)
+) || (/\bindex\.html\b/i.test(answer) && /\bstyle\.css\b/i.test(answer) && /\bscript\.js\b/i.test(answer));
 
 // Use Google's native generateContent endpoint; it avoids OpenAI-compatibility
 // proxy errors seen in production. Never log the private API key.

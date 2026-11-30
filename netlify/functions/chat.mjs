@@ -78,7 +78,9 @@ export default async (request) => {
   // The gateway model is listed at $0 per input/output token in Vercel's catalog.
   // Never fall back to a paid model automatically; the site owner must opt in.
   const useGemini=Boolean(geminiKey);
+  const useGateway=!useGemini&&process.env.KITSAMBA_ENABLE_VERCEL_GATEWAY==="true";
   const freeModel="nvidia/nemotron-3.5-lightning-free";
+  if(!useGemini&&!useGateway)return json({error:"KITSAMBA AI needs a private Google Gemini API key to enable live conversations. The website administrator is completing this setup."},503,origin);
   try {
     let answer="";
     if(useGemini){
@@ -112,7 +114,7 @@ export default async (request) => {
     if(code===429)return json({error:"KITSAMBA AI has reached its current usage limit. Please try again later."},429,origin);
     const detail=String(error?.message||"Unknown provider error").slice(0,240);
     console.error("KITSAMBA AI chat error",useGemini?"Gemini":"Vercel Gateway",code,error?.name||"Error",detail.replace(/AIza[0-9A-Za-z_-]{20,}/g,"[REDACTED]"));
-    if([400,401,403].includes(code))return json({error:"KITSAMBA AI's Google connection needs attention from the website administrator."},503,origin);
+    if([400,401,403].includes(code))return json({error:useGemini?"KITSAMBA AI's Google Gemini connection needs attention from the website administrator.":"The Vercel AI Gateway currently requires separate billing activation. The website administrator has not enabled it."},503,origin);
     return json({error:"KITSAMBA AI could not connect to its model right now. Please try again later."},503,origin);
   }
 };

@@ -317,7 +317,7 @@ loadChats();connectionStatus();
     const supabase=createClient(cfg.url,cfg.publishableKey,{
       auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:'kitsamba-ai-supabase-auth'}
     });
-    const redirectTo='https://kitsambawritesafrica.com/ai.html';
+    const redirectTo=window.location.hostname==='ai.kitsambawritesafrica.com'?'https://ai.kitsambawritesafrica.com/':'https://kitsambawritesafrica.com/ai.html';
     const unwrap=({data,error})=>{if(error)throw error;return data};
     window.KitsambaSupabaseAuth={
       signIn:async(email,pass)=>unwrap(await supabase.auth.signInWithPassword({email,password:pass})),

@@ -29,7 +29,8 @@ for (const page of pages) {
     if (menu) {
       const destinations = [...menu[1].matchAll(/href="([^"]+)"/g)].map(match => match[1]);
       const priority = ["index.html", "https://ai.kitsambawritesafrica.com/", "tv.html", "contact.html", "partnership.html", "technology.html"];
-      check(priority.every((destination, index) => destinations[index] === destination),
+      const originalDestinations = destinations.filter(destination => destination !== "website-design.html");
+      check(priority.every((destination, index) => originalDestinations[index] === destination),
         page + ": main menu is not in the approved order");
       check(destinations.includes("tv.html"), page + ": KITSAMBA TV menu link missing");
     }

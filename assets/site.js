@@ -152,6 +152,16 @@
     });
   }
 
+  // Add website design to the shared navigation on all official pages.
+  if(menu){
+    const links=menu.querySelector('.menulinks');
+    if(links&&!links.querySelector('a[href="website-design.html"]')){
+      const link=document.createElement('a');
+      link.href='website-design.html';
+      link.textContent='WEBSITE DESIGN';
+      links.insertBefore(link,links.querySelector('a[href="contact.html"]')||null);
+    }
+  }
   function openMenu(open){
     if(!menu||!menuButton)return;
     menu.hidden=!open;menuButton.setAttribute('aria-expanded',String(open));

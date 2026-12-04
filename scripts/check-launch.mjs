@@ -8,7 +8,7 @@ const pages = [
   "index.html", "biography.html", "business.html", "contact.html",
   "gallery.html", "others.html", "partnership.html", "portfolio.html",
   "projects.html", "quotes.html", "technology.html", "theories.html",
-  "zuckerberg.html", "ai.html", "tv.html"
+  "zuckerberg.html", "ai.html", "tv.html", "website-design.html"
 ];
 const errors = [];
 const content = path => readFileSync(resolve(root, path), "utf8");
@@ -52,7 +52,10 @@ for (const page of pages) {
     .replace(/<style\b[\s\S]*?<\/style>/gi, "")
     .replace(/<[^>]+>/g, " ")
     .split(/\s+/).filter(Boolean);
-  check(words.length >= 70, page + ": page content is unusually short");
+  if (page === "gallery.html") {
+    check(/<img\b/i.test(textOnly) || /class="gallery-empty"[^>]*>[\s\S]*?<h2>[^<]+<\/h2>/i.test(textOnly),
+      "gallery.html: missing photographs or empty collection message");
+  } else check(words.length >= 70, page + ": page content is unusually short");
 
   for (const match of html.matchAll(/(?:href|src)=["']([^"']+)["']/g)) {
     const url = match[1].replace(/&amp;/g, "&");

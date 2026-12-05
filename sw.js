@@ -1,5 +1,5 @@
 /* KITSAMBA Official PWA - cache only public static files. No user/private/AI data. */
-const SHELL="kitsamba-official-shell-v2";
+const SHELL="kitsamba-official-shell-v3";
 const CORE=["/","/index.html","/favicon.png","/assets/site.css","/assets/site.js","/assets/kitsamba-app-192.png","/assets/kitsamba-app-512.png"];
 self.addEventListener("install",event=>{
   event.waitUntil(caches.open(SHELL).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting()));

@@ -1,7 +1,7 @@
 /* KITSAMBA AI is an independent origin and PWA.
    Only public UI files are cached. Auth sessions, chats, Gemini requests,
    Supabase data and /api/* responses are NEVER cached here. */
-const CACHE="kitsamba-ai-shell-v2";
+const CACHE="kitsamba-ai-shell-v3";
 const CORE=["/","/assets/kitsamba-ai-mark.svg","/assets/kitsamba-ai-app-192.png","/assets/kitsamba-ai-app-512.png","/assets/kitsamba-ai.webmanifest"];
 self.addEventListener("install",event=>{
   event.waitUntil(caches.open(CACHE)

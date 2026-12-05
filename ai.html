@@ -165,7 +165,7 @@
     <button class="navitem" id="navAccount"><svg class="ico"><use href="#i-user"/></svg> My Account</button>
     <button class="navitem" id="navSettings"><svg class="ico"><use href="#i-settings"/></svg> Settings</button>
     <button class="navitem" id="navHelp"><svg class="ico"><use href="#i-help"/></svg> Help &amp; Feedback</button>
-  </nav>
+  <a class="navitem" href="https://wa.me/256747813935">WhatsApp: +256 747 813 935</a></nav>
   <div class="sidebar-label"><span>Recent Chats</span><button class="textbtn" id="seeAll" type="button">See all</button></div>
   <div class="history" id="history"><div class="history-empty">Your conversations will appear here.</div></div>
   <button class="account-link" id="sidebarAccount" aria-label="Sign in or open account"><span class="avatar" id="sidebarAvatar">K</span><span><strong id="sidebarAccountName">Sign in to KITSAMBA AI</strong><small id="sidebarAccountSub">Your account &amp; settings</small></span></button>
@@ -189,7 +189,7 @@
       <div class="hero-brand"><img class="brand-symbol brand-symbol-hero" src="assets/kitsamba-ai-mark.svg" width="86" height="86" alt=""><span class="hero-divider"></span><span class="hero-brand-text"><strong>KITSAMBA <em>AI</em></strong><small>BY KITSAMBA JOSHUA</small></span></div>
       <h1>Hello! I'm <em>KITSAMBA AI</em></h1>
       <p class="subtitle">Your intelligent digital assistant for learning, creativity, coding, research and everyday problem solving.</p>
-      <div class="earth-scene" aria-hidden="true"></div>
+      <p><a href="https://wa.me/256747813935" style="color:inherit">Primary support: +256 747 813 935 (WhatsApp)</a></p><div class="earth-scene" aria-hidden="true"></div>
       <div class="features">
         <button type="button" class="feature" data-prompt="Help me study a difficult topic"><svg class="ico"><use href="#i-education"/></svg><strong>Education</strong><small>Learn, study and get clear explanations.</small></button>
         <button type="button" class="feature" data-prompt="Help me understand HTML, CSS and programming"><svg class="ico"><use href="#i-code"/></svg><strong>Coding &amp; Tech</strong><small>Programming, website development and tech help.</small></button>
@@ -404,7 +404,7 @@ el('authClose').onclick=()=>shade('authShade',false);el('accountClose').onclick=
 function openAccount(){if(!state.user){openAuth('signin');return}el('profileText').replaceChildren();const strong=document.createElement('strong');strong.textContent=state.user.user_metadata?.full_name||state.user.email||'KITSAMBA AI Member';const line=document.createElement('div');line.textContent=state.user.email||'';line.style.marginTop='7px';el('profileText').append(strong,line);shade('accountShade',true)}
 el('syncChatsBtn').onclick=()=>{if(!state.user){openAuth('signin');return}cloud.syncNow()};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&state.user&&!state.sending)cloud.syncNow()});
-el('navAccount').onclick=openAccount;el('sidebarAccount').onclick=openAccount;el('accountTopBtn').onclick=openAccount;el('navSettings').onclick=()=>shade('settingsShade',true);el('navHelp').onclick=()=>{closeSidebar();window.location.href='mailto:kitsambajoshua03@gmail.com?subject=KITSAMBA%20AI%20Help%20and%20Feedback'};
+el('navAccount').onclick=openAccount;el('sidebarAccount').onclick=openAccount;el('accountTopBtn').onclick=openAccount;el('navSettings').onclick=()=>shade('settingsShade',true);el('navHelp').onclick=()=>{closeSidebar();window.location.href='https://wa.me/256747813935?text=KITSAMBA%20AI%20Help%20and%20Feedback'};
 
 el('authForm').onsubmit=async e=>{
  e.preventDefault();

@@ -185,7 +185,7 @@
       const message=form.querySelector('textarea')?.value.trim()||'';
       if(!message)return;
       const msg='Hello Kitsamba Joshua, I would like to discuss a partnership.\nName: '+name+'\nEmail: '+email+'\nMessage: '+message;
-      const url='https://wa.me/256756208230?text='+encodeURIComponent(msg);
+      const url='https://wa.me/256747813935?text='+encodeURIComponent(msg);
       const s=form.querySelector('[role="status"]');
       if(s)s.textContent='Opening WhatsApp with your message. Please tap Send in WhatsApp.';
       window.location.href=url;
@@ -229,9 +229,9 @@
     const topics=[
       {keys:['who is','biography','about kitsamba','about joshua'],text:'Kitsamba Joshua is a Ugandan website designer, web developer, writer and creative entrepreneur. Read his full story on the Biography page.'},
       {keys:['kixora','social network','messaging app'],text:'Kixora is a planned social networking and messaging platform for web and mobile. It has not launched; development is on hold while funding is sought.'},
-      {keys:['sponsor','funding','partner'],text:'For sponsorship or partnership discussions, contact Kitsamba Joshua via WhatsApp on +256 756 208 230, or visit the Partnership page.'},
-      {keys:['price','pricing','cost','quote','hire','client'],text:'Website design pricing depends on the number of pages, design requirements and features. Contact Kitsamba Joshua on WhatsApp (+256 756 208 230) for a personal quotation.'},
-      {keys:['contact','whatsapp','telephone','phone','email'],text:'Contact Kitsamba Joshua on WhatsApp +256 756 208 230 or email kitsambajoshua03@gmail.com. You can also use the Contact page.'},
+      {keys:['sponsor','funding','partner'],text:'For sponsorship or partnership discussions, contact Kitsamba Joshua via WhatsApp on +256 747 813 935, or visit the Partnership page.'},
+      {keys:['price','pricing','cost','quote','hire','client'],text:'Website design pricing depends on the number of pages, design requirements and features. Contact Kitsamba Joshua on WhatsApp (+256 747 813 935) for a personal quotation.'},
+      {keys:['contact','whatsapp','telephone','phone','email'],text:'Contact Kitsamba Joshua on WhatsApp +256 747 813 935 or email kitsambajoshua03@gmail.com. You can also use the Contact page.'},
       {keys:['domain','hosting','publish','website design','build a website','development','coding','html','css'],text:'To build a website: define its purpose, plan the pages, design for phones and computers, develop with HTML/CSS/JavaScript, choose a domain and hosting, test, then publish. The full 10-part guide is in Kitsamba’s Web Design Theories.'},
       {keys:['zuckerberg','facebook','meta'],text:'Mark Zuckerberg is an inspiration to Kitsamba Joshua because he began programming early and helped build Facebook. Read the longer biography in the Inspiration page.'},
       {keys:['novel','story','write','book','literature','creative project'],text:'Kitsamba Joshua is also a writer and founder of Kitsamba Writes Africa, an initiative under development. One of his creative works is The Silence at 2 PM.'},
@@ -241,7 +241,7 @@
     function answer(q){
       const lower=q.toLowerCase();
       for(const t of topics)if(t.keys.some(k=>lower.includes(k)))return t.text;
-      return 'I can help with questions about Kitsamba Joshua, website design, Kixora, creative projects or sponsorship. For a personal answer, use WhatsApp: +256 756 208 230.';
+      return 'I can help with questions about Kitsamba Joshua, website design, Kixora, creative projects or sponsorship. For a personal answer, use WhatsApp: +256 747 813 935.';
     }
     function addMessage(label,message){
       const item=document.createElement('div');item.className='chatmsg';
